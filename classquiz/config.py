@@ -147,8 +147,9 @@ class Settings(BaseSettings):
     ai_voice_enabled: bool = True
     ai_voice_provider: str = "zenmux"
     ai_stt_model: str = "qwen/qwen3-asr-flash"
-    ai_tts_model: str = "google/gemini-3.1-flash-tts-preview"
-    ai_tts_voice: str = "Kore"
+    ai_tts_model: str = "qwen/qwen-audio-3.1-tts-flash"
+    # Qwen-Audio system voice (case-sensitive). If ZenMux rejects it, the model's default voice is used.
+    ai_tts_voice: str = "Emily_v3.1"
     ai_voice_max_seconds: int = 60
     ai_tts_max_chars: int = 2500
     ai_voice_daily_user_limit: int = 150

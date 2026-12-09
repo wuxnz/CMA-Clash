@@ -802,6 +802,7 @@ def test_defaults_use_zenmux_for_chat_and_voice():
     assert fields["ai_default_model"].default == "deepseek/deepseek-v4.1-flash"
     assert fields["ai_secondary_model"].default == "z-ai/glm-5.3-flash"
     assert fields["ai_voice_provider"].default == "zenmux"
+    assert fields["ai_tts_model"].default == "qwen/qwen-audio-3.1-tts-flash"
 
 
 def test_speakable_text_strips_markdown_and_citations():
@@ -843,8 +844,8 @@ async def test_zenmux_audio_endpoints():
     assert result["text"] == "what is the order of draw"
     assert seen[-1][0] == "/api/v1/audio/transcriptions"
     assert seen[-1][1]["input_audio"] == {"data": "AAAA", "format": "webm"}
-    audio, mime, _ = await zen.speech(model="google/gemini-3.1-flash-tts-preview", text="Hi", voice="Kore")
-    assert seen[-1][0] == "/api/v1/audio/speech" and seen[-1][1]["voice"] == "Kore"
+    audio, mime, _ = await zen.speech(model="qwen/qwen-audio-3.1-tts-flash", text="Hi", voice="Emily_v3.1")
+    assert seen[-1][0] == "/api/v1/audio/speech" and seen[-1][1]["voice"] == "Emily_v3.1"
     assert len(audio) == 200 and mime.startswith("audio/L16")
 
 
@@ -882,7 +883,32 @@ def test_voice_api_transcribe_and_speak_owned_messages(client, llm, monkeypatch)
     assert audio.status_code == 200 and audio.headers["content-type"] == "audio/wav"
     assert audio.content[:4] == b"RIFF"
     spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
-    assert "[S1]" not in spoken["input"] and spoken["model"] == "google/gemini-3.1-flash-tts-preview"
+    assert "[S1]" not in spoken["input"] and spoken["model"] == "qwen/qwen-audio-3.1-tts-flash"
+    assert spoken["voice"] == "Emily_v3.1"
 
     _login(client, AI_EMAIL_2)
     assert client.post("/api/v1/clash/ai/voice/speech", json={"message_id": message_id}).status_code == 404
+
+
+def test_tts_falls_back_to_default_voice_when_voice_is_rejected(client, llm, monkeypatch):
+    import base64
+
+    from classquiz.config import settings
+
+    _run(client, _clear_ai_redis)
+    monkeypatch.setattr(settings(), "ai_voice_provider", "zenmux")
+    _login(client, AI_EMAIL)
+
+    def handler(payload, n):
+        if payload["_path"].endswith("/audio/speech"):
+            if payload.get("voice"):
+                return httpx.Response(400, json={"error": {"message": "invalid voice"}})
+            audio = base64.b64encode(b"\x00\x00" * 240).decode()
+            return httpx.Response(200, json={"audio": audio, "mime_type": "audio/L16;rate=24000", "usage": {}})
+        return llm.text("ok")
+
+    llm.handler = handler
+    resp = client.post("/api/v1/clash/ai/voice/speech", json={"text": "Blood cultures are drawn first."})
+    assert resp.status_code == 200 and resp.content[:4] == b"RIFF"
+    voices = [r.get("voice") for r in llm.requests if r["_path"].endswith("/audio/speech")][-2:]
+    assert voices == ["Emily_v3.1", None]

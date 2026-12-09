@@ -31,7 +31,7 @@ ZenMux is the default provider for chat, voice input and voice output, so one ke
    | Chat (primary) | `deepseek/deepseek-v4.1-flash` |
    | Chat (fallback) | `z-ai/glm-5.3-flash` |
    | Speech-to-text | `qwen/qwen3-asr-flash` |
-   | Text-to-speech | `google/gemini-3.1-flash-tts-preview` (voice `Kore`) |
+   | Text-to-speech | `qwen/qwen-audio-3.1-tts-flash` (voice `Emily_v3.1`; set `AI_TTS_VOICE` to change it) |
 
 3. Run `alembic upgrade head` (revision `d4e5f6a7b8c9`) and restart. The backend logs any configuration problem at
    startup; `GET /api/v1/clash/ai/status` should report `"available": true`.
@@ -128,7 +128,7 @@ Students can talk to the tutor three ways, all from the message box:
 Server voice goes through `POST /voice/transcribe` (base64 audio, at most `AI_VOICE_MAX_SECONDS`) and
 `POST /voice/speech` (an assistant message id; the server converts the Markdown to plain sentences without citation
 markers and returns WAV). Only the owner of a message can have it read aloud. ZenMux returns raw PCM, which the
-backend wraps as WAV. Voice requests use the same per-minute limit as chat plus their own daily cap, and are recorded
+backend wraps as WAV. If the provider rejects `AI_TTS_VOICE`, the request is retried once with the model's default voice. Voice requests use the same per-minute limit as chat plus their own daily cap, and are recorded
 in `ai_usage` as `stt` / `tts`. If server voice is unavailable, the browser's Web Speech APIs are used (Chrome, Edge
 and Safari support dictation; most browsers support speech output).
 

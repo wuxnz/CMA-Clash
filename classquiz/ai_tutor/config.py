@@ -54,7 +54,7 @@ class RuntimeConfig:
     # Allow limited hints (never answers) while a live/battle question is open.
     live_hints_enabled: bool = True
     voice_enabled: bool = True
-    tts_voice: str = "Kore"
+    tts_voice: str = "Emily_v3.1"
     voice_daily_user_limit: int = 150
 
 

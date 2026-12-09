@@ -146,7 +146,13 @@ async def speech(body: SpeechIn, user: User = Depends(get_current_user), cfg: Ru
     await count_voice_request(user.id, cfg)
     started = time.monotonic()
     try:
-        audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=cfg.tts_voice or None)
+        try:
+            audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=cfg.tts_voice or None)
+        except ProviderError as exc:
+            # An unknown voice id shouldn't silence the tutor: retry once with the model's default voice.
+            if exc.status != 400 or not cfg.tts_voice:
+                raise
+            audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=None)
     except ProviderError as exc:
         await record_usage(
             user_id=user.id,
