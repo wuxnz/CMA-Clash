@@ -744,6 +744,13 @@ SPDX-License-Identifier: MPL-2.0
 					{streak}
 					explanation={revealExplanation}
 					correctAnswer={revealCorrectAnswer}
+					tutorContext={game_pin && question_index !== null
+						? {
+								game_pin: String(game_pin),
+								question_index: Number(question_index),
+								student_answer: typeof playerMine?.answer === 'string' ? playerMine.answer : undefined
+							}
+						: null}
 				/>
 			{:else if livePhase === 'rankings'}
 				<RankingsBoard rows={rankingRows} />

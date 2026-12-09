@@ -46,6 +46,11 @@ services:
       MAIL_SERVER: "smtp.email.email"
       SKIP_EMAIL_VERIFICATION: "True" # Does the user have to confirm its email by clicking a link?
 
+      # --- AI TUTOR (optional, see docs/AI_TUTOR.md) ---
+      # AI_TUTOR_ENABLED: "true"
+      # ZENMUX_API_KEY: ""            # chat + voice; defaults: deepseek/deepseek-v4.1-flash, fallback z-ai/glm-5.3-flash
+      # OPENCODE_GO_API_KEY: ""       # optional; then AI_DEFAULT_PROVIDER: "opencode_go", AI_DEFAULT_MODEL: "deepseek-v4.1-flash"
+
       # --- EXTERNAL API CONFIG ---
       # HCAPTCHA_KEY: ""
       # PIXABAY_API_KEY: "" # Get it from here: https://pixabay.com/api/docs/

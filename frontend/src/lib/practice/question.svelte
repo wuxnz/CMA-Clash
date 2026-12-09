@@ -13,12 +13,16 @@ SPDX-License-Identifier: MPL-2.0
 	import { flip } from 'svelte/animate';
 	import BrownButton from '$lib/components/buttons/brown.svelte';
 	import MediaComponent from '$lib/editor/MediaComponent.svelte';
+	import AskTutorLink from '$lib/components/ai-tutor/AskTutorLink.svelte';
 
 	interface Props {
 		question: Question;
+		/** Enables the AI tutor link once the question is answered. */
+		quizId?: string | null;
+		questionIndex?: number | null;
 	}
 
-	let { question = $bindable() }: Props = $props();
+	let { question = $bindable(), quizId = null, questionIndex = null }: Props = $props();
 
 	const { t } = getLocalization();
 
@@ -127,6 +131,21 @@ SPDX-License-Identifier: MPL-2.0
 						>{answer.answer}</button
 					>
 				{/each}
+				{#if quizId && questionIndex !== null}
+					<AskTutorLink
+						class="block text-center"
+						label="Ask AI tutor about this"
+						context={{
+							context_type: 'quiz_question',
+							quiz_id: quizId,
+							question_index: questionIndex,
+							student_answer: selected_answer !== undefined ? question.answers[selected_answer]?.answer : undefined
+						}}
+						action={selected_answer !== undefined && question.answers[selected_answer]?.right
+							? 'teach_concept'
+							: 'explain_mine'}
+					/>
+				{/if}
 			</div>
 		{:else}
 			<div>

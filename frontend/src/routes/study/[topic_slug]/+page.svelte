@@ -17,6 +17,7 @@ SPDX-License-Identifier: MPL-2.0
 	import { setBattleHostSecret } from '$lib/cma/battle-guest';
 	import StartGamePopup from '$lib/dashboard/start_game.svelte';
 	import QuestionCountPicker from '$lib/quiz/QuestionCountPicker.svelte';
+	import AskTutorLink from '$lib/components/ai-tutor/AskTutorLink.svelte';
 
 	navbarVisible.visible = true;
 
@@ -178,6 +179,7 @@ SPDX-License-Identifier: MPL-2.0
 					{#if quizzes[0] && !practiceTest}
 						<Button variant="secondary" href="/practice?quiz_id={quizzes[0].id}">Practice</Button>
 					{/if}
+					<AskTutorLink variant="button" context={{ context_type: 'topic', topic_slug: slug }} />
 				</div>
 			</section>
 

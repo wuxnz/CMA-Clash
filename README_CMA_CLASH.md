@@ -4,6 +4,8 @@
 
 See [docs/CMA_CLASH.md](docs/CMA_CLASH.md) for API endpoints, data model, socket events, and seed instructions.
 
+Optional **AI tutor** with voice (ZenMux by default; OpenCode Go, OpenRouter or any OpenAI-compatible provider also work): see [docs/AI_TUTOR.md](docs/AI_TUTOR.md).
+
 ## Quick start (development)
 
 1. Start dependencies: `docker compose -f docker-compose.dev.yml up -d db redis meilisearch`

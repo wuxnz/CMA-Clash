@@ -79,3 +79,7 @@ Revision `a1b2c3d4e5f6` adds CMA Clash tables and quiz metadata columns.
 | `MEILISEARCH_INDEX` | Default `cmaclash` |
 
 The frontend has been rebuilt around CMA Clash — new landing page, docs, dashboard and play UI — on top of the upstream ClassQuiz routing and API layer.
+
+### AI tutor
+
+Optional conversational tutor, AI practice sets and study recommendations under `/api/v1/clash/ai`. Disabled unless `AI_TUTOR_ENABLED=true`. See [AI_TUTOR.md](AI_TUTOR.md).

@@ -83,7 +83,11 @@ SPDX-License-Identifier: MPL-2.0
 				<TitleScreen bind:data={quiz} />
 			{:else}
 				{#key unique}
-					<Question bind:question={quiz.questions[selected_question]} />
+					<Question
+						bind:question={quiz.questions[selected_question]}
+						quizId={quizId}
+						questionIndex={selected_question}
+					/>
 				{/key}
 			{/if}
 

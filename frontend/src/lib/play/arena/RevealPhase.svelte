@@ -4,6 +4,7 @@
 	import type { AnswerShape } from '$lib/ui/tokens';
 	import { normalizeQuizText } from '$lib/cma/text';
 	import AnimatedCounter from '$lib/ui/AnimatedCounter.svelte';
+	import AskTutorLink from '$lib/components/ai-tutor/AskTutorLink.svelte';
 
 	export type DistRow = { answer: string; count: number; right?: boolean };
 
@@ -22,6 +23,8 @@
 		hostFit?: boolean;
 		correctAnswer?: string | null;
 		explanation?: string | null;
+		/** Live game reference for the AI tutor (opens after the question closes). */
+		tutorContext?: { game_pin: string; question_index: number; student_answer?: string } | null;
 	}
 
 	let {
@@ -38,7 +41,8 @@
 		isPlayer = false,
 		hostFit = false,
 		correctAnswer = null,
-		explanation = null
+		explanation = null,
+		tutorContext = null
 	}: Props = $props();
 
 	let max = $derived(Math.max(1, ...distribution.map((d) => d.count)));
@@ -104,6 +108,16 @@
 				<p class="text-base text-ink leading-relaxed" data-testid="reveal-explanation">
 					{normalizeQuizText(explanation ?? '')}
 				</p>
+			{/if}
+			{#if tutorContext && isPlayer}
+				<!-- Opens in a new tab so the live game keeps running here. -->
+				<AskTutorLink
+					class="mt-2 inline-block"
+					newTab
+					label="Ask AI tutor about this"
+					context={{ context_type: 'game_question', ...tutorContext }}
+					action={correct ? 'teach_concept' : 'explain_mine'}
+				/>
 			{/if}
 		</div>
 	{/if}

@@ -41,6 +41,7 @@ from classquiz.routers import (
     clash,
 )
 from classquiz.socket_server import sio
+from classquiz.ai_tutor.api.router import router as ai_tutor_router
 from classquiz.helpers import meilisearch_init
 
 settings = settings()
@@ -107,6 +108,7 @@ async def startup() -> None:
         from classquiz.seed.runner import run_seed
 
         await run_seed()
+    await _start_ai_tutor()
     try:
         from classquiz.gamification.backfill import backfill_profiles_from_xp_events
 
@@ -114,6 +116,24 @@ async def startup() -> None:
     except Exception as exc:
         LOGGER = logging.getLogger("uvicorn.error")
         LOGGER.warning("Gamification profile backfill skipped (%s).", exc)
+
+
+async def _start_ai_tutor() -> None:
+    """Validate AI tutor configuration and index the question bank. Never blocks or breaks startup."""
+    if not settings.ai_tutor_enabled:
+        return
+    import asyncio
+
+    from classquiz.ai_tutor.config import validate_settings
+    from classquiz.ai_tutor.ingestion.indexer import sync_question_index_safely
+
+    log = logging.getLogger("uvicorn.error")
+    problems = validate_settings()
+    for problem in problems:
+        log.error("AI tutor configuration: %s", problem)
+    if problems:
+        log.error("AI tutor will report itself unavailable until the configuration is fixed.")
+    app.state.ai_tutor_index_task = asyncio.create_task(sync_question_index_safely())
 
 
 @app.on_event("shutdown")
@@ -183,4 +203,5 @@ app.include_router(
 app.include_router(avatar.router, tags=["avatar"], prefix="/api/v1/avatar", include_in_schema=True)
 app.include_router(admin.router, tags=["admin"], prefix="/api/v1/admin", include_in_schema=True)
 app.include_router(clash.router, tags=["cma-clash"], prefix="/api/v1/clash", include_in_schema=True)
+app.include_router(ai_tutor_router, tags=["ai-tutor"], prefix="/api/v1/clash/ai", include_in_schema=True)
 app.mount("/", ASGIApp(sio))
