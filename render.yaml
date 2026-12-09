@@ -128,3 +128,6 @@ services:
       # AI_DEFAULT_MODEL=deepseek-v4.1-flash (ZenMux stays as the fallback).
       - key: OPENCODE_GO_API_KEY
         sync: false
+      # Contact address sent to MedlinePlus/NCBI (no key needed for either).
+      - key: AI_EXTERNAL_CONTACT_EMAIL
+        sync: false

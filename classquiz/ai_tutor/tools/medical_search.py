@@ -37,6 +37,17 @@ def _clean(text: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(_TAG.sub(" ", text or ""))).strip()
 
 
+def _contact_params() -> dict[str, str]:
+    """NLM asks API users to identify their tool and a contact address (both optional)."""
+    from classquiz.config import settings as get_settings
+
+    params = {"tool": "cma-clash"}
+    email = get_settings().ai_external_contact_email
+    if email:
+        params["email"] = email
+    return params
+
+
 def _client(transport: httpx.AsyncBaseTransport | None = None) -> httpx.AsyncClient:
     return httpx.AsyncClient(timeout=TIMEOUT, transport=transport, headers={"User-Agent": "cma-clash-tutor/1.0"})
 
@@ -46,7 +57,7 @@ async def search_medlineplus(query: str, limit: int = 3, transport=None) -> list
     cached = await cache_get("medlineplus", cache_key)
     if cached is not None:
         return [Source.from_dict(d) for d in cached]
-    params = {"db": "healthTopics", "term": query, "retmax": str(limit)}
+    params = {"db": "healthTopics", "term": query, "retmax": str(limit), **_contact_params()}
     try:
         async with _client(transport) as client:
             resp = await client.get(MEDLINEPLUS_URL, params=params)
@@ -81,47 +92,94 @@ async def search_medlineplus(query: str, limit: int = 3, transport=None) -> list
     return sources
 
 
+def _ncbi_bookinfo(raw: str | None) -> dict[str, str]:
+    """Book title, chapter title and publication statement from the ``bookinfo`` XML in an esummary record."""
+    info = {"book": "", "chapter": "", "published": ""}
+    if not raw:
+        return info
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return info
+    for parent in root.iter("Parent"):
+        title_el = parent.find("Title")
+        title = _clean("".join(title_el.itertext())) if title_el is not None else ""
+        if parent.get("type") == "book" and not info["book"]:
+            info["book"] = title
+        elif parent.get("type") == "chapter" and not info["chapter"]:
+            info["chapter"] = title
+    statement = root.find(".//ParentRecord/PublicationStatement")
+    if statement is not None:
+        info["published"] = _clean("".join(statement.itertext())).rstrip(".")
+    return info
+
+
+def parse_ncbi_summaries(result: dict, ids: list[str], query: str, limit: int) -> list[Source]:
+    """Turn an esummary (db=books, JSON) result into sources, keeping only records that match the query.
+
+    Bookshelf search is broad (a search for "phlebotomy" can return a TB-diagnosis section), so records whose
+    section, chapter and book titles share no terms with the query are dropped.
+    """
+    from classquiz.ai_tutor.retrieval.reranker import expand_query, lexical_score
+
+    terms = expand_query(query)
+    scored: list[tuple[float, Source]] = []
+    for uid in result.get("uids") or ids:
+        item = result.get(str(uid)) or {}
+        accession = str(item.get("accessionid") or item.get("chapteraccessionid") or "").strip()
+        title = _clean(item.get("title"))
+        if not accession.startswith("NBK") or not title:
+            continue
+        info = _ncbi_bookinfo(item.get("bookinfo"))
+        context = " ".join(x for x in (info["chapter"], info["book"]) if x)
+        score = lexical_score(terms, context, title)
+        if score <= 0:
+            continue
+        where = " › ".join(x for x in (info["book"], info["chapter"]) if x and x != title)
+        snippet = title + (f" ({where})" if where else "") + (f". {info['published']}." if info["published"] else ".")
+        scored.append(
+            (
+                score,
+                Source(
+                    source_type="external",
+                    source_id=f"ncbi_bookshelf:{accession}",
+                    title=title,
+                    snippet=snippet,
+                    url=f"https://www.ncbi.nlm.nih.gov/books/{accession}/",
+                    publisher="NCBI Bookshelf",
+                    section=(info["book"] or None) and info["book"][:300],
+                    untrusted=True,
+                    score=round(0.8 * min(1.0, score), 3),
+                ),
+            )
+        )
+    scored.sort(key=lambda row: -row[0])
+    return [src for _, src in scored[:limit]]
+
+
 async def search_ncbi_bookshelf(query: str, limit: int = 3, transport=None) -> list[Source]:
     cache_key = {"q": query.lower().strip(), "n": limit}
     cached = await cache_get("ncbi_bookshelf", cache_key)
     if cached is not None:
         return [Source.from_dict(d) for d in cached]
+    # Fetch extra candidates because the relevance filter drops loose matches.
+    params = {"db": "books", "term": query, "retmode": "json", "retmax": str(limit * 4), **_contact_params()}
     try:
         async with _client(transport) as client:
-            search = await client.get(
-                EUTILS_SEARCH, params={"db": "books", "term": query, "retmode": "json", "retmax": str(limit)}
-            )
+            search = await client.get(EUTILS_SEARCH, params=params)
             search.raise_for_status()
             ids = (search.json().get("esearchresult") or {}).get("idlist") or []
             if not ids:
                 return []
-            summary = await client.get(EUTILS_SUMMARY, params={"db": "books", "id": ",".join(ids), "retmode": "json"})
+            summary = await client.get(
+                EUTILS_SUMMARY, params={"db": "books", "id": ",".join(ids), "retmode": "json", **_contact_params()}
+            )
             summary.raise_for_status()
             result = summary.json().get("result") or {}
     except (httpx.HTTPError, ValueError) as exc:
         LOGGER.info("NCBI Bookshelf search failed: %s", exc)
         return []
-    sources: list[Source] = []
-    for uid in result.get("uids") or ids:
-        item = result.get(uid) or {}
-        accession = item.get("accessionid") or item.get("rid")
-        title = _clean(item.get("title"))
-        if not accession or not title:
-            continue
-        book = _clean(item.get("booktitle") or item.get("book"))
-        sources.append(
-            Source(
-                source_type="external",
-                source_id=f"ncbi_bookshelf:{accession}",
-                title=title,
-                snippet=f"{title}. {book}".strip(". "),
-                url=f"https://www.ncbi.nlm.nih.gov/books/{accession}/",
-                publisher="NCBI Bookshelf",
-                section=book or None,
-                untrusted=True,
-                score=0.8,
-            )
-        )
+    sources = parse_ncbi_summaries(result, ids, query, limit)
     await cache_set("ncbi_bookshelf", cache_key, [s.to_dict() for s in sources], EXTERNAL_TTL_SEC)
     return sources
 

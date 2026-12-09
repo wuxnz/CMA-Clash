@@ -88,6 +88,7 @@ result is always validated with Pydantic.
 | `AI_VOICE_MAX_SECONDS` / `AI_TTS_MAX_CHARS` / `AI_VOICE_DAILY_USER_LIMIT` | `60` / `2500` / `150` | Recording length, spoken answer length, voice requests per user per day. |
 | `AI_RETRIEVAL_ENABLED` | `true` | Internal retrieval (question bank, study guides, approved documents). |
 | `AI_EXTERNAL_SEARCH_ENABLED` | `true` | MedlinePlus / NCBI Bookshelf, used only when internal content is insufficient. |
+| `AI_EXTERNAL_CONTACT_EMAIL` | unset | Sent with MedlinePlus/NCBI requests (with `tool=cma-clash`) so NLM can contact you about problems. Recommended. |
 | `AI_MCP_ENABLED` / `AI_MCP_SERVERS` | `false` / `[]` | Optional MCP tools (below). |
 | `AI_PRACTICE_XP_ENABLED` | `false` | XP for completed AI practice sets (see Gamification). |
 | `AI_PRACTICE_XP_PER_SESSION` / `AI_PRACTICE_XP_DAILY_SESSIONS` | `20` / `3` | |

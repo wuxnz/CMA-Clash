@@ -912,3 +912,84 @@ def test_tts_falls_back_to_default_voice_when_voice_is_rejected(client, llm, mon
     assert resp.status_code == 200 and resp.content[:4] == b"RIFF"
     voices = [r.get("voice") for r in llm.requests if r["_path"].endswith("/audio/speech")][-2:]
     assert voices == ["Emily_v3.1", None]
+
+
+# -- external references (real NCBI responses saved as fixtures) -----------------------------
+
+FIXTURES = __import__("pathlib").Path(__file__).parent / "fixtures"
+
+
+def test_ncbi_bookshelf_parses_real_esummary():
+    from classquiz.ai_tutor.tools.medical_search import _ncbi_bookinfo, parse_ncbi_summaries
+
+    data = json.loads((FIXTURES / "ncbi_books_esummary.json").read_text())
+    result = data["result"]
+    info = _ncbi_bookinfo(result["5939520"]["bookinfo"])
+    assert info == {
+        "book": "WHO consolidated guidelines on tuberculosis: Module 3: Diagnosis",
+        "chapter": "Recommendations for diagnosis of TB infection",
+        "published": "Geneva: World Health Organization; 2026",
+    }
+    sources = parse_ncbi_summaries(result, ["5939520"], "tuberculin skin test TB infection", 3)
+    assert len(sources) == 1
+    src = sources[0]
+    assert src.url == "https://www.ncbi.nlm.nih.gov/books/NBK626159/"
+    assert src.title.startswith("3.2. Tuberculin skin tests")
+    assert src.section == "WHO consolidated guidelines on tuberculosis: Module 3: Diagnosis"
+    assert "World Health Organization; 2026" in src.snippet and "who387985" not in src.snippet
+    # The real search for "phlebotomy" returned this TB section; the relevance filter drops it.
+    assert parse_ncbi_summaries(result, ["5939520"], "phlebotomy", 3) == []
+
+
+@pytest.mark.asyncio
+async def test_ncbi_bookshelf_search_flow_with_real_responses(monkeypatch):
+    from classquiz.ai_tutor.tools import medical_search
+    from classquiz.config import settings
+
+    async def no_cache(*_a, **_k):
+        return None
+
+    monkeypatch.setattr(medical_search, "cache_get", no_cache)
+    monkeypatch.setattr(medical_search, "cache_set", no_cache)
+    monkeypatch.setattr(settings(), "ai_external_contact_email", "admin@example.org")
+    seen: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        name = "ncbi_books_esearch.json" if "esearch" in request.url.path else "ncbi_books_esummary.json"
+        return httpx.Response(200, text=(FIXTURES / name).read_text())
+
+    sources = await medical_search.search_ncbi_bookshelf("tuberculin skin test", transport=httpx.MockTransport(handle))
+    assert [s.source_id for s in sources] == ["ncbi_bookshelf:NBK626159"]
+    assert seen[0].url.params["db"] == "books" and seen[0].url.params["tool"] == "cma-clash"
+    assert seen[0].url.params["email"] == "admin@example.org"
+    assert seen[1].url.params["id"] == "5939520,5939502"
+
+
+@pytest.mark.asyncio
+async def test_medlineplus_parses_documented_xml(monkeypatch):
+    from classquiz.ai_tutor.tools import medical_search
+
+    async def no_cache(*_a, **_k):
+        return None
+
+    monkeypatch.setattr(medical_search, "cache_get", no_cache)
+    monkeypatch.setattr(medical_search, "cache_set", no_cache)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?><nlmSearchResult><term>diabetes medicines</term><count>1</count>'
+        '<list num="1" start="0" per="1"><document rank="0" url="https://medlineplus.gov/diabetesmedicines.html">'
+        '<content name="title">&lt;span class="qt0"&gt;Diabetes&lt;/span&gt; Medicines</content>'
+        '<content name="FullSummary">&lt;p&gt;Diabetes means your blood glucose is too high.&lt;/p&gt;</content>'
+        "</document></list></nlmSearchResult>"
+    )
+    seen: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, text=xml, headers={"content-type": "text/xml"})
+
+    sources = await medical_search.search_medlineplus("diabetes medicines", transport=httpx.MockTransport(handle))
+    assert seen[0].url.host == "wsearch.nlm.nih.gov" and seen[0].url.params["db"] == "healthTopics"
+    assert sources[0].title == "Diabetes Medicines"
+    assert sources[0].snippet == "Diabetes means your blood glucose is too high."
+    assert sources[0].url == "https://medlineplus.gov/diabetesmedicines.html"

@@ -135,6 +135,8 @@ class Settings(BaseSettings):
     ai_per_minute_user_limit: int = 12
     ai_retrieval_enabled: bool = True
     ai_external_search_enabled: bool = True
+    # Contact address sent to MedlinePlus and NCBI so NLM can reach you about problems (optional, recommended).
+    ai_external_contact_email: str | None = None
     ai_mcp_enabled: bool = False
     # JSON list: [{"name": "...", "url": "https://.../mcp", "headers": {...}, "allowed_tools": ["..."]}]
     ai_mcp_servers: str = "[]"
