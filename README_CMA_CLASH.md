@@ -4,7 +4,7 @@
 
 See [docs/CMA_CLASH.md](docs/CMA_CLASH.md) for API endpoints, data model, socket events, and seed instructions.
 
-Optional **AI tutor** (OpenCode Go, ZenMux, OpenRouter or any OpenAI-compatible provider): see [docs/AI_TUTOR.md](docs/AI_TUTOR.md).
+Optional **AI tutor** with voice (ZenMux by default; OpenCode Go, OpenRouter or any OpenAI-compatible provider also work): see [docs/AI_TUTOR.md](docs/AI_TUTOR.md).
 
 ## Quick start (development)
 

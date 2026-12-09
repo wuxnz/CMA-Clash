@@ -103,6 +103,7 @@ export type TutorStatus = {
 	modes: { id: TutorMode; label: string }[];
 	actions: { id: ExplanationAction; label: string }[];
 	practice_xp_enabled: boolean;
+	voice?: { enabled: boolean; server: boolean };
 	disclaimer: string;
 };
 

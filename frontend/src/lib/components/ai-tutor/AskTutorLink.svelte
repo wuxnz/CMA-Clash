@@ -27,7 +27,7 @@ SPDX-License-Identifier: MPL-2.0
 		context,
 		action,
 		prompt,
-		label = 'Ask the AI tutor',
+		label = 'Ask AI tutor',
 		newTab = false,
 		variant = 'link',
 		destination = 'chat',

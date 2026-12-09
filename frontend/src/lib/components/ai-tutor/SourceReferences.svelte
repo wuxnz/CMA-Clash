@@ -13,37 +13,34 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	let { citations, idPrefix }: Props = $props();
+	let open = $state(false);
 
 	const TYPE_LABELS: Record<string, string> = {
 		question_explanation: 'CMA Clash explanation',
 		question_reference: 'Question reference',
 		quiz_question: 'CMA Clash question bank',
 		study_guide: 'Study guide',
-		knowledge: 'Approved study document',
+		knowledge: 'Study document',
 		external: 'External reference'
 	};
-
-	function retrieved(at: string | null): string {
-		if (!at) return '';
-		const d = new Date(at);
-		return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString();
-	}
 </script>
 
 {#if citations.length}
-	<details class="mt-3 border-t border-line pt-2 text-sm group" open={citations.length <= 3}>
-		<summary
-			class="cursor-pointer select-none text-xs font-mono uppercase tracking-[0.14em] text-ink-subtle"
+	<div class="mt-2">
+		<button
+			type="button"
+			class="text-xs text-ink-subtle hover:text-ink underline-offset-4 hover:underline"
+			aria-expanded={open}
+			onclick={() => (open = !open)}
 		>
-			Sources ({citations.length})
-		</summary>
-		<ol class="mt-2 space-y-2">
-			{#each citations as c (c.marker)}
-				<li id="{idPrefix}-{c.marker}" class="flex gap-2 scroll-mt-24">
-					<span class="shrink-0 font-mono text-xs text-primary mt-0.5"
-						>{c.marker.slice(1)}</span
-					>
-					<div class="min-w-0">
+			{citations.length}
+			{citations.length === 1 ? 'source' : 'sources'}
+		</button>
+		{#if open}
+			<ol class="mt-2 space-y-1.5 text-sm border-l border-line pl-3">
+				{#each citations as c (c.marker)}
+					<li id="{idPrefix}-{c.marker}" class="scroll-mt-24">
+						<span class="font-mono text-xs text-primary mr-1">{c.marker.slice(1)}</span>
 						{#if c.url}
 							<!-- External source URL from a retrieved record, not an app route. -->
 							<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -58,18 +55,12 @@ SPDX-License-Identifier: MPL-2.0
 						{:else}
 							<span class="text-ink break-words">{c.title}</span>
 						{/if}
-						<p class="text-xs text-ink-subtle">
-							{TYPE_LABELS[c.source_type] ?? c.source_type}{#if c.section}
-								· {c.section}{/if}{#if c.page_number}
-								· p. {c.page_number}{/if}{#if retrieved(c.retrieved_at)}
-								· retrieved {retrieved(c.retrieved_at)}{/if}
-						</p>
-						{#if c.snippet}
-							<p class="text-xs text-ink-muted mt-1 line-clamp-3">{c.snippet}</p>
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ol>
-	</details>
+						<span class="text-xs text-ink-subtle">
+							· {TYPE_LABELS[c.source_type] ?? c.source_type}</span
+						>
+					</li>
+				{/each}
+			</ol>
+		{/if}
+	</div>
 {/if}

@@ -110,18 +110,21 @@ services:
         value: "true"
       - key: ADMIN_EMAILS
         sync: false
-      # AI tutor (docs/AI_TUTOR.md). Keys are set in the Render dashboard, never committed.
+      # AI tutor (docs/AI_TUTOR.md). Set ZENMUX_API_KEY in the Render dashboard (never commit it),
+      # then switch AI_TUTOR_ENABLED to "true". Chat, voice input and voice output all use ZenMux.
       - key: AI_TUTOR_ENABLED
         value: "false"
-      - key: AI_DEFAULT_PROVIDER
-        value: opencode_go
-      - key: AI_DEFAULT_MODEL
-        value: deepseek-v4.1-flash
-      - key: OPENCODE_GO_API_KEY
+      - key: ZENMUX_API_KEY
         sync: false
+      - key: AI_DEFAULT_PROVIDER
+        value: zenmux
+      - key: AI_DEFAULT_MODEL
+        value: deepseek/deepseek-v4.1-flash
       - key: AI_SECONDARY_PROVIDER
         value: zenmux
       - key: AI_SECONDARY_MODEL
         value: z-ai/glm-5.3-flash
-      - key: ZENMUX_API_KEY
+      # Add later for the OpenCode Go subscription, then set AI_DEFAULT_PROVIDER=opencode_go and
+      # AI_DEFAULT_MODEL=deepseek-v4.1-flash (ZenMux stays as the fallback).
+      - key: OPENCODE_GO_API_KEY
         sync: false

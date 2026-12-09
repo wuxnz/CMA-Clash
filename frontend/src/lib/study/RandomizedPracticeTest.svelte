@@ -249,7 +249,7 @@ SPDX-License-Identifier: MPL-2.0
 					</p>
 					<AskTutorLink
 						class="mt-2 inline-block"
-						label={pickedIndex !== null && !isRight ? 'Why was I wrong? Ask the AI tutor' : 'Ask the AI tutor'}
+						label={pickedIndex !== null && !isRight ? 'Why was I wrong? Ask AI tutor' : 'Ask AI tutor'}
 						context={{
 							context_type: 'study_card',
 							student_answer: pickedIndex ?? undefined,

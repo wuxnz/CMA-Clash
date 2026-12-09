@@ -268,6 +268,69 @@ class OpenAICompatibleProvider(ChatProvider):
             type="done", usage=usage or Usage(), finish_reason=finish_reason, model=model or request.model
         )
 
+    # -- audio -------------------------------------------------------------------------
+
+    async def transcribe(
+        self, *, model: str, audio_b64: str, audio_format: str, language: str | None = None
+    ) -> dict[str, Any]:
+        """Speech to text via ``/audio/transcriptions``.
+
+        ZenMux takes JSON with base64 ``input_audio``; OpenAI-style servers take multipart.
+        JSON is tried first and multipart is used if the server rejects it.
+        """
+        if not self.is_configured():
+            raise ProviderError(f"AI provider '{self.name}' is not configured")
+        url = f"{self.base_url}/audio/transcriptions"
+        body: dict[str, Any] = {"model": model, "input_audio": {"data": audio_b64, "format": audio_format}}
+        if language:
+            body["language"] = language
+        try:
+            async with self._client() as client:
+                resp = await client.post(url, json=body, headers=self.headers())
+                if resp.status_code in (400, 415, 422) and "input_audio" in resp.text:
+                    import base64
+
+                    files = {"file": (f"speech.{audio_format}", base64.b64decode(audio_b64))}
+                    data = {"model": model, **({"language": language} if language else {})}
+                    headers = {k: v for k, v in self.headers().items() if k.lower() != "content-type"}
+                    resp = await client.post(url, data=data, files=files, headers=headers)
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            raise ProviderError(f"{self.name} transcription failed: {exc.__class__.__name__}", retryable=True) from exc
+        if resp.status_code >= 400:
+            self._raise_for_status(resp.status_code, resp.text)
+        data = resp.json()
+        return {"text": str(data.get("text") or "").strip(), "usage": data.get("usage") or {}}
+
+    async def speech(
+        self, *, model: str, text: str, voice: str | None = None, response_format: str | None = None
+    ) -> tuple[bytes, str, dict[str, Any]]:
+        """Text to speech via ``/audio/speech``. Returns (audio bytes, mime type, usage).
+
+        ZenMux returns JSON with base64 audio (PCM by default); OpenAI-style servers return raw audio.
+        """
+        if not self.is_configured():
+            raise ProviderError(f"AI provider '{self.name}' is not configured")
+        body: dict[str, Any] = {"model": model, "input": text}
+        if voice:
+            body["voice"] = voice
+        if response_format:
+            body["response_format"] = response_format
+        try:
+            async with self._client() as client:
+                resp = await client.post(f"{self.base_url}/audio/speech", json=body, headers=self.headers())
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            raise ProviderError(f"{self.name} speech failed: {exc.__class__.__name__}", retryable=True) from exc
+        if resp.status_code >= 400:
+            self._raise_for_status(resp.status_code, resp.text)
+        ctype = resp.headers.get("content-type", "")
+        if "application/json" in ctype:
+            import base64
+
+            data = resp.json()
+            audio = base64.b64decode(data.get("audio") or "")
+            return audio, str(data.get("mime_type") or "audio/L16;rate=24000"), data.get("usage") or {}
+        return resp.content, ctype.split(";")[0] or "audio/mpeg", {}
+
     # -- catalog -----------------------------------------------------------------------
 
     async def list_models(self) -> list[dict[str, Any]]:

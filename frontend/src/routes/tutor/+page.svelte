@@ -68,25 +68,16 @@ SPDX-License-Identifier: MPL-2.0
 	<title>CMA Clash: AI Tutor</title>
 </svelte:head>
 
-<div class="max-w-6xl mx-auto w-full px-4 py-6 flex flex-col h-[calc(100dvh-4.5rem)] min-h-[32rem]">
-	<div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-		<div>
-			<p class="eyebrow">Study</p>
-			<h1 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">AI Tutor</h1>
-		</div>
-		<a class="btn btn-secondary btn-sm w-auto" href={resolve('/tutor/practice')}
-			>Generate practice questions</a
-		>
-	</div>
+<div
+	class="max-w-5xl mx-auto w-full px-4 pt-3 pb-3 flex flex-col h-[calc(100dvh-4.5rem)] min-h-[28rem]"
+>
 	{#if browser}
-		<div class="flex-1 min-h-0">
-			<TutorPanel
-				{initialContext}
-				initialConversationId={conversationId}
-				initialPrompt={params.get('prompt')}
-				initialAction={params.get('action') as ExplanationAction | null}
-				{onConversationChange}
-			/>
-		</div>
+		<TutorPanel
+			{initialContext}
+			initialConversationId={conversationId}
+			initialPrompt={params.get('prompt')}
+			initialAction={params.get('action') as ExplanationAction | null}
+			{onConversationChange}
+		/>
 	{/if}
 </div>

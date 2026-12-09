@@ -12,30 +12,41 @@ It is a module of the FastAPI backend (`classquiz/ai_tutor/`) and the SvelteKit 
 (`frontend/src/lib/ai-tutor/`, `frontend/src/lib/components/ai-tutor/`, `/tutor`). It is **off by default** and the
 rest of the platform behaves exactly as before when it is disabled or a provider is down.
 
-## Enabling it
+## Enabling it (ZenMux)
 
-Set these on the backend (environment or `.env`). Keys stay server-side and are never returned to the browser.
+ZenMux is the default provider for chat, voice input and voice output, so one key is enough.
+
+1. Create an API key in the ZenMux console (pay-as-you-go balance or a ZenMux subscription).
+2. Set these on the backend (Render dashboard, `docker-compose.yml`, or `.env`). Keys stay server-side.
+
+   ```env
+   AI_TUTOR_ENABLED=true
+   ZENMUX_API_KEY=...
+   ```
+
+   Everything else has working defaults:
+
+   | Purpose | Model (ZenMux slug) |
+   |---|---|
+   | Chat (primary) | `deepseek/deepseek-v4.1-flash` |
+   | Chat (fallback) | `z-ai/glm-5.3-flash` |
+   | Speech-to-text | `qwen/qwen3-asr-flash` |
+   | Text-to-speech | `google/gemini-3.1-flash-tts-preview` (voice `Kore`) |
+
+3. Run `alembic upgrade head` (revision `d4e5f6a7b8c9`) and restart. The backend logs any configuration problem at
+   startup; `GET /api/v1/clash/ai/status` should report `"available": true`.
+4. As a site admin, `GET /api/v1/clash/ai/admin/models?provider=zenmux` lists ZenMux's live catalog if you want to
+   switch models (`AI_DEFAULT_MODEL`, `AI_SECONDARY_MODEL`, `AI_STT_MODEL`, `AI_TTS_MODEL`).
+
+### Adding OpenCode Go later
+
+Add the key and make it primary; ZenMux stays as the fallback and keeps handling voice:
 
 ```env
-AI_TUTOR_ENABLED=true
-
-# Primary: OpenCode Go subscription
+OPENCODE_GO_API_KEY=...
 AI_DEFAULT_PROVIDER=opencode_go
 AI_DEFAULT_MODEL=deepseek-v4.1-flash
-OPENCODE_GO_API_KEY=...
-
-# Failover: ZenMux
-AI_SECONDARY_PROVIDER=zenmux
-AI_SECONDARY_MODEL=z-ai/glm-5.3-flash
-ZENMUX_API_KEY=...
 ```
-
-Then run `alembic upgrade head` (new revision `d4e5f6a7b8c9`). On startup the backend logs any configuration
-problem and indexes the question bank for the tutor in the background.
-
-**Verify model ids before going live.** Catalogs change. As a site admin, call
-`GET /api/v1/clash/ai/admin/models?provider=opencode_go` (and `provider=zenmux`) to list the live catalog, and set the
-model ids from it.
 
 ### Providers
 
@@ -59,8 +70,8 @@ result is always validated with Pydantic.
 | Variable | Default | Purpose |
 |---|---|---|
 | `AI_TUTOR_ENABLED` | `false` | Master switch (admins can also toggle at runtime). |
-| `AI_DEFAULT_PROVIDER` / `AI_DEFAULT_MODEL` | `opencode_go` / `deepseek-v4.1-flash` | Primary route. |
-| `AI_SECONDARY_PROVIDER` / `AI_SECONDARY_MODEL` | unset | Failover route. |
+| `AI_DEFAULT_PROVIDER` / `AI_DEFAULT_MODEL` | `zenmux` / `deepseek/deepseek-v4.1-flash` | Primary route. |
+| `AI_SECONDARY_PROVIDER` / `AI_SECONDARY_MODEL` | `zenmux` / `z-ai/glm-5.3-flash` | Failover route. |
 | `AI_MULTIMODAL_PROVIDER` / `AI_MULTIMODAL_MODEL` | unset | Image-capable route. |
 | `AI_TEMPERATURE` | `0.4` | |
 | `AI_MAX_OUTPUT_TOKENS` | `4096` | Hints during live questions are capped at 600. |
@@ -71,7 +82,10 @@ result is always validated with Pydantic.
 | `AI_PER_MINUTE_USER_LIMIT` | `12` | Burst limit. |
 | `AI_MAX_CONCURRENT_REQUESTS` | `3` | Concurrent generations per user. |
 | `AI_DAILY_USER_SPEND_LIMIT_USD` | `0` (off) | Uses `AI_MODEL_PRICES` estimates. |
-| `AI_MODEL_PRICES` | `{}` | JSON `{"model-id": [input_usd_per_1M, output_usd_per_1M]}`. |
+| `AI_MODEL_PRICES` | built-in list prices for the default ZenMux models | JSON `{"model-id": [input_usd_per_1M, output_usd_per_1M]}` overrides. |
+| `AI_VOICE_ENABLED` / `AI_VOICE_PROVIDER` | `true` / `zenmux` | Server voice. Without a configured provider the browser's built-in speech is used where available. |
+| `AI_STT_MODEL` / `AI_TTS_MODEL` / `AI_TTS_VOICE` | see above | |
+| `AI_VOICE_MAX_SECONDS` / `AI_TTS_MAX_CHARS` / `AI_VOICE_DAILY_USER_LIMIT` | `60` / `2500` / `150` | Recording length, spoken answer length, voice requests per user per day. |
 | `AI_RETRIEVAL_ENABLED` | `true` | Internal retrieval (question bank, study guides, approved documents). |
 | `AI_EXTERNAL_SEARCH_ENABLED` | `true` | MedlinePlus / NCBI Bookshelf, used only when internal content is insufficient. |
 | `AI_MCP_ENABLED` / `AI_MCP_SERVERS` | `false` / `[]` | Optional MCP tools (below). |
@@ -100,6 +114,23 @@ Redis under `ai_tutor:config`. Credentials and endpoints can only be set in the 
 
 Streaming uses Server-Sent Events over `POST` (not Socket.IO), with events `user_message`, `status`, `delta`,
 `replace`, `citations`, `done`, `error`. "Stop" calls `/cancel`; the partial answer is saved as `cancelled`.
+
+## Voice
+
+Students can talk to the tutor three ways, all from the message box:
+
+* **Dictate** (mic button): speech is transcribed into the message box to edit before sending.
+* **Read aloud** (speaker icon under an answer): plays the answer.
+* **Talk** (waveform button): hands-free conversation. The tutor listens, detects the pause at the end of a
+  question, answers, reads the answer aloud, then listens again. Tap the circle to finish speaking early or to
+  interrupt the answer.
+
+Server voice goes through `POST /voice/transcribe` (base64 audio, at most `AI_VOICE_MAX_SECONDS`) and
+`POST /voice/speech` (an assistant message id; the server converts the Markdown to plain sentences without citation
+markers and returns WAV). Only the owner of a message can have it read aloud. ZenMux returns raw PCM, which the
+backend wraps as WAV. Voice requests use the same per-minute limit as chat plus their own daily cap, and are recorded
+in `ai_usage` as `stt` / `tts`. If server voice is unavailable, the browser's Web Speech APIs are used (Chrome, Edge
+and Safari support dictation; most browsers support speech output).
 
 ## Competitive integrity
 
@@ -189,9 +220,10 @@ protection, ownership, rate limits, practice validation, knowledge approval and 
 
 ## Not done yet
 
-* Model ids are configurable defaults and were not verified against live catalogs (no keys were available).
+* The default ZenMux model slugs come from ZenMux's published model pages and API docs; they were not exercised with a real key.
 * The live Meilisearch question index path is implemented but was only exercised through its database fallback.
 * Embedding/vector retrieval: `knowledge_chunks.embedding` exists, retrieval is lexical with medical synonym expansion.
 * Image upload for multimodal questions: routing exists, there is no upload UI yet.
 * Admin features are API-only; there is no admin screen for them yet.
+* Spoken answers start after the full text answer is ready (no sentence-by-sentence streaming of audio yet).
 * The 100–200 question medical evaluation benchmark (spec §18.3) still needs to be written and run per candidate model.

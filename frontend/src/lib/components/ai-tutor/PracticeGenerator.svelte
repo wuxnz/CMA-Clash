@@ -32,8 +32,13 @@ SPDX-License-Identifier: MPL-2.0
 
 	let certifications = $state<Certification[]>([]);
 	let topics = $state<Topic[]>([]);
-	let certification = $state(initialCertification ?? '');
-	let topic = $state(initialTopic ?? '');
+	let topicChoice = $state(
+		initialTopic
+			? `topic:${initialTopic}`
+			: initialCertification
+				? `cert:${initialCertification}`
+				: ''
+	);
 	let difficulty = $state('intermediate');
 	let count = $state(5);
 	let format = $state('multiple_choice');
@@ -44,23 +49,10 @@ SPDX-License-Identifier: MPL-2.0
 	let session = $state<PracticeSession | null>(null);
 	let answers = $state<(string | null)[]>([]);
 
-	const certTopics = $derived(
-		certification
-			? topics.filter(
-					(t) =>
-						t.certification_id ===
-						certifications.find((c) => c.slug === certification)?.id
-				)
-			: topics
-	);
 	const answeredCount = $derived(answers.filter((a) => a !== null && a !== '').length);
 
 	onMount(async () => {
 		[certifications, topics] = await Promise.all([fetchCertifications(), fetchTopics()]);
-		if (topic && !certification) {
-			const t = topics.find((x) => x.slug === topic);
-			certification = certifications.find((c) => c.id === t?.certification_id)?.slug ?? '';
-		}
 		if (initialSessionId) await load(initialSessionId);
 	});
 
@@ -79,8 +71,10 @@ SPDX-License-Identifier: MPL-2.0
 		session = null;
 		try {
 			session = await tutorApi.generatePractice({
-				certification_slug: certification || undefined,
-				topic_slug: topic || undefined,
+				certification_slug: topicChoice.startsWith('cert:')
+					? topicChoice.slice(5)
+					: undefined,
+				topic_slug: topicChoice.startsWith('topic:') ? topicChoice.slice(6) : undefined,
 				difficulty,
 				count,
 				question_format: format,
@@ -110,66 +104,92 @@ SPDX-License-Identifier: MPL-2.0
 
 {#if !session}
 	<form
-		class="grid gap-4 sm:grid-cols-2 border border-line p-5"
+		class="space-y-5"
 		onsubmit={(e) => {
 			e.preventDefault();
 			generate();
 		}}
 	>
-		<label class="grid gap-1 text-sm">
-			<span class="text-ink-muted">Certification</span>
-			<select class="ledger-input" bind:value={certification} onchange={() => (topic = '')}>
-				<option value="">Any</option>
-				{#each certifications as c (c.id)}<option value={c.slug}>{c.name}</option>{/each}
-			</select>
-		</label>
-		<label class="grid gap-1 text-sm">
+		<label class="grid gap-1.5 text-sm">
 			<span class="text-ink-muted">Topic</span>
-			<select class="ledger-input" bind:value={topic}>
-				<option value="">Whole certification</option>
-				{#each certTopics as t (t.id)}<option value={t.slug}>{t.name}</option>{/each}
+			<select class="ledger-input" bind:value={topicChoice} required>
+				<option value="" disabled>Choose a topic</option>
+				{#each certifications as c (c.id)}
+					<option value={`cert:${c.slug}`}>{c.name}: all topics</option>
+					<optgroup label={c.name}>
+						{#each topics.filter((t) => t.certification_id === c.id) as t (t.id)}
+							<option value={`topic:${t.slug}`}>{t.name}</option>
+						{/each}
+					</optgroup>
+				{/each}
 			</select>
 		</label>
-		<label class="grid gap-1 text-sm">
-			<span class="text-ink-muted">Difficulty</span>
-			<select class="ledger-input" bind:value={difficulty}>
-				<option value="beginner">Beginner</option>
-				<option value="intermediate">Intermediate</option>
-				<option value="advanced">Advanced</option>
-			</select>
-		</label>
-		<label class="grid gap-1 text-sm">
-			<span class="text-ink-muted">Format</span>
-			<select class="ledger-input" bind:value={format}>
-				<option value="multiple_choice">Multiple choice</option>
-				<option value="true_false">True / false</option>
-				<option value="short_answer">Short answer</option>
-			</select>
-		</label>
-		<label class="grid gap-1 text-sm">
-			<span class="text-ink-muted">Questions</span>
-			<input class="ledger-input" type="number" min="1" max="10" bind:value={count} />
-		</label>
-		<label class="grid gap-1 text-sm">
-			<span class="text-ink-muted">Focus (optional)</span>
-			<input
-				class="ledger-input"
-				maxlength="200"
-				placeholder="e.g. tube additives"
-				bind:value={focus}
-			/>
-		</label>
-		<div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+		<div class="grid sm:grid-cols-2 gap-5">
+			<fieldset class="grid gap-1.5 text-sm">
+				<legend class="text-ink-muted mb-1.5">Difficulty</legend>
+				<div class="flex gap-1" role="radiogroup">
+					{#each [['beginner', 'Easy'], ['intermediate', 'Medium'], ['advanced', 'Hard']] as [value, label] (value)}
+						<button
+							type="button"
+							role="radio"
+							aria-checked={difficulty === value}
+							class="chip flex-1 min-h-10 text-sm {difficulty === value
+								? 'chip-active'
+								: ''}"
+							onclick={() => (difficulty = value)}>{label}</button
+						>
+					{/each}
+				</div>
+			</fieldset>
+			<fieldset class="grid gap-1.5 text-sm">
+				<legend class="text-ink-muted mb-1.5">Questions</legend>
+				<div class="flex gap-1" role="radiogroup">
+					{#each [5, 10] as n (n)}
+						<button
+							type="button"
+							role="radio"
+							aria-checked={count === n}
+							class="chip flex-1 min-h-10 text-sm {count === n ? 'chip-active' : ''}"
+							onclick={() => (count = n)}>{n}</button
+						>
+					{/each}
+				</div>
+			</fieldset>
+		</div>
+		<details class="text-sm">
+			<summary class="cursor-pointer text-ink-muted hover:text-ink select-none"
+				>More options</summary
+			>
+			<div class="grid sm:grid-cols-2 gap-4 mt-3">
+				<label class="grid gap-1.5">
+					<span class="text-ink-muted">Format</span>
+					<select class="ledger-input" bind:value={format}>
+						<option value="multiple_choice">Multiple choice</option>
+						<option value="true_false">True / false</option>
+						<option value="short_answer">Short answer</option>
+					</select>
+				</label>
+				<label class="grid gap-1.5">
+					<span class="text-ink-muted">Focus on</span>
+					<input
+						class="ledger-input"
+						maxlength="200"
+						placeholder="e.g. tube additives"
+						bind:value={focus}
+					/>
+				</label>
+			</div>
+		</details>
+		<div>
 			<button
 				type="submit"
-				class="btn btn-primary"
-				disabled={generating || (!certification && !topic)}
+				class="btn btn-primary w-full sm:w-auto"
+				disabled={generating || !topicChoice}
 			>
-				{generating ? 'Generating and checking…' : 'Generate practice'}
+				{generating ? 'Writing and checking questions…' : 'Generate practice set'}
 			</button>
-			<p class="text-xs text-ink-subtle">
-				Questions are grounded in CMA Clash study material, checked twice, and private to
-				you.
+			<p class="text-xs text-ink-subtle mt-2">
+				Based on CMA Clash study material, double-checked, and private to you.
 			</p>
 		</div>
 	</form>

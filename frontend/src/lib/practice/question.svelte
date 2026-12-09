@@ -134,7 +134,7 @@ SPDX-License-Identifier: MPL-2.0
 				{#if quizId && questionIndex !== null}
 					<AskTutorLink
 						class="block text-center"
-						label="Explain this with the AI tutor"
+						label="Ask AI tutor about this"
 						context={{
 							context_type: 'quiz_question',
 							quiz_id: quizId,

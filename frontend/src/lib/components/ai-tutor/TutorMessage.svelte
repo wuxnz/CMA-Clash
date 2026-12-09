@@ -5,6 +5,7 @@ SPDX-License-Identifier: MPL-2.0
 -->
 
 <script lang="ts">
+	import { Copy, Check, Volume2, Square, RefreshCw, ThumbsUp, ThumbsDown } from '@lucide/svelte';
 	import type { Citation, TutorMessage } from '$lib/ai-tutor/api';
 	import { renderTutorMarkdown } from '$lib/ai-tutor/markdown';
 	import SourceReferences from './SourceReferences.svelte';
@@ -13,7 +14,10 @@ SPDX-License-Identifier: MPL-2.0
 		message: TutorMessage;
 		streaming?: boolean;
 		canRegenerate?: boolean;
+		canSpeak?: boolean;
+		speaking?: boolean;
 		onRegenerate?: () => void;
+		onSpeak?: () => void;
 		onFeedback?: (_rating: 1 | -1, _reason?: string) => void;
 	}
 
@@ -21,7 +25,10 @@ SPDX-License-Identifier: MPL-2.0
 		message,
 		streaming = false,
 		canRegenerate = false,
+		canSpeak = false,
+		speaking = false,
 		onRegenerate,
+		onSpeak,
 		onFeedback
 	}: Props = $props();
 
@@ -34,6 +41,7 @@ SPDX-License-Identifier: MPL-2.0
 	const html = $derived(
 		message.role === 'assistant' ? renderTutorMarkdown(message.content, known, idPrefix) : ''
 	);
+	const saved = $derived(!message.id.startsWith('local-'));
 
 	async function copy() {
 		try {
@@ -54,24 +62,24 @@ SPDX-License-Identifier: MPL-2.0
 	const REASONS = [
 		{ id: 'incorrect', label: 'Incorrect' },
 		{ id: 'unclear', label: 'Unclear' },
-		{ id: 'conflicts_with_answer_key', label: 'Conflicts with the answer key' },
-		{ id: 'unsafe', label: 'Unsafe' },
+		{ id: 'conflicts_with_answer_key', label: 'Disagrees with the answer key' },
 		{ id: 'other', label: 'Other' }
 	];
+
+	const iconBtn =
+		'inline-flex items-center justify-center w-8 h-8 text-ink-subtle hover:text-ink hover:bg-elevated transition';
 </script>
 
 {#if message.role === 'user'}
 	<div class="flex justify-end">
-		<div
-			class="max-w-[85%] bg-primary-soft text-ink px-4 py-2.5 whitespace-pre-wrap break-words"
-		>
+		<div class="max-w-[85%] bg-elevated text-ink px-4 py-2.5 whitespace-pre-wrap break-words">
 			{message.content}
 		</div>
 	</div>
 {:else}
-	<article class="max-w-full" aria-busy={streaming}>
+	<article class="group" aria-busy={streaming}>
 		<div
-			class="prose prose-sm max-w-none text-ink prose-headings:text-ink prose-strong:text-ink prose-a:text-primary dark:prose-invert tutor-prose"
+			class="prose prose-sm sm:prose-base max-w-none text-ink prose-headings:text-ink prose-strong:text-ink prose-a:text-primary dark:prose-invert tutor-prose"
 		>
 			<!-- Sanitized with DOMPurify in renderTutorMarkdown. -->
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
@@ -84,32 +92,50 @@ SPDX-License-Identifier: MPL-2.0
 		{#if message.status === 'cancelled'}
 			<p class="text-xs text-ink-subtle mt-1">Stopped.</p>
 		{/if}
-		{#if !streaming}
+		{#if !streaming && message.content}
 			<SourceReferences citations={message.citations ?? []} {idPrefix} />
-			<div class="mt-2 flex flex-wrap items-center gap-1 text-xs text-ink-subtle">
-				<button type="button" class="px-2 py-1 hover:text-ink" onclick={copy}
-					>{copied ? 'Copied' : 'Copy'}</button
-				>
+			<div class="mt-1 -ml-2 flex items-center text-ink-subtle">
+				<button type="button" class={iconBtn} onclick={copy} aria-label="Copy" title="Copy">
+					{#if copied}<Check size={16} />{:else}<Copy size={16} />{/if}
+				</button>
+				{#if canSpeak}
+					<button
+						type="button"
+						class="{iconBtn} {speaking ? 'text-primary' : ''}"
+						onclick={() => onSpeak?.()}
+						aria-label={speaking ? 'Stop reading' : 'Read aloud'}
+						title={speaking ? 'Stop reading' : 'Read aloud'}
+					>
+						{#if speaking}<Square size={15} />{:else}<Volume2 size={16} />{/if}
+					</button>
+				{/if}
 				{#if canRegenerate}
 					<button
 						type="button"
-						class="px-2 py-1 hover:text-ink"
-						onclick={() => onRegenerate?.()}>Regenerate</button
+						class={iconBtn}
+						onclick={() => onRegenerate?.()}
+						aria-label="Regenerate"
+						title="Regenerate"><RefreshCw size={15} /></button
 					>
 				{/if}
-				{#if onFeedback && !message.id.startsWith('local-')}
+				{#if onFeedback && saved}
 					<button
 						type="button"
-						class="px-2 py-1 hover:text-ink {rated === 1 ? 'text-success' : ''}"
+						class="{iconBtn} {rated === 1 ? 'text-success' : ''}"
 						aria-pressed={rated === 1}
-						onclick={() => rate(1)}>Helpful</button
+						aria-label="Helpful"
+						title="Helpful"
+						onclick={() => rate(1)}><ThumbsUp size={15} /></button
 					>
 					<button
 						type="button"
-						class="px-2 py-1 hover:text-ink {rated === -1 ? 'text-danger' : ''}"
+						class="{iconBtn} {rated === -1 ? 'text-danger' : ''}"
 						aria-pressed={rated === -1}
 						aria-expanded={showReasons}
-						onclick={() => (showReasons = !showReasons)}>Not helpful</button
+						aria-label="Not helpful"
+						title="Not helpful"
+						onclick={() => (showReasons = !showReasons)}
+						><ThumbsDown size={15} /></button
 					>
 				{/if}
 			</div>

@@ -114,7 +114,7 @@
 				<AskTutorLink
 					class="mt-2 inline-block"
 					newTab
-					label="Explain this with the AI tutor"
+					label="Ask AI tutor about this"
 					context={{ context_type: 'game_question', ...tutorContext }}
 					action={correct ? 'teach_concept' : 'explain_mine'}
 				/>

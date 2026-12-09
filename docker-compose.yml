@@ -48,12 +48,8 @@ services:
 
       # --- AI TUTOR (optional, see docs/AI_TUTOR.md) ---
       # AI_TUTOR_ENABLED: "true"
-      # AI_DEFAULT_PROVIDER: "opencode_go"      # opencode_go | zenmux | openrouter | custom
-      # AI_DEFAULT_MODEL: "deepseek-v4.1-flash" # verify in Site admin → AI tutor → model catalog
-      # OPENCODE_GO_API_KEY: ""
-      # AI_SECONDARY_PROVIDER: "zenmux"
-      # AI_SECONDARY_MODEL: "z-ai/glm-5.3-flash"
-      # ZENMUX_API_KEY: ""
+      # ZENMUX_API_KEY: ""            # chat + voice; defaults: deepseek/deepseek-v4.1-flash, fallback z-ai/glm-5.3-flash
+      # OPENCODE_GO_API_KEY: ""       # optional; then AI_DEFAULT_PROVIDER: "opencode_go", AI_DEFAULT_MODEL: "deepseek-v4.1-flash"
 
       # --- EXTERNAL API CONFIG ---
       # HCAPTCHA_KEY: ""

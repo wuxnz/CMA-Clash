@@ -8,12 +8,12 @@ SPDX-License-Identifier: MPL-2.0
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import type { Pathname } from '$app/types';
+	import { History, SquarePen } from '@lucide/svelte';
 	import {
 		tutorApi,
 		sendMessage,
 		regenerate as regenerateStream,
 		TutorApiError,
-		type Citation,
 		type ContextSummary,
 		type Conversation,
 		type ExplanationAction,
@@ -23,19 +23,27 @@ SPDX-License-Identifier: MPL-2.0
 		type TutorMode,
 		type TutorStatus
 	} from '$lib/ai-tutor/api';
+	import {
+		detectVoiceSupport,
+		listen,
+		Speaker,
+		VoiceError,
+		type ListenSession,
+		type VoicePhase,
+		type VoiceSupport
+	} from '$lib/ai-tutor/voice';
 	import TutorMessage from './TutorMessage.svelte';
 	import TutorComposer from './TutorComposer.svelte';
-	import TutorModeSelector from './TutorModeSelector.svelte';
 	import SuggestedQuestions from './SuggestedQuestions.svelte';
 	import ConversationHistory from './ConversationHistory.svelte';
 	import QuizExplanation from './QuizExplanation.svelte';
+	import VoiceConversation from './VoiceConversation.svelte';
 
 	interface Props {
 		initialContext?: TutorContextRequest | null;
 		initialConversationId?: string | null;
 		initialPrompt?: string | null;
 		initialAction?: ExplanationAction | null;
-		showHistory?: boolean;
 		onConversationChange?: (_id: string | null) => void;
 	}
 
@@ -44,9 +52,17 @@ SPDX-License-Identifier: MPL-2.0
 		initialConversationId = null,
 		initialPrompt = null,
 		initialAction = null,
-		showHistory = true,
 		onConversationChange
 	}: Props = $props();
+
+	const ACTION_LABELS: Record<string, string> = {
+		explain_mine: 'Why was I wrong?',
+		explain_correct: 'Explain the answer',
+		explain_all: 'Explain every choice',
+		teach_concept: 'Teach me the concept',
+		similar_question: 'Try a similar question',
+		hint: 'Give me a hint'
+	};
 
 	let status = $state<TutorStatus | null>(null);
 	let loadError = $state<string | null>(null);
@@ -55,14 +71,28 @@ SPDX-License-Identifier: MPL-2.0
 	let messages = $state<Message[]>([]);
 	let streamingId = $state<string | null>(null);
 	let statusLabel = $state<string | null>(null);
-	let error = $state<{ message: string; retry?: () => void } | null>(null);
+	let error = $state<string | null>(null);
 	let mode = $state<TutorMode>('explain');
 	let suggestions = $state<string[]>([]);
 	let historyOpen = $state(false);
 	let pendingContext = $state<TutorContextRequest | null>(initialContext);
+	let composerText = $state('');
 	let scroller: HTMLDivElement | undefined = $state();
 	let controller: AbortController | null = null;
 	let stopTimer: ReturnType<typeof setTimeout> | null = null;
+
+	// Voice
+	let voice = $state<VoiceSupport>({ input: false, output: false, server: false });
+	let speaker: Speaker | null = null;
+	let speakingId = $state<string | null>(null);
+	let dictating = $state(false);
+	let dictation: ListenSession | null = null;
+	let voiceOn = $state(false);
+	let voicePhase = $state<VoicePhase>('idle');
+	let voiceLevel = $state(0);
+	let voiceHeard = $state('');
+	let voiceError = $state<string | null>(null);
+	let voiceSession: ListenSession | null = null;
 
 	const busy = $derived(streamingId !== null);
 	const context = $derived<ContextSummary | null>(active?.context ?? null);
@@ -75,6 +105,7 @@ SPDX-License-Identifier: MPL-2.0
 	const lastAssistantId = $derived(
 		[...messages].reverse().find((m) => m.role === 'assistant')?.id ?? null
 	);
+	const contextLabel = $derived(context?.topic?.name ?? context?.certification?.name ?? null);
 
 	async function scrollToEnd() {
 		await tick();
@@ -82,11 +113,10 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	async function refreshList() {
-		if (!showHistory) return;
 		try {
 			conversations = await tutorApi.listConversations();
 		} catch {
-			/* list is optional */
+			/* optional */
 		}
 	}
 
@@ -115,21 +145,20 @@ SPDX-License-Identifier: MPL-2.0
 			onConversationChange?.(conv.id);
 			await scrollToEnd();
 		} catch (e) {
-			error = {
-				message: e instanceof TutorApiError ? e.message : 'Could not open the conversation.'
-			};
+			error = e instanceof TutorApiError ? e.message : 'Could not open the conversation.';
 		}
 	}
 
-	async function startNew(ctx: TutorContextRequest | null = null) {
+	async function startNew() {
 		controller?.abort();
+		endVoice();
 		active = null;
 		messages = [];
 		error = null;
 		historyOpen = false;
-		pendingContext = ctx;
+		pendingContext = null;
 		onConversationChange?.(null);
-		await loadSuggestions(ctx);
+		await loadSuggestions(null);
 	}
 
 	async function ensureConversation(): Promise<Conversation | null> {
@@ -145,46 +174,9 @@ SPDX-License-Identifier: MPL-2.0
 			onConversationChange?.(conv.id);
 			return conv;
 		} catch (e) {
-			error = {
-				message: e instanceof TutorApiError ? e.message : 'Could not start a conversation.'
-			};
+			error = e instanceof TutorApiError ? e.message : 'Could not start a conversation.';
 			return null;
 		}
-	}
-
-	function handlers(placeholderId: string, localUserId: string | null): StreamHandlers {
-		const update = (fn: (_m: Message) => void) => {
-			const idx = messages.findIndex((m) => m.id === placeholderId);
-			if (idx >= 0) fn(messages[idx]);
-		};
-		return {
-			onUserMessage: (m) => {
-				if (localUserId) {
-					const idx = messages.findIndex((x) => x.id === localUserId);
-					if (idx >= 0) messages[idx] = m;
-				}
-			},
-			onStatus: (label) => (statusLabel = label),
-			onDelta: (text) => {
-				statusLabel = null;
-				update((m) => (m.content += text));
-				void scrollToEnd();
-			},
-			onReplace: (text) => update((m) => (m.content = text)),
-			onCitations: (items: Citation[]) => update((m) => (m.citations = items)),
-			onDone: (m) => {
-				const idx = messages.findIndex((x) => x.id === placeholderId);
-				if (idx >= 0) messages[idx] = m;
-				finish();
-				void refreshList();
-			},
-			onError: (_code, message) => {
-				const idx = messages.findIndex((x) => x.id === placeholderId);
-				if (idx >= 0 && !messages[idx].content) messages.splice(idx, 1);
-				error = { message };
-				finish();
-			}
-		};
 	}
 
 	function finish() {
@@ -197,27 +189,72 @@ SPDX-License-Identifier: MPL-2.0
 
 	function placeholder(): Message {
 		const id = `local-a-${crypto.randomUUID()}`;
-		const msg: Message = {
-			id,
-			role: 'assistant',
-			content: '',
-			status: 'streaming',
-			citations: []
-		};
-		messages.push(msg);
+		messages.push({ id, role: 'assistant', content: '', status: 'streaming', citations: [] });
 		streamingId = id;
-		statusLabel = 'Preparing explanation';
-		return msg;
+		statusLabel = 'Thinking…';
+		return messages[messages.length - 1];
 	}
 
-	async function send(text: string, action?: ExplanationAction) {
-		if (busy) return;
+	/** Stream one answer. Resolves with the saved assistant message, or null on error. */
+	function streamInto(
+		placeholderId: string,
+		localUserId: string | null,
+		run: (_h: StreamHandlers, _s: AbortSignal) => Promise<void>
+	): Promise<Message | null> {
+		return new Promise((resolveMessage) => {
+			const find = () => messages.findIndex((m) => m.id === placeholderId);
+			let settled = false;
+			const settle = (m: Message | null) => {
+				if (settled) return;
+				settled = true;
+				finish();
+				resolveMessage(m);
+			};
+			controller = new AbortController();
+			const handlers: StreamHandlers = {
+				onUserMessage: (m) => {
+					const idx = messages.findIndex((x) => x.id === localUserId);
+					if (idx >= 0) messages[idx] = m;
+				},
+				onStatus: (label) => (statusLabel = label),
+				onDelta: (text) => {
+					statusLabel = null;
+					const idx = find();
+					if (idx >= 0) messages[idx].content += text;
+					void scrollToEnd();
+				},
+				onReplace: (text) => {
+					const idx = find();
+					if (idx >= 0) messages[idx].content = text;
+				},
+				onCitations: (items) => {
+					const idx = find();
+					if (idx >= 0) messages[idx].citations = items;
+				},
+				onDone: (m) => {
+					const idx = find();
+					if (idx >= 0) messages[idx] = m;
+					void refreshList();
+					settle(m);
+				},
+				onError: (_code, message) => {
+					const idx = find();
+					if (idx >= 0 && !messages[idx].content) messages.splice(idx, 1);
+					error = message;
+					settle(null);
+				}
+			};
+			run(handlers, controller.signal).then(() => settle(null));
+		});
+	}
+
+	async function send(text: string, action?: ExplanationAction): Promise<Message | null> {
+		if (busy) return null;
 		error = null;
 		const conv = await ensureConversation();
-		if (!conv) return;
+		if (!conv) return null;
 		const localUserId = `local-u-${crypto.randomUUID()}`;
-		const label =
-			text || status?.actions.find((a) => a.id === action)?.label || 'Give me a hint';
+		const label = text || (action ? ACTION_LABELS[action] : '');
 		messages.push({
 			id: localUserId,
 			role: 'user',
@@ -227,14 +264,9 @@ SPDX-License-Identifier: MPL-2.0
 		});
 		const ph = placeholder();
 		await scrollToEnd();
-		controller = new AbortController();
-		await sendMessage(
-			conv.id,
-			{ content: text, action, mode },
-			handlers(ph.id, localUserId),
-			controller.signal
+		return streamInto(ph.id, localUserId, (h, s) =>
+			sendMessage(conv.id, { content: text, action, mode }, h, s)
 		);
-		if (streamingId === ph.id) finish(); // stream ended without done/error
 	}
 
 	async function regenerate() {
@@ -246,10 +278,9 @@ SPDX-License-Identifier: MPL-2.0
 				break;
 			}
 		}
+		const conv = active;
 		const ph = placeholder();
-		controller = new AbortController();
-		await regenerateStream(active.id, handlers(ph.id, null), controller.signal);
-		if (streamingId === ph.id) finish();
+		await streamInto(ph.id, null, (h, s) => regenerateStream(conv.id, h, s));
 	}
 
 	async function stop() {
@@ -263,11 +294,8 @@ SPDX-License-Identifier: MPL-2.0
 		// Give the server a moment to save the partial answer, then drop the connection.
 		stopTimer = setTimeout(() => {
 			controller?.abort();
-			const id = streamingId;
-			if (id) {
-				const m = messages.find((x) => x.id === id);
-				if (m) m.status = 'cancelled';
-			}
+			const m = messages.find((x) => x.id === streamingId);
+			if (m) m.status = 'cancelled';
 			finish();
 		}, 2500);
 	}
@@ -278,7 +306,7 @@ SPDX-License-Identifier: MPL-2.0
 			try {
 				await tutorApi.updateConversation(active.id, { tutoring_mode: next });
 			} catch {
-				/* mode also travels with the next message */
+				/* the mode also travels with the next message */
 			}
 		}
 	}
@@ -288,9 +316,9 @@ SPDX-License-Identifier: MPL-2.0
 		try {
 			await tutorApi.deleteConversation(id);
 			conversations = conversations.filter((c) => c.id !== id);
-			if (active?.id === id) await startNew(null);
+			if (active?.id === id) await startNew();
 		} catch (e) {
-			error = { message: e instanceof TutorApiError ? e.message : 'Could not delete.' };
+			error = e instanceof TutorApiError ? e.message : 'Could not delete.';
 		}
 	}
 
@@ -299,8 +327,115 @@ SPDX-License-Identifier: MPL-2.0
 		try {
 			await tutorApi.feedback(active.id, { message_id: messageId, rating, reason });
 		} catch {
-			/* feedback is best-effort */
+			/* best-effort */
 		}
+	}
+
+	// -- read aloud -------------------------------------------------------------------------
+
+	async function speak(m: Message) {
+		if (!speaker) return;
+		if (speakingId === m.id) {
+			speaker.stop();
+			speakingId = null;
+			return;
+		}
+		speaker.unlock();
+		speakingId = m.id;
+		try {
+			await speaker.speak(m.id, m.content);
+		} finally {
+			if (speakingId === m.id) speakingId = null;
+		}
+	}
+
+	// -- dictation ---------------------------------------------------------------------------
+
+	async function toggleDictation() {
+		if (dictating) {
+			dictation?.stop();
+			return;
+		}
+		error = null;
+		const before = composerText.trim();
+		dictating = true;
+		dictation = listen(voice, {
+			maxSeconds: 60,
+			onInterim: (t) => (composerText = [before, t].filter(Boolean).join(' '))
+		});
+		try {
+			const text = await dictation.result;
+			composerText = [before, text].filter(Boolean).join(' ');
+		} catch (e) {
+			error = e instanceof VoiceError ? e.message : 'Voice input failed.';
+		} finally {
+			dictating = false;
+			dictation = null;
+		}
+	}
+
+	// -- hands-free conversation -------------------------------------------------------------
+
+	function startVoice() {
+		speaker?.unlock();
+		voiceOn = true;
+		voiceError = null;
+		void voiceLoop();
+	}
+
+	async function voiceLoop() {
+		while (voiceOn) {
+			voiceHeard = '';
+			voiceError = null;
+			voiceSession = listen(voice, {
+				autoStop: true,
+				maxSeconds: 60,
+				onLevel: (l) => (voiceLevel = l),
+				onInterim: (t) => (voiceHeard = t),
+				onPhase: (p) => (voicePhase = p)
+			});
+			let text = '';
+			try {
+				text = (await voiceSession.result).trim();
+			} catch (e) {
+				voiceError = e instanceof VoiceError ? e.message : 'Voice input failed.';
+				voicePhase = 'idle';
+				return;
+			} finally {
+				voiceSession = null;
+			}
+			if (!voiceOn) return;
+			if (!text) {
+				voicePhase = 'idle'; // wait for a tap to listen again
+				return;
+			}
+			voiceHeard = text;
+			voicePhase = 'thinking';
+			const reply = await send(text);
+			if (!voiceOn || !reply) {
+				voicePhase = 'idle';
+				return;
+			}
+			voicePhase = 'speaking';
+			speakingId = reply.id;
+			await speaker?.speak(reply.id, reply.content);
+			speakingId = null;
+		}
+	}
+
+	function tapVoice() {
+		if (voicePhase === 'listening') voiceSession?.stop();
+		else if (voicePhase === 'speaking') speaker?.stop();
+		else if (voicePhase === 'idle') void voiceLoop();
+	}
+
+	function endVoice() {
+		voiceOn = false;
+		voiceSession?.cancel();
+		speaker?.stop();
+		speakingId = null;
+		voicePhase = 'idle';
+		voiceLevel = 0;
 	}
 
 	onMount(async () => {
@@ -310,8 +445,11 @@ SPDX-License-Identifier: MPL-2.0
 			loadError = 'The AI tutor could not be reached.';
 			return;
 		}
+		voice = detectVoiceSupport(Boolean(status.voice?.enabled && status.voice?.server));
+		if (!status.voice?.enabled) voice = { input: false, output: false, server: false };
+		speaker = new Speaker(voice);
 		if (!status.enabled || !status.signed_in) return;
-		await refreshList();
+		void refreshList();
 		if (initialConversationId) {
 			await openConversation(initialConversationId);
 			return;
@@ -326,19 +464,21 @@ SPDX-License-Identifier: MPL-2.0
 		}
 	});
 
-	onDestroy(() => controller?.abort());
+	onDestroy(() => {
+		controller?.abort();
+		endVoice();
+		dictation?.cancel();
+	});
 </script>
 
 {#if loadError}
 	<p class="text-ink-muted p-6">{loadError}</p>
 {:else if !status}
-	<p class="text-ink-subtle p-6" aria-live="polite">Loading tutor…</p>
+	<p class="text-ink-subtle p-6" aria-live="polite">Loading…</p>
 {:else if !status.enabled}
-	<div class="border border-line p-6 text-ink-muted">
-		The AI tutor is turned off on this site.
-	</div>
+	<p class="text-ink-muted p-6">The AI tutor is turned off on this site.</p>
 {:else if !status.signed_in}
-	<div class="border border-line p-6">
+	<div class="max-w-md mx-auto text-center py-16">
 		<p class="text-ink">
 			Sign in to use the AI tutor. Your conversations are saved to your account.
 		</p>
@@ -351,91 +491,52 @@ SPDX-License-Identifier: MPL-2.0
 		>
 	</div>
 {:else}
-	<div
-		class="grid grid-cols-1 {showHistory
-			? 'lg:grid-cols-[16rem_1fr]'
-			: ''} gap-4 h-full min-h-0"
-	>
-		{#if showHistory}
-			<aside class="hidden lg:flex flex-col min-h-0 border border-line p-3">
-				<ConversationHistory
-					{conversations}
-					activeId={active?.id ?? null}
-					onSelect={openConversation}
-					onNew={() => startNew(null)}
-					onDelete={remove}
-				/>
-			</aside>
-		{/if}
-
-		<section class="flex flex-col min-h-0 min-w-0 h-full" aria-label="AI tutor chat">
-			<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">
-				<div class="flex items-center gap-2 min-w-0">
-					{#if showHistory}
-						<button
-							type="button"
-							class="lg:hidden chip min-h-9 text-xs"
-							aria-expanded={historyOpen}
-							onclick={() => (historyOpen = !historyOpen)}>History</button
-						>
-					{/if}
-					<h2 class="font-display text-ink truncate">
-						{active?.title ?? 'New conversation'}
-					</h2>
-				</div>
-				{#if active}
-					<button
-						type="button"
-						class="chip min-h-9 text-xs shrink-0"
-						onclick={() => startNew(null)}>New</button
-					>
-				{/if}
-			</div>
-
-			{#if showHistory && historyOpen}
-				<div class="lg:hidden border border-line p-3 mt-3 max-h-80 flex flex-col">
-					<ConversationHistory
-						{conversations}
-						activeId={active?.id ?? null}
-						onSelect={openConversation}
-						onNew={() => startNew(null)}
-						onDelete={remove}
-					/>
-				</div>
-			{/if}
-
-			<div class="mt-3">
-				<TutorModeSelector
-					modes={status.modes}
-					value={mode}
-					disabled={busy}
-					onChange={changeMode}
-				/>
-			</div>
-
-			<div
-				bind:this={scroller}
-				class="flex-1 min-h-0 overflow-y-auto overlay-scroll py-4 space-y-5"
-				aria-live="polite"
+	<div class="flex flex-col h-full min-h-0">
+		<header class="flex items-center gap-2 pb-2 border-b border-line">
+			<button
+				type="button"
+				class="w-9 h-9 inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated"
+				aria-label="Past conversations"
+				title="Past conversations"
+				onclick={() => (historyOpen = true)}><History size={18} /></button
 			>
+			<h1 class="flex-1 min-w-0 truncate text-sm font-semibold text-ink">
+				{active?.title ?? 'AI Tutor'}
+			</h1>
+			<button
+				type="button"
+				class="w-9 h-9 inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated"
+				aria-label="New conversation"
+				title="New conversation"
+				onclick={startNew}><SquarePen size={18} /></button
+			>
+		</header>
+
+		<div bind:this={scroller} class="flex-1 min-h-0 overflow-y-auto overlay-scroll">
+			<div class="max-w-3xl mx-auto w-full px-1 py-6 space-y-6" aria-live="polite">
 				{#if context && isQuestionContext}
-					<QuizExplanation
-						{context}
-						actions={status.actions}
-						hasStudentAnswer={!!context.question?.has_student_answer}
-						disabled={busy}
-						onAction={(a) => send('', a)}
-					/>
-				{:else if context?.topic || context?.certification}
-					<p class="eyebrow">
-						Studying {context.topic?.name ?? context.certification?.name}
-					</p>
+					<QuizExplanation {context} disabled={busy} onAction={(a) => send('', a)} />
 				{/if}
 
 				{#if messages.length === 0 && !isQuestionContext}
-					<div>
-						<p class="text-ink-muted mb-3">What would you like to work on?</p>
+					<div class="text-center pt-8 sm:pt-16 space-y-5">
+						<div>
+							<h2 class="text-2xl font-semibold text-ink tracking-tight">
+								How can I help you study?
+							</h2>
+							<p class="text-sm text-ink-muted mt-2">
+								{contextLabel
+									? `Ask anything about ${contextLabel}.`
+									: 'Ask a question, explain a mistake, or quiz yourself.'}
+								{#if voice.input}Type or tap the mic to talk.{/if}
+							</p>
+						</div>
 						<SuggestedQuestions {suggestions} disabled={busy} onPick={(s) => send(s)} />
+						<a
+							href={resolve('/tutor/practice')}
+							class="inline-block text-sm text-primary underline-offset-4 hover:underline"
+							>Or generate a practice set →</a
+						>
 					</div>
 				{/if}
 
@@ -443,33 +544,63 @@ SPDX-License-Identifier: MPL-2.0
 					<TutorMessage
 						message={m}
 						streaming={m.id === streamingId}
-						canRegenerate={!busy && m.id === lastAssistantId}
+						canRegenerate={!busy && !voiceOn && m.id === lastAssistantId}
+						canSpeak={voice.output}
+						speaking={speakingId === m.id}
 						onRegenerate={regenerate}
+						onSpeak={() => speak(m)}
 						onFeedback={(rating, reason) => feedback(m.id, rating, reason)}
 					/>
 				{/each}
 
 				{#if statusLabel}
-					<p
-						class="text-xs font-mono uppercase tracking-[0.14em] text-ink-subtle animate-pulse"
-						role="status"
-					>
-						{statusLabel}
-					</p>
+					<p class="text-sm text-ink-subtle animate-pulse" role="status">{statusLabel}</p>
 				{/if}
-
 				{#if error}
-					<div
-						class="border border-danger/40 bg-danger/5 px-4 py-3 text-sm text-ink"
-						role="alert"
-					>
-						{error.message}
-					</div>
+					<p class="text-sm text-danger" role="alert">{error}</p>
 				{/if}
 			</div>
+		</div>
 
-			<TutorComposer {busy} onSend={(t) => send(t)} onStop={stop} />
-			<p class="mt-2 text-[11px] text-ink-subtle leading-snug">{status.disclaimer}</p>
-		</section>
+		<div class="max-w-3xl mx-auto w-full pt-2">
+			{#if voiceOn}
+				<VoiceConversation
+					phase={voicePhase}
+					level={voiceLevel}
+					heard={voiceHeard}
+					error={voiceError}
+					onTap={tapVoice}
+					onEnd={endVoice}
+				/>
+			{:else}
+				<TutorComposer
+					bind:text={composerText}
+					{busy}
+					{mode}
+					modes={status.modes}
+					canDictate={voice.input}
+					{dictating}
+					canTalk={voice.input && voice.output}
+					onSend={(t) => send(t)}
+					onStop={stop}
+					onModeChange={changeMode}
+					onDictate={toggleDictation}
+					onTalk={startVoice}
+				/>
+			{/if}
+			<p class="mt-1.5 text-[11px] text-ink-subtle text-center">
+				AI can make mistakes. For study only, not medical advice.
+			</p>
+		</div>
 	</div>
+
+	{#if historyOpen}
+		<ConversationHistory
+			{conversations}
+			activeId={active?.id ?? null}
+			onSelect={openConversation}
+			onDelete={remove}
+			onClose={() => (historyOpen = false)}
+		/>
+	{/if}
 {/if}

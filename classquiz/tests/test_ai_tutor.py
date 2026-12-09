@@ -100,6 +100,7 @@ class MockLLM:
     def transport(self) -> httpx.MockTransport:
         def handle(request: httpx.Request) -> httpx.Response:
             payload = json.loads(request.content or b"{}")
+            payload["_path"] = request.url.path
             self.requests.append(payload)
             self.headers.append(dict(request.headers))
             return self.handler(payload, len(self.requests))
@@ -788,3 +789,100 @@ def test_admin_knowledge_base_and_analytics(client, llm, monkeypatch):
     analytics = client.get("/api/v1/clash/ai/admin/analytics?days=1").json()
     assert analytics["interactions"] >= 1 and "model_distribution" in analytics
     assert client.delete(f"/api/v1/clash/ai/admin/knowledge/{doc['id']}").status_code == 200
+
+
+# -- voice ---------------------------------------------------------------------------------
+
+
+def test_defaults_use_zenmux_for_chat_and_voice():
+    from classquiz.config import Settings
+
+    fields = Settings.model_fields
+    assert fields["ai_default_provider"].default == "zenmux"
+    assert fields["ai_default_model"].default == "deepseek/deepseek-v4.1-flash"
+    assert fields["ai_secondary_model"].default == "z-ai/glm-5.3-flash"
+    assert fields["ai_voice_provider"].default == "zenmux"
+
+
+def test_speakable_text_strips_markdown_and_citations():
+    from classquiz.ai_tutor.services.voice import speakable_text
+
+    md = "## Order of draw\n\n**Blood cultures** go first [S1].\n\n- EDTA is late [S2, S3]\n- See [CLSI](https://x.y)"
+    out = speakable_text(md, 2500)
+    assert out == "Order of draw. Blood cultures go first. EDTA is late. See CLSI."
+    assert len(speakable_text("Sentence one. " * 400, 200)) <= 200
+
+
+def test_pcm_is_wrapped_as_wav():
+    from classquiz.ai_tutor.services.voice import to_wav, wav_duration_seconds
+
+    pcm = b"\x00\x01" * 24000  # one second of 16-bit mono at 24 kHz
+    wav, mime = to_wav(pcm, "audio/L16;rate=24000")
+    assert mime == "audio/wav" and wav[:4] == b"RIFF" and wav[8:12] == b"WAVE"
+    assert abs(wav_duration_seconds(wav) - 1.0) < 0.01
+    mp3, mime = to_wav(b"ID3...", "audio/mpeg")
+    assert mime == "audio/mpeg" and mp3 == b"ID3..."
+
+
+@pytest.mark.asyncio
+async def test_zenmux_audio_endpoints():
+    import base64
+
+    seen: list[tuple[str, dict]] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen.append((request.url.path, body))
+        if request.url.path.endswith("/audio/transcriptions"):
+            return httpx.Response(200, json={"text": " what is the order of draw ", "usage": {"seconds": 2}})
+        audio = base64.b64encode(b"\x00\x00" * 100).decode()
+        return httpx.Response(200, json={"audio": audio, "mime_type": "audio/L16;rate=24000", "usage": {}})
+
+    zen = ZenMuxProvider("zen-key", transport=httpx.MockTransport(handle))
+    result = await zen.transcribe(model="qwen/qwen3-asr-flash", audio_b64="AAAA", audio_format="webm", language="en")
+    assert result["text"] == "what is the order of draw"
+    assert seen[-1][0] == "/api/v1/audio/transcriptions"
+    assert seen[-1][1]["input_audio"] == {"data": "AAAA", "format": "webm"}
+    audio, mime, _ = await zen.speech(model="google/gemini-3.1-flash-tts-preview", text="Hi", voice="Kore")
+    assert seen[-1][0] == "/api/v1/audio/speech" and seen[-1][1]["voice"] == "Kore"
+    assert len(audio) == 200 and mime.startswith("audio/L16")
+
+
+def test_voice_api_transcribe_and_speak_owned_messages(client, llm, monkeypatch):
+    import base64
+
+    from classquiz.config import settings
+
+    _run(client, _clear_ai_redis)
+    monkeypatch.setattr(settings(), "ai_voice_provider", "zenmux")
+    _login(client, AI_EMAIL)
+    status = client.get("/api/v1/clash/ai/status").json()
+    assert status["voice"] == {"enabled": True, "server": True}
+
+    def handler(payload, n):
+        if payload["_path"].endswith("/audio/transcriptions"):
+            return httpx.Response(200, json={"text": "Explain the order of draw", "usage": {}})
+        if payload["_path"].endswith("/audio/speech"):
+            audio = base64.b64encode(b"\x00\x00" * 2400).decode()
+            return httpx.Response(200, json={"audio": audio, "mime_type": "audio/L16;rate=24000", "usage": {}})
+        return llm.text("Blood cultures first [S1].")
+
+    llm.handler = handler
+    resp = client.post("/api/v1/clash/ai/voice/transcribe", json={"audio": base64.b64encode(b"x" * 64).decode()})
+    assert resp.status_code == 200 and resp.json()["text"] == "Explain the order of draw"
+    too_big = base64.b64encode(b"x" * (60 * 32_000 + 1)).decode()
+    assert client.post("/api/v1/clash/ai/voice/transcribe", json={"audio": too_big}).status_code == 413
+
+    conv = client.post("/api/v1/clash/ai/conversations", json={}).json()
+    done = client.post(
+        f"/api/v1/clash/ai/conversations/{conv['id']}/messages", json={"content": "order of draw", "stream": False}
+    ).json()
+    message_id = done["message"]["id"]
+    audio = client.post("/api/v1/clash/ai/voice/speech", json={"message_id": message_id})
+    assert audio.status_code == 200 and audio.headers["content-type"] == "audio/wav"
+    assert audio.content[:4] == b"RIFF"
+    spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
+    assert "[S1]" not in spoken["input"] and spoken["model"] == "google/gemini-3.1-flash-tts-preview"
+
+    _login(client, AI_EMAIL_2)
+    assert client.post("/api/v1/clash/ai/voice/speech", json={"message_id": message_id}).status_code == 404

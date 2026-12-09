@@ -180,12 +180,6 @@ SPDX-License-Identifier: MPL-2.0
 						<Button variant="secondary" href="/practice?quiz_id={quizzes[0].id}">Practice</Button>
 					{/if}
 					<AskTutorLink variant="button" context={{ context_type: 'topic', topic_slug: slug }} />
-					<AskTutorLink
-						variant="button"
-						destination="practice"
-						label="AI practice questions"
-						context={{ context_type: 'topic', topic_slug: slug }}
-					/>
 				</div>
 			</section>
 

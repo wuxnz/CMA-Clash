@@ -104,11 +104,13 @@ class Settings(BaseSettings):
 
     # --- AI tutor (classquiz.ai_tutor). Off unless AI_TUTOR_ENABLED=true and a provider key is set. ---
     ai_tutor_enabled: bool = False
-    # Provider names: opencode_go, zenmux, openrouter, custom (AI_BASE_URL + AI_API_KEY).
-    ai_default_provider: str = "opencode_go"
-    ai_default_model: str = "deepseek-v4.1-flash"
-    ai_secondary_provider: str | None = None
-    ai_secondary_model: str | None = None
+    # Provider names: zenmux, opencode_go, openrouter, custom (AI_BASE_URL + AI_API_KEY).
+    # Defaults use ZenMux for both routes (one key). To add OpenCode Go later, set
+    # AI_DEFAULT_PROVIDER=opencode_go, AI_DEFAULT_MODEL=deepseek-v4.1-flash and keep ZenMux as secondary.
+    ai_default_provider: str = "zenmux"
+    ai_default_model: str = "deepseek/deepseek-v4.1-flash"
+    ai_secondary_provider: str | None = "zenmux"
+    ai_secondary_model: str | None = "z-ai/glm-5.3-flash"
     ai_multimodal_provider: str | None = None
     ai_multimodal_model: str | None = None
     # Generic OpenAI-compatible endpoint used by the "custom" provider.
@@ -140,6 +142,16 @@ class Settings(BaseSettings):
     ai_model_prices: str = "{}"
     # Optional per-user daily spend cap in USD (0 = off). Subscription providers report 0 marginal cost.
     ai_daily_user_spend_limit_usd: float = 0.0
+    # Voice (speech-to-text and text-to-speech). Uses the provider's OpenAI-compatible
+    # /audio/transcriptions and /audio/speech endpoints; the browser's built-in speech APIs are the fallback.
+    ai_voice_enabled: bool = True
+    ai_voice_provider: str = "zenmux"
+    ai_stt_model: str = "qwen/qwen3-asr-flash"
+    ai_tts_model: str = "google/gemini-3.1-flash-tts-preview"
+    ai_tts_voice: str = "Kore"
+    ai_voice_max_seconds: int = 60
+    ai_tts_max_chars: int = 2500
+    ai_voice_daily_user_limit: int = 150
     # XP for completed AI practice sessions (off by default so AI practice cannot move leaderboards).
     ai_practice_xp_enabled: bool = False
     ai_practice_xp_per_session: int = 20

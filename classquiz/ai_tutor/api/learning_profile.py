@@ -17,6 +17,7 @@ from classquiz.ai_tutor.schemas.conversation import PreferencesIn
 from classquiz.ai_tutor.services.model_router import candidate_routes
 from classquiz.ai_tutor.services.prompt_manager import ACTION_LABELS, TUTORING_MODES
 from classquiz.ai_tutor.services.usage_tracker import user_usage_summary
+from classquiz.ai_tutor.services.voice import server_voice_available
 from classquiz.auth import get_current_user, get_current_user_optional
 from classquiz.db.ai_models import AIStudentPreference
 from classquiz.db.cma_models import Certification, Topic
@@ -44,6 +45,7 @@ async def tutor_status(user: User | None = Depends(get_current_user_optional)):
         "modes": [{"id": m, "label": MODE_LABELS[m]} for m in TUTORING_MODES],
         "actions": [{"id": a, "label": label} for a, label in ACTION_LABELS.items() if a != "hint"],
         "practice_xp_enabled": cfg.practice_xp_enabled,
+        "voice": {"enabled": cfg.voice_enabled, "server": server_voice_available(cfg)},
         "disclaimer": (
             "The AI tutor is for exam study only. It can make mistakes and does not give medical advice. "
             "Check important facts against the cited sources."

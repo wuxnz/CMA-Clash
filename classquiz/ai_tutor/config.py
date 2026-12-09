@@ -53,6 +53,9 @@ class RuntimeConfig:
     approved_external_sources: list[str] = field(default_factory=lambda: list(DEFAULT_EXTERNAL_SOURCES))
     # Allow limited hints (never answers) while a live/battle question is open.
     live_hints_enabled: bool = True
+    voice_enabled: bool = True
+    tts_voice: str = "Kore"
+    voice_daily_user_limit: int = 150
 
 
 # Fields an admin may change at runtime. Credentials and endpoints are deliberately absent.
@@ -83,6 +86,9 @@ def _from_settings() -> RuntimeConfig:
         practice_xp_enabled=s.ai_practice_xp_enabled,
         practice_xp_per_session=s.ai_practice_xp_per_session,
         practice_xp_daily_sessions=s.ai_practice_xp_daily_sessions,
+        voice_enabled=s.ai_voice_enabled,
+        tts_voice=s.ai_tts_voice,
+        voice_daily_user_limit=s.ai_voice_daily_user_limit,
     )
 
 
@@ -166,9 +172,18 @@ def parse_json_setting(raw: str, default: Any) -> Any:
     return value if isinstance(value, type(default)) else default
 
 
+# List prices (USD per 1M input/output tokens) for the default ZenMux models, used for cost
+# estimates until AI_MODEL_PRICES overrides them. ZenMux discounts can make real cost lower.
+DEFAULT_MODEL_PRICES: dict[str, tuple[float, float]] = {
+    "deepseek/deepseek-v4.1-flash": (0.15, 0.60),
+    "z-ai/glm-5.3-flash": (0.15, 0.50),
+    "google/gemini-3.1-flash-lite": (0.25, 2.00),
+}
+
+
 def model_prices() -> dict[str, tuple[float, float]]:
     raw = parse_json_setting(get_settings().ai_model_prices, {})
-    prices: dict[str, tuple[float, float]] = {}
+    prices: dict[str, tuple[float, float]] = dict(DEFAULT_MODEL_PRICES)
     for model, pair in raw.items():
         try:
             prices[str(model)] = (float(pair[0]), float(pair[1]))

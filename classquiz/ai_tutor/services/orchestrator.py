@@ -206,7 +206,7 @@ async def run_turn(
             content=display_text,
             meta={"action": action, "prompt": user_text if user_text != display_text else None},
         ).save()
-        if not history_rows:
+        if not history_rows and conversation.title in ("", "New conversation"):
             await touch(conversation, title=title_from_text(display_text))
     yield {"type": "user_message", "message": message_out(user_row)}
 

@@ -19,11 +19,10 @@ SPDX-License-Identifier: MPL-2.0
 	<title>CMA Clash: AI Practice</title>
 </svelte:head>
 
-<div class="max-w-3xl mx-auto w-full px-4 py-8">
+<div class="max-w-2xl mx-auto w-full px-4 py-8">
 	<a class="text-sm text-ink-muted hover:text-ink" href={resolve('/tutor')}>← AI Tutor</a>
-	<p class="eyebrow mt-4">AI practice</p>
-	<h1 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-6">
-		Generate practice questions
+	<h1 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-4 mb-6">
+		Practice set
 	</h1>
 	{#if browser}
 		<PracticeGenerator
