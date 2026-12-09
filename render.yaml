@@ -2,6 +2,8 @@
 # Apply from the Render Dashboard: New > Blueprint > connect this repo.
 # After sync, confirm ROOT_ADDRESS/CORS_ORIGINS (defaults: cmaclash.com + Vercel hostname).
 
+# Legacy Render database (free plan, expires). The API now uses Neon via DB_URL; delete this
+# database in the Render dashboard once its data has been copied to Neon.
 databases:
   - name: cmaclash-db
     plan: free
@@ -48,10 +50,10 @@ services:
     envVars:
       - key: SECRET_KEY
         generateValue: true
+      # Neon Postgres: set in the Render dashboard (never commit it). Use Neon's direct
+      # (non "-pooler") connection string ending in ?sslmode=require. See docs/DEPLOY_VERCEL.md.
       - key: DB_URL
-        fromDatabase:
-          name: cmaclash-db
-          property: connectionString
+        sync: false
       - key: REDIS
         fromService:
           type: keyvalue
