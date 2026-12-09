@@ -13,6 +13,7 @@ SPDX-License-Identifier: MPL-2.0
 	import type { TestCard } from '$lib/study/diabetes-test-2nd-half';
 	import QuestionCountPicker from '$lib/quiz/QuestionCountPicker.svelte';
 	import { untrack } from 'svelte';
+	import AskTutorLink from '$lib/components/ai-tutor/AskTutorLink.svelte';
 
 	interface Props {
 		title: string;
@@ -246,6 +247,24 @@ SPDX-License-Identifier: MPL-2.0
 					<p class="text-xs text-ink-subtle mt-2">
 						Source: <a href={question.u} class="link-hover underline underline-offset-4" target="_blank" rel="noopener noreferrer">{question.src}</a>
 					</p>
+					<AskTutorLink
+						class="mt-2 inline-block"
+						label={pickedIndex !== null && !isRight ? 'Why was I wrong? Ask the AI tutor' : 'Ask the AI tutor'}
+						context={{
+							context_type: 'study_card',
+							student_answer: pickedIndex ?? undefined,
+							study_card: {
+								question: question.q,
+								choices: question.o,
+								correct_answer: question.o[question.a],
+								explanation: question.e,
+								source_title: question.src,
+								source_url: question.u,
+								category: categories[question.s] ?? null
+							}
+						}}
+						action={pickedIndex !== null && !isRight ? 'explain_mine' : 'teach_concept'}
+					/>
 				</Card>
 			{/each}
 		{/if}

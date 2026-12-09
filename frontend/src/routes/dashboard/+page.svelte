@@ -25,6 +25,7 @@ SPDX-License-Identifier: MPL-2.0
 	import { loadDashboardData } from '$lib/dashboard/loadDashboardData';
 	import { resolve } from '$app/paths';
 	import type { Pathname } from '$app/types';
+	import StudyRecommendations from '$lib/components/ai-tutor/StudyRecommendations.svelte';
 
 	interface Props {
 		data: PageData;
@@ -326,6 +327,8 @@ SPDX-License-Identifier: MPL-2.0
 						</ul>
 					{/if}
 				</section>
+
+				<StudyRecommendations />
 
 				<section class="mt-12">
 					<h2 class="eyebrow">Recent games</h2>

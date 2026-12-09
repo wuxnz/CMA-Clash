@@ -102,6 +102,49 @@ class Settings(BaseSettings):
             return set()
         return {email.strip().lower() for email in self.admin_emails.split(",") if email.strip()}
 
+    # --- AI tutor (classquiz.ai_tutor). Off unless AI_TUTOR_ENABLED=true and a provider key is set. ---
+    ai_tutor_enabled: bool = False
+    # Provider names: opencode_go, zenmux, openrouter, custom (AI_BASE_URL + AI_API_KEY).
+    ai_default_provider: str = "opencode_go"
+    ai_default_model: str = "deepseek-v4.1-flash"
+    ai_secondary_provider: str | None = None
+    ai_secondary_model: str | None = None
+    ai_multimodal_provider: str | None = None
+    ai_multimodal_model: str | None = None
+    # Generic OpenAI-compatible endpoint used by the "custom" provider.
+    ai_api_key: str | None = None
+    ai_base_url: str | None = None
+    # OpenCode Go subscription (https://opencode.ai/docs/console/go).
+    opencode_go_api_key: str | None = None
+    opencode_go_base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    # ZenMux gateway (https://zenmux.ai/docs).
+    zenmux_api_key: str | None = None
+    zenmux_base_url: str = "https://zenmux.ai/api/v1"
+    openrouter_api_key: str | None = None
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    ai_temperature: float = 0.4
+    ai_max_output_tokens: int = 4096
+    ai_streaming_enabled: bool = True
+    ai_max_tool_iterations: int = 5
+    ai_request_timeout_sec: float = 60.0
+    ai_max_retries: int = 2
+    ai_daily_user_limit: int = 100
+    ai_max_concurrent_requests: int = 3
+    ai_per_minute_user_limit: int = 12
+    ai_retrieval_enabled: bool = True
+    ai_external_search_enabled: bool = True
+    ai_mcp_enabled: bool = False
+    # JSON list: [{"name": "...", "url": "https://.../mcp", "headers": {...}, "allowed_tools": ["..."]}]
+    ai_mcp_servers: str = "[]"
+    # JSON map of model -> [input_usd_per_1m, output_usd_per_1m] for cost estimates.
+    ai_model_prices: str = "{}"
+    # Optional per-user daily spend cap in USD (0 = off). Subscription providers report 0 marginal cost.
+    ai_daily_user_spend_limit_usd: float = 0.0
+    # XP for completed AI practice sessions (off by default so AI practice cannot move leaderboards).
+    ai_practice_xp_enabled: bool = False
+    ai_practice_xp_per_session: int = 20
+    ai_practice_xp_daily_sessions: int = 3
+
     # storage_backend
     storage_backend: str  # either "local" or "s3"
 

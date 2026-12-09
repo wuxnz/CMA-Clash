@@ -110,3 +110,18 @@ services:
         value: "true"
       - key: ADMIN_EMAILS
         sync: false
+      # AI tutor (docs/AI_TUTOR.md). Keys are set in the Render dashboard, never committed.
+      - key: AI_TUTOR_ENABLED
+        value: "false"
+      - key: AI_DEFAULT_PROVIDER
+        value: opencode_go
+      - key: AI_DEFAULT_MODEL
+        value: deepseek-v4.1-flash
+      - key: OPENCODE_GO_API_KEY
+        sync: false
+      - key: AI_SECONDARY_PROVIDER
+        value: zenmux
+      - key: AI_SECONDARY_MODEL
+        value: z-ai/glm-5.3-flash
+      - key: ZENMUX_API_KEY
+        sync: false

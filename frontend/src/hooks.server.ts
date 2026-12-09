@@ -70,6 +70,21 @@ async function proxyToBackend(request: Request): Promise<Response> {
 
 	const retryOpts = { attempts: 3, baseDelayMs: 1500, timeoutMs: 25_000 };
 
+	// AI tutor writes: stream for longer than the proxy timeout and must never be retried
+	// (a retried POST would send the student's message twice). Pass the client's abort signal
+	// through so "Stop" and closed tabs end the upstream request too.
+	if (request.method === 'POST' && pathname.startsWith('/api/v1/clash/ai/')) {
+		try {
+			const streamed = await fetch(target, { ...fetchOpts, signal: request.signal });
+			return sanitizeProxyResponse(streamed);
+		} catch {
+			return new Response(JSON.stringify({ detail: 'Upstream API unavailable' }), {
+				status: 502,
+				headers: { 'Content-Type': 'application/json', 'X-Robots-Tag': PRIVATE_ROBOTS }
+			});
+		}
+	}
+
 	let res = await fetchWithRetry(target, fetchOpts, retryOpts);
 
 	if (

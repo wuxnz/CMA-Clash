@@ -10,6 +10,13 @@ import uuid
 from classquiz.cache import clear_cache_for_account
 from classquiz.config import meilisearch, settings, storage
 from classquiz.db import database
+from classquiz.db.ai_models import (
+    AIConversation,
+    AIGeneratedPractice,
+    AIMessageFeedback,
+    AIStudentPreference,
+    AIUsage,
+)
 from classquiz.db.cma_models import (
     BattleResult,
     LeaderboardScore,
@@ -120,9 +127,19 @@ async def _delete_meilisearch_docs(doc_ids: list[str]) -> None:
         LOGGER.exception("Meilisearch delete failed for %d quiz document(s)", len(doc_ids))
 
 
+async def _delete_ai_tutor_rows(user_id: uuid.UUID) -> None:
+    """AI tutor data (messages and citations cascade from conversations). Usage rows are anonymized."""
+    await AIConversation.objects.filter(user_id=user_id).delete()
+    await AIMessageFeedback.objects.filter(user_id=user_id).delete()
+    await AIStudentPreference.objects.filter(user_id=user_id).delete()
+    await AIGeneratedPractice.objects.filter(user_id=user_id).delete()
+    await AIUsage.objects.filter(user_id=user_id).update(user_id=None, conversation_id=None)
+
+
 async def _delete_user_db_rows(user_id: uuid.UUID, user: User) -> tuple[int, list[str]]:
     await UserGamificationProfile.objects.filter(user_id=user_id).delete()
     await UserTopicStat.objects.filter(user_id=user_id).delete()
+    await _delete_ai_tutor_rows(user_id)
     await XpEvent.objects.filter(user_id=user_id).delete()
     await LeaderboardScore.objects.filter(user_id=user_id).delete()
     await _delete_battle_results_for_user(user)

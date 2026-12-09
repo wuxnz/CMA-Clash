@@ -100,6 +100,7 @@ SPDX-License-Identifier: MPL-2.0
 		{ href: '/leaderboard', label: 'Leaderboard' },
 		{ href: '/battle', label: 'Battle' },
 		{ href: '/study', label: 'Study' },
+		{ href: '/tutor', label: 'Tutor' },
 		{ href: '/flashcards', label: 'Flashcards' }
 	] as const;
 
