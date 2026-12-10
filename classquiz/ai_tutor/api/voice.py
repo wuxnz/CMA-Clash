@@ -17,7 +17,7 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from classquiz.ai_tutor.api.deps import require_enabled
-from classquiz.ai_tutor.config import RuntimeConfig
+from classquiz.ai_tutor.config import TTS_VOICES, RuntimeConfig
 from classquiz.ai_tutor.providers.base import ProviderError, Usage
 from classquiz.ai_tutor.services.usage_tracker import check_limits, record_usage
 from classquiz.ai_tutor.services.voice import (
@@ -48,11 +48,21 @@ class SpeakIn(BaseModel):
     """One short chunk of a reply, spoken while the rest is still being written."""
 
     text: str = Field(min_length=1, max_length=1200)
+    # The student's chosen voice; anything outside TTS_VOICES uses the configured default.
+    voice: str | None = Field(default=None, max_length=40)
 
 
 class SpeechIn(BaseModel):
     message_id: uuid.UUID | None = None
     text: str | None = Field(default=None, max_length=4000)
+    voice: str | None = Field(default=None, max_length=40)
+
+
+def _voice_for(requested: str | None, cfg: RuntimeConfig) -> str | None:
+    """The student's voice if it is one we offer, otherwise the configured default (or the model's)."""
+    if requested and requested in TTS_VOICES:
+        return requested
+    return cfg.tts_voice or None
 
 
 def _unavailable() -> HTTPException:
@@ -155,10 +165,11 @@ async def speech(body: SpeechIn, user: User = Depends(get_current_user), cfg: Ru
     started = time.monotonic()
     try:
         try:
-            audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=cfg.tts_voice or None)
+            voice = _voice_for(body.voice, cfg)
+            audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=voice)
         except ProviderError as exc:
             # An unknown voice id shouldn't silence the tutor: retry once with the model's default voice.
-            if exc.status != 400 or not cfg.tts_voice:
+            if exc.status != 400 or not voice:
                 raise
             audio, mime, usage = await provider.speech(model=s.ai_tts_model, text=text, voice=None)
     except ProviderError as exc:
@@ -214,9 +225,10 @@ async def speak_stream(
 
     try:
         try:
-            stream, first = await open_stream(cfg.tts_voice or None)
+            voice = _voice_for(body.voice, cfg)
+            stream, first = await open_stream(voice)
         except ProviderError as exc:
-            if exc.status != 400 or not cfg.tts_voice:
+            if exc.status != 400 or not voice:
                 raise
             stream, first = await open_stream(None)  # unknown voice id: use the model's default voice
     except (ProviderError, StopAsyncIteration) as exc:

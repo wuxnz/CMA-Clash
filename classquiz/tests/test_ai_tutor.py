@@ -858,7 +858,8 @@ def test_voice_api_transcribe_and_speak_owned_messages(client, llm, monkeypatch)
     monkeypatch.setattr(settings(), "ai_voice_provider", "zenmux")
     _login(client, AI_EMAIL)
     status = client.get("/api/v1/clash/ai/status").json()
-    assert status["voice"] == {"enabled": True, "server": True}
+    assert status["voice"]["enabled"] is True and status["voice"]["server"] is True
+    assert status["voice"]["default_voice"] == "Cindy_v3.1" and "Brian_v3.1" in status["voice"]["voices"]
 
     def handler(payload, n):
         if payload["_path"].endswith("/audio/transcriptions"):
@@ -884,7 +885,7 @@ def test_voice_api_transcribe_and_speak_owned_messages(client, llm, monkeypatch)
     assert audio.content[:4] == b"RIFF"
     spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
     assert "[S1]" not in spoken["input"] and spoken["model"] == "qwen/qwen-audio-3.1-tts-flash"
-    assert spoken["voice"] == "Ava_v3.1"
+    assert spoken["voice"] == "Cindy_v3.1"
 
     _login(client, AI_EMAIL_2)
     assert client.post("/api/v1/clash/ai/voice/speech", json={"message_id": message_id}).status_code == 404
@@ -911,7 +912,7 @@ def test_tts_falls_back_to_default_voice_when_voice_is_rejected(client, llm, mon
     resp = client.post("/api/v1/clash/ai/voice/speech", json={"text": "Blood cultures are drawn first."})
     assert resp.status_code == 200 and resp.content[:4] == b"RIFF"
     voices = [r.get("voice") for r in llm.requests if r["_path"].endswith("/audio/speech")][-2:]
-    assert voices == ["Ava_v3.1", None]
+    assert voices == ["Cindy_v3.1", None]
 
 
 # -- external references (real NCBI responses saved as fixtures) -----------------------------
@@ -1012,7 +1013,7 @@ def _speech_sse(chunks: list[bytes], usage: dict | None = None) -> str:
 def test_default_voice_is_american():
     from classquiz.config import Settings
 
-    assert Settings.model_fields["ai_tts_voice"].default == "Ava_v3.1"
+    assert Settings.model_fields["ai_tts_voice"].default == "Cindy_v3.1"
 
 
 def test_speak_streams_pcm_as_it_is_synthesized(client, llm, monkeypatch):
@@ -1039,7 +1040,20 @@ def test_speak_streams_pcm_as_it_is_synthesized(client, llm, monkeypatch):
     assert resp.headers["x-audio-format"] == "pcm_s16le" and resp.headers["x-sample-rate"] == "24000"
     assert resp.content == b"\x01\x02\x03\x04\x05\x06"
     spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
-    assert spoken["input"] == "Blood cultures go first." and spoken["voice"] == "Ava_v3.1"
+    assert spoken["input"] == "Blood cultures go first." and spoken["voice"] == "Cindy_v3.1"
+
+    # A student's chosen voice is used when it is one we offer; anything else gets the default.
+    assert (
+        client.post("/api/v1/clash/ai/voice/speak", json={"text": "Hi there.", "voice": "Brian_v3.1"}).status_code
+        == 200
+    )
+    spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
+    assert spoken["voice"] == "Brian_v3.1"
+    assert (
+        client.post("/api/v1/clash/ai/voice/speak", json={"text": "Hi there.", "voice": "Luca_v3.1"}).status_code == 200
+    )
+    spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
+    assert spoken["voice"] == "Cindy_v3.1"
 
 
 def test_speak_falls_back_to_default_voice_and_enforces_budget(client, llm, monkeypatch):

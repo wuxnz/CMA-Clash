@@ -10,7 +10,7 @@ from datetime import datetime
 
 from fastapi import APIRouter, Depends
 
-from classquiz.ai_tutor.config import get_runtime_config
+from classquiz.ai_tutor.config import TTS_VOICES, get_runtime_config
 from classquiz.ai_tutor.learning.recommendations import recommendations
 from classquiz.ai_tutor.learning.weakness_detection import topic_mastery
 from classquiz.ai_tutor.schemas.conversation import PreferencesIn
@@ -45,7 +45,12 @@ async def tutor_status(user: User | None = Depends(get_current_user_optional)):
         "modes": [{"id": m, "label": MODE_LABELS[m]} for m in TUTORING_MODES],
         "actions": [{"id": a, "label": label} for a, label in ACTION_LABELS.items() if a != "hint"],
         "practice_xp_enabled": cfg.practice_xp_enabled,
-        "voice": {"enabled": cfg.voice_enabled, "server": server_voice_available(cfg)},
+        "voice": {
+            "enabled": cfg.voice_enabled,
+            "server": server_voice_available(cfg),
+            "voices": list(TTS_VOICES),
+            "default_voice": cfg.tts_voice,
+        },
         "disclaimer": (
             "The AI tutor is for exam study only. It can make mistakes and does not give medical advice. "
             "Check important facts against the cited sources."

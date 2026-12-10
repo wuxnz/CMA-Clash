@@ -19,6 +19,9 @@ SPDX-License-Identifier: MPL-2.0
 		onTap: () => void;
 		onToggleMute: () => void;
 		onEnd: () => void;
+		voices?: string[];
+		voice?: string | null;
+		onVoiceChange?: (_voice: string) => void;
 	}
 
 	let {
@@ -31,12 +34,19 @@ SPDX-License-Identifier: MPL-2.0
 		error,
 		onTap,
 		onToggleMute,
-		onEnd
+		onEnd,
+		voices = [],
+		voice = null,
+		onVoiceChange
 	}: Props = $props();
 
 	const label = $derived.by(() => {
 		if (error) return error;
-		if (muted) return 'Mic paused';
+		if (muted) {
+			return phase === 'speaking' || phase === 'thinking'
+				? "Muted · the tutor can't hear you and won't be interrupted"
+				: "Muted · the tutor can't hear you";
+		}
 		switch (phase) {
 			case 'listening':
 				return 'Listening…';
@@ -103,7 +113,7 @@ SPDX-License-Identifier: MPL-2.0
 		{/if}
 	</div>
 
-	<div class="flex items-center gap-2">
+	<div class="flex flex-wrap items-center justify-center gap-2">
 		<button
 			type="button"
 			class="chip min-h-10 text-sm gap-1.5"
@@ -112,6 +122,21 @@ SPDX-License-Identifier: MPL-2.0
 		>
 			{#if muted}<MicOff size={16} /> Unmute{:else}<Mic size={16} /> Mute{/if}
 		</button>
+		{#if voices.length > 1 && onVoiceChange}
+			<label class="chip min-h-10 text-sm gap-1.5">
+				<span class="sr-only">Tutor voice</span>
+				<span aria-hidden="true" class="text-ink-subtle">Voice</span>
+				<select
+					class="bg-transparent text-ink outline-none"
+					value={voice ?? voices[0]}
+					onchange={(e) => onVoiceChange((e.currentTarget as HTMLSelectElement).value)}
+				>
+					{#each voices as v (v)}
+						<option value={v}>{v.replace(/_v[\d.]+$/, '')}</option>
+					{/each}
+				</select>
+			</label>
+		{/if}
 		<button type="button" class="chip min-h-10 text-sm gap-1.5 text-danger" onclick={onEnd}>
 			<PhoneOff size={16} /> End
 		</button>

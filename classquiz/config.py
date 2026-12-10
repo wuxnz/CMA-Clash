@@ -150,9 +150,9 @@ class Settings(BaseSettings):
     ai_voice_provider: str = "zenmux"
     ai_stt_model: str = "qwen/qwen3-asr-flash"
     ai_tts_model: str = "qwen/qwen-audio-3.1-tts-flash"
-    # Qwen-Audio system voice (case-sensitive). American English options include Ava_v3.1, Abby_v3.1,
-    # Brian_v3.1 and David_v3.1. If ZenMux rejects it, the model's default voice is used.
-    ai_tts_voice: str = "Ava_v3.1"
+    # Default Qwen-Audio system voice (case-sensitive). Students can pick another American voice in voice
+    # mode; see TTS_VOICES in classquiz/ai_tutor/config.py. If ZenMux rejects it, the model's default is used.
+    ai_tts_voice: str = "Cindy_v3.1"
     ai_voice_max_seconds: int = 60
     ai_tts_max_chars: int = 2500
     ai_voice_daily_user_limit: int = 300  # speech-to-text requests per user per day

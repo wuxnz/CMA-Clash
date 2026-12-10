@@ -21,6 +21,34 @@ export type VoiceSupport = { input: boolean; output: boolean; server: boolean };
 export class VoiceError extends Error {}
 
 // ---------------------------------------------------------------------------------------------
+// Voice choice (kept per browser)
+
+const VOICE_KEY = 'cmaclash.tutorVoice';
+
+/** The student's chosen tutor voice, or null for the site default. */
+export function getTutorVoice(): string | null {
+	try {
+		return localStorage.getItem(VOICE_KEY);
+	} catch {
+		return null;
+	}
+}
+
+export function setTutorVoice(voice: string | null) {
+	try {
+		if (voice) localStorage.setItem(VOICE_KEY, voice);
+		else localStorage.removeItem(VOICE_KEY);
+	} catch {
+		/* storage unavailable: the choice lasts for this page only */
+	}
+}
+
+/** "Cindy_v3.1" -> "Cindy". */
+export function voiceLabel(voice: string): string {
+	return voice.replace(/_v[\d.]+$/, '');
+}
+
+// ---------------------------------------------------------------------------------------------
 // Capability detection and text helpers
 
 type SpeechRecognitionLike = {
@@ -122,7 +150,10 @@ export class SentenceChunker {
 	}
 
 	private take(final: boolean, eager = false): string | null {
-		const min = eager ? 12 : this.emitted === 0 ? 24 : 140;
+		// Whole sentences, and several of them after the first, keep the voice's natural rhythm:
+		// each chunk is synthesized separately, so tiny fragments sound choppy. The first sentence
+		// still goes alone so speech starts quickly.
+		const min = eager ? 16 : this.emitted === 0 ? 24 : 220;
 		const boundary = /([.!?])(?:\s*\[S\d{1,2}(?:\s*,\s*S\d{1,2})*\])?(?=\s)|\n+/g;
 		let cut = -1;
 		let m: RegExpExecArray | null;
@@ -154,15 +185,32 @@ export class SentenceChunker {
 // ---------------------------------------------------------------------------------------------
 // Audio output
 
+/** Sample rate of the backend's PCM (ZenMux returns 24 kHz). */
+const SPEECH_RATE = 24000;
+/** Length of the fade at the edges of each synthesized chunk, so they don't start or stop with a click. */
+const EDGE_FADE_S = 0.008;
+
 /** Gapless playback of raw 16-bit PCM chunks with Web Audio. */
 export class PcmPlayer {
 	readonly ctx: AudioContext;
+	private out: GainNode;
 	private nextTime = 0;
 	private sources = new Set<AudioBufferSourceNode>();
 	private idleWaiters: (() => void)[] = [];
 
 	constructor() {
-		this.ctx = new AudioContext();
+		// Running the context at the speech rate avoids resampling every block separately, which
+		// leaves tiny discontinuities (pops) where the blocks meet.
+		let ctx: AudioContext;
+		try {
+			ctx = new AudioContext({ sampleRate: SPEECH_RATE, latencyHint: 'playback' });
+		} catch {
+			ctx = new AudioContext();
+		}
+		this.ctx = ctx;
+		this.out = ctx.createGain();
+		this.out.gain.value = 0.9; // a little headroom so loud syllables don't clip
+		this.out.connect(ctx.destination);
 	}
 
 	/** Must run inside a click/tap handler the first time (browser autoplay rules). */
@@ -170,15 +218,32 @@ export class PcmPlayer {
 		if (this.ctx.state !== 'running') void this.ctx.resume();
 	}
 
-	schedule(samples: Int16Array, sampleRate: number) {
+	/**
+	 * Queue samples right after what is already scheduled. `fadeIn`/`fadeOut` ramp the block's edges;
+	 * a block that has to start after a gap (playback ran dry) is always faded in.
+	 */
+	schedule(
+		samples: Int16Array,
+		sampleRate: number,
+		opts: { fadeIn?: boolean; fadeOut?: boolean } = {}
+	) {
 		if (!samples.length) return;
 		const buffer = this.ctx.createBuffer(1, samples.length, sampleRate);
 		const channel = buffer.getChannelData(0);
 		for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
+		const earliest = this.ctx.currentTime + 0.03;
+		const afterGap = this.nextTime < earliest;
+		const fade = Math.min(channel.length, Math.round(sampleRate * EDGE_FADE_S));
+		if (opts.fadeIn || afterGap) {
+			for (let i = 0; i < fade; i++) channel[i] *= i / fade;
+		}
+		if (opts.fadeOut) {
+			for (let i = 0; i < fade; i++) channel[channel.length - 1 - i] *= i / fade;
+		}
 		const src = this.ctx.createBufferSource();
 		src.buffer = buffer;
-		src.connect(this.ctx.destination);
-		const start = Math.max(this.ctx.currentTime + 0.02, this.nextTime);
+		src.connect(this.out);
+		const start = afterGap ? earliest : this.nextTime;
 		src.start(start);
 		this.nextTime = start + buffer.duration;
 		this.sources.add(src);
@@ -349,20 +414,28 @@ export class StreamingSpeech {
 			method: 'POST',
 			credentials: 'include',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ text }),
+			body: JSON.stringify({ text, voice: getTutorVoice() ?? undefined }),
 			signal: this.abort.signal
 		});
 		if (res.status === 204) return;
 		if (!res.ok || !res.body) throw new VoiceError(`speech failed (${res.status})`);
-		const rate = Number(res.headers.get('X-Sample-Rate')) || 24000;
+		const rate = Number(res.headers.get('X-Sample-Rate')) || SPEECH_RATE;
 		const reader = res.body.getReader();
-		const minBlock = Math.round(rate * 0.12) * 2; // ~120 ms jitter buffer per block
+		const player = this.player!;
+		// Hold more audio before starting when nothing is playing yet, so network jitter doesn't cut
+		// the voice off mid-word; once playback is ahead, smaller blocks keep latency low.
+		const blockBytes = () => Math.round(rate * (player.ahead() < 0.25 ? 0.3 : 0.15)) * 2;
 		let pending: Uint8Array = new Uint8Array(0);
-		const emit = (bytes: Uint8Array): Uint8Array => {
+		let first = true;
+		// Fade in the chunk's first block and out its last, so chunks meet without a click.
+		const take = (bytes: Uint8Array, last = false): Uint8Array => {
 			const even = bytes.length - (bytes.length % 2);
 			if (!even) return bytes;
-			const copy = bytes.slice(0, even);
-			this.player!.schedule(new Int16Array(copy.buffer), rate);
+			player.schedule(new Int16Array(bytes.slice(0, even).buffer), rate, {
+				fadeIn: first,
+				fadeOut: last
+			});
+			first = false;
 			this.markStarted();
 			return bytes.slice(even);
 		};
@@ -373,9 +446,10 @@ export class StreamingSpeech {
 			const merged = new Uint8Array(pending.length + value.length);
 			merged.set(pending);
 			merged.set(value, pending.length);
-			pending = merged.length >= minBlock ? emit(merged) : merged;
+			pending = merged.length >= blockBytes() ? take(merged) : merged;
 		}
-		if (pending.length && !this.stopped) emit(pending);
+		if (this.stopped) return;
+		if (pending.length >= 2) take(pending, true);
 	}
 
 	private speakBrowser(text: string) {
@@ -469,6 +543,7 @@ export class MicSession {
 	private noiseFloor = 0.015;
 	private finishCurrent: (() => void) | null = null;
 	private cancelled = false;
+	private muted = false;
 	private stream: MediaStream;
 
 	private constructor(stream: MediaStream) {
@@ -493,7 +568,17 @@ export class MicSession {
 		}
 	}
 
+	/**
+	 * Muted: the microphone track is switched off, so nothing is heard, recorded or sent, and
+	 * talking can't interrupt the tutor.
+	 */
+	setMuted(muted: boolean) {
+		this.muted = muted;
+		this.stream.getAudioTracks().forEach((t) => (t.enabled = !muted));
+	}
+
 	level(): number {
+		if (this.muted) return 0;
 		this.analyser.getByteTimeDomainData(this.samples);
 		let sum = 0;
 		for (const v of this.samples) sum += ((v - 128) / 128) ** 2;

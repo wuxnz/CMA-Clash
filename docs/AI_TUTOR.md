@@ -31,7 +31,7 @@ ZenMux is the default provider for chat, voice input and voice output, so one ke
    | Chat (primary) | `deepseek/deepseek-v4.1-flash` |
    | Chat (fallback) | `z-ai/glm-5.3-flash` |
    | Speech-to-text | `qwen/qwen3-asr-flash` |
-   | Text-to-speech | `qwen/qwen-audio-3.1-tts-flash` (American voice `Ava_v3.1`; set `AI_TTS_VOICE` to change it) |
+   | Text-to-speech | `qwen/qwen-audio-3.1-tts-flash` (default American voice `Cindy_v3.1`, set with `AI_TTS_VOICE`; students can pick any of the 11 American voices in voice mode) |
 
 3. Run `alembic upgrade head` (revision `d4e5f6a7b8c9`) and restart. The backend logs any configuration problem at
    startup; `GET /api/v1/clash/ai/status` should report `"available": true`.
