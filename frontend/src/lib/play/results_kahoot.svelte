@@ -34,21 +34,18 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	let { scores = $bindable(), question_results, username, question }: Props = $props();
-	let score_by_username = $state({});
 
-	if (JSON.stringify(scores) === '{}') {
-		for (const i of question_results) {
-			scores[i.username] = 0;
-		}
-	}
-	for (const i of question_results) {
-		score_by_username[i.username] = i.score;
-	}
-	for (const u of Object.keys(score_by_username)) {
-		scores[u] = (score_by_username[u] ?? 0) + (scores[u] ?? 0);
-	}
-	scores = scores;
 	let sorted_scores = $derived(sortObjectbyValue(scores));
+
+	let score_by_username = $derived.by(() => {
+		const mapping: Record<string, number> = {};
+		for (const i of question_results) {
+			if (i.score !== undefined) {
+				mapping[i.username] = i.score;
+			}
+		}
+		return mapping;
+	});
 
 	let answerDistribution = $derived.by(() => {
 		const counts: Record<string, number> = {};
@@ -98,7 +95,7 @@ SPDX-License-Identifier: MPL-2.0
 			<div class="rounded-xl border border-ink/10 bg-surface p-4" aria-label="Answer distribution">
 				<h2 class="font-display font-semibold text-ink mb-4">Answer distribution</h2>
 				<ul class="space-y-3">
-					{#each answerDistribution as [answer, count], i}
+					{#each answerDistribution as [answer, count], i (answer)}
 						<li>
 							<div class="flex justify-between text-sm mb-1">
 								<span class="font-mono truncate pr-2">{answer}</span>

@@ -10,6 +10,10 @@ This should be okay, right?
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { tinykeys } from '$lib/tinykeys';
+	import {
+		applyPaletteTabAutocomplete,
+		paletteShortcutActive
+	} from '$lib/commandPaletteKeys';
 	import { fade } from 'svelte/transition';
 	import MiniSearch from 'minisearch';
 
@@ -100,14 +104,15 @@ This should be okay, right?
 	let visible_items = $state(actions);
 
 	const toggle_open = (e: KeyboardEvent | undefined) => {
-		e.preventDefault();
+		e?.preventDefault();
 		open = !open;
 	};
 
 	const close_cp = (e: KeyboardEvent | undefined) => {
-		if (e) {
-			e.preventDefault();
+		if (!open) {
+			return;
 		}
+		e?.preventDefault();
 		open = false;
 	};
 
@@ -169,11 +174,15 @@ This should be okay, right?
 	};
 
 	const autocomplete_on_tab = (e: KeyboardEvent) => {
-		e.preventDefault();
-		input = bg_text;
+		applyPaletteTabAutocomplete(open, e, bg_text, (value) => {
+			input = value;
+		});
 	};
 
 	const on_arrow_down = (e: KeyboardEvent) => {
+		if (!paletteShortcutActive(open)) {
+			return;
+		}
 		e.preventDefault();
 		if (visible_items.length < 1) {
 			return;
@@ -184,6 +193,9 @@ This should be okay, right?
 		selected += 1;
 	};
 	const on_arrow_up = (e: KeyboardEvent) => {
+		if (!paletteShortcutActive(open)) {
+			return;
+		}
 		e.preventDefault();
 		if (visible_items.length < 1) {
 			return;
@@ -195,21 +207,20 @@ This should be okay, right?
 	};
 
 	const on_enter = (e: KeyboardEvent) => {
+		if (!paletteShortcutActive(open)) {
+			return;
+		}
 		if (selected === null) {
 			return;
 		}
+		e.preventDefault();
 		execute_action();
 		input = '';
 	};
 
-	onMount(async () => {
-		tinykeys(window, {
-			'$mod+k': toggle_open,
-			Escape: close_cp,
-			Tab: autocomplete_on_tab,
-			ArrowDown: on_arrow_down,
-			ArrowUp: on_arrow_up,
-			Enter: on_enter
+	onMount(() => {
+		const globalUnsub = tinykeys(window, {
+			'$mod+k': toggle_open
 		});
 		title_ms = new MiniSearch<any>({
 			fields: ['title'],
@@ -221,6 +232,20 @@ This should be okay, right?
 			storeFields: ['id']
 		});
 		command_ms.addAll(actions);
+		return globalUnsub;
+	});
+
+	$effect(() => {
+		if (!open) {
+			return;
+		}
+		return tinykeys(window, {
+			Escape: close_cp,
+			Tab: autocomplete_on_tab,
+			ArrowDown: on_arrow_down,
+			ArrowUp: on_arrow_up,
+			Enter: on_enter
+		});
 	});
 </script>
 
@@ -250,7 +275,7 @@ This should be okay, right?
 				/>
 			</div>
 			<div class="flex flex-col p-2 gap-2 overflow-scroll">
-				{#each visible_items as vi, i}
+				{#each visible_items as vi, i (vi.id)}
 					<div
 						transition:fade={{ duration: 60 }}
 						class="p-2 transition rounded-sm"
@@ -258,7 +283,7 @@ This should be okay, right?
 						class:bg-elevated={selected !== i}
 						onmouseenter={() => (selected = i)}
 						onmousedown={execute_action}
-						tabindex="-2"
+						tabindex="-1"
 						role="button"
 					>
 						<div class="flex">
@@ -266,7 +291,7 @@ This should be okay, right?
 							<p class="font-mono my-auto ml-auto h-fit bg-black/50 rounded-sm p-0.5">
 								/{vi.command}
 								{#if vi.args}
-									{#each vi.args as arg}
+									{#each vi.args as arg (arg)}
 										&lbrace;<span class="text-indigo-400">{arg}</span
 										>&rbrace;{/each}
 								{/if}

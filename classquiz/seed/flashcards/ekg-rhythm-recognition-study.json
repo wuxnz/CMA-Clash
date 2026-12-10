@@ -1,0 +1,645 @@
+{
+ "slug": "ekg-rhythm-recognition-study",
+ "cert": "ekg",
+ "title": "Rhythm Strip Recognition Study Guide (Handout)",
+ "label": "EKG: Rhythm Strip Recognition (Handout)",
+ "lede": "Sinus, atrial, junctional, and ventricular rhythms, heart blocks, and which strips need help now.",
+ "categories": [
+  "Sinus rhythms",
+  "Atrial rhythms",
+  "Junctional rhythms",
+  "Ventricular rhythms",
+  "AV heart blocks"
+ ],
+ "guide": [
+  {
+   "title": "Sinus rhythms",
+   "summary": "Sinus rhythms start in the SA node, so every QRS has an upright P wave in front of it and the PR interval is normal. What changes is the rate or the regularity.",
+   "bullets": [
+    "Normal sinus rhythm: 60 to 100 beats per minute, regular.",
+    "Sinus bradycardia: under 60. Sinus tachycardia: over 100.",
+    "Sinus arrhythmia: rate speeds up with breathing in and slows with breathing out."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493201/",
+   "source": "NCBI Bookshelf (StatPearls): Sinus Bradycardia"
+  },
+  {
+   "title": "Atrial rhythms",
+   "summary": "When the atria fire from somewhere other than the SA node, the P waves change. In atrial fibrillation they disappear into a wavy baseline, and in atrial flutter they become a row of sawtooth waves.",
+   "bullets": [
+    "Atrial fibrillation: no clear P waves, irregularly irregular R to R intervals.",
+    "Atrial flutter: sawtooth flutter waves, often at about 300 per minute, best seen in II, III, aVF.",
+    "A fib raises stroke risk because blood can pool and clot in the atria."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+   "source": "NCBI Bookshelf (StatPearls): Atrial Fibrillation"
+  },
+  {
+   "title": "Junctional rhythms",
+   "summary": "Junctional rhythms start in the AV node or bundle of His. Because the atria are activated backward, the P wave may be inverted, hidden in the QRS, or appear after it, and the QRS is usually narrow.",
+   "bullets": [
+    "Junctional escape rhythm: 40 to 60 beats per minute.",
+    "Accelerated junctional rhythm: 60 to 100. Junctional tachycardia: over 100.",
+    "Look for inverted, absent, or retrograde P waves with a narrow QRS."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "source": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "title": "Ventricular rhythms and emergencies",
+   "summary": "Ventricular rhythms start below the bundle of His, so the QRS is wide and bizarre. Some are life threatening: pulseless ventricular tachycardia and ventricular fibrillation need immediate CPR and defibrillation, and asystole needs CPR.",
+   "bullets": [
+    "PVC: an early, wide QRS with no P wave, usually followed by a pause.",
+    "Ventricular tachycardia: three or more PVCs in a row at over 100 per minute.",
+    "Ventricular fibrillation: chaotic waves with no identifiable QRS. Asystole: a flat line.",
+    "Idioventricular rhythm: under 50 per minute. Accelerated idioventricular: 50 to 110."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537120/",
+   "source": "NCBI Bookshelf (StatPearls): Ventricular Arrhythmias"
+  },
+  {
+   "title": "AV heart blocks",
+   "summary": "AV blocks slow or stop conduction from the atria to the ventricles. Compare the P waves to the QRS complexes and watch the PR interval from beat to beat.",
+   "bullets": [
+    "First degree: every P conducts, but the PR is longer than 0.20 seconds.",
+    "Second degree type I (Wenckebach): PR gets longer until a QRS is dropped.",
+    "Second degree type II: PR stays the same, then a QRS is suddenly dropped.",
+    "Third degree (complete): P waves and QRS complexes beat independently."
+   ],
+   "url": "https://medlineplus.gov/ency/article/007658.htm",
+   "source": "MedlinePlus: Heart Block"
+  }
+ ],
+ "cards": [
+  {
+   "t": "What heart rate defines sinus bradycardia?",
+   "d": "Below 60 beats per minute",
+   "c": 0,
+   "w": [
+    "Below 40 beats per minute",
+    "Above 100 beats per minute",
+    "Between 60 and 100 beats per minute"
+   ],
+   "qd": "Below 60 beats per minute",
+   "qw": [
+    "Below 40 beats per minute",
+    "Above 100 beats per minute",
+    "Between 60 and 100 beats per minute"
+   ],
+   "e": "Sinus bradycardia is a sinus rhythm with a rate under 60 beats per minute. It can be normal in athletes and during sleep, but it can cause symptoms in others.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK493201/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Bradycardia"
+  },
+  {
+   "t": "What heart rate defines sinus tachycardia?",
+   "d": "Above 100 beats per minute",
+   "c": 0,
+   "w": [
+    "Above 150 beats per minute",
+    "Below 60 beats per minute",
+    "Between 40 and 60 beats per minute"
+   ],
+   "qd": "Above 100 beats per minute",
+   "qw": [
+    "Above 150 beats per minute",
+    "Below 60 beats per minute",
+    "Between 40 and 60 beats per minute"
+   ],
+   "e": "Sinus tachycardia is a sinus rhythm faster than 100 beats per minute. Fever, pain, anxiety, exercise, and blood loss are common causes.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK558923/",
+   "s": "NCBI Bookshelf (StatPearls): Arrhythmias"
+  },
+  {
+   "t": "What feature defines sinus arrhythmia?",
+   "d": "The rate changes with breathing in and out",
+   "c": 0,
+   "w": [
+    "The P waves are missing before each QRS",
+    "The QRS complexes are wide and bizarre",
+    "The PR interval lengthens until a beat drops"
+   ],
+   "qd": "The rate changes with breathing in and out",
+   "qw": [
+    "The P waves are missing before each QRS",
+    "The QRS complexes are wide and bizarre",
+    "The PR interval lengthens until a beat drops"
+   ],
+   "e": "In sinus arrhythmia, the heart rate rises with inspiration and falls with expiration. StatPearls notes it is common in healthy young people and usually harmless.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537011/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Arrhythmia"
+  },
+  {
+   "t": "Why can sinus bradycardia be normal in a trained athlete?",
+   "d": "A conditioned heart pumps more blood per beat",
+   "c": 0,
+   "w": [
+    "The SA node stops firing whenever the body is at rest",
+    "Athletes have extra conduction pathways",
+    "The ventricles take over pacing at rest"
+   ],
+   "qd": "A conditioned heart pumps more blood per beat",
+   "qw": [
+    "The SA node stops firing whenever the body is at rest",
+    "Athletes have extra conduction pathways",
+    "The ventricles take over pacing at rest"
+   ],
+   "e": "Trained athletes often have resting rates under 60 because their hearts pump more blood with each beat. StatPearls lists athletic conditioning and sleep as normal causes of sinus bradycardia.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK493201/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Bradycardia"
+  },
+  {
+   "t": "In a sinus rhythm, what is seen before every QRS complex?",
+   "d": "An upright P wave with a normal PR interval",
+   "c": 0,
+   "w": [
+    "A sawtooth flutter wave",
+    "A wavy, uneven baseline with no P waves at all",
+    "An inverted P wave after the QRS"
+   ],
+   "qd": "An upright P wave with a normal PR interval",
+   "qw": [
+    "A sawtooth flutter wave",
+    "A wavy, uneven baseline with no P waves at all",
+    "An inverted P wave after the QRS"
+   ],
+   "e": "Sinus rhythms start in the SA node, so each QRS is preceded by an upright P wave in lead II and a normal PR interval. Missing or inverted P waves suggest another origin.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537011/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Arrhythmia"
+  },
+  {
+   "t": "Which rhythm shows no clear P waves and irregularly irregular R to R intervals?",
+   "d": "Atrial fibrillation",
+   "c": 1,
+   "w": [
+    "Atrial flutter",
+    "Sinus arrhythmia",
+    "First degree AV block"
+   ],
+   "qd": "Atrial fibrillation",
+   "qw": [
+    "Atrial flutter",
+    "Sinus arrhythmia",
+    "First degree AV block"
+   ],
+   "e": "StatPearls describes atrial fibrillation as an irregularly irregular rhythm without distinct P waves. The baseline may look wavy from chaotic atrial activity.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+   "s": "NCBI Bookshelf (StatPearls): Atrial Fibrillation"
+  },
+  {
+   "t": "Which rhythm shows a sawtooth pattern of flutter waves?",
+   "d": "Atrial flutter",
+   "c": 1,
+   "w": [
+    "Atrial fibrillation",
+    "Ventricular fibrillation",
+    "Junctional rhythm"
+   ],
+   "qd": "Atrial flutter",
+   "qw": [
+    "Atrial fibrillation",
+    "Ventricular fibrillation",
+    "Junctional rhythm"
+   ],
+   "e": "Atrial flutter produces regular sawtooth flutter waves, best seen in leads II, III, and aVF. The atrial rate is often close to 300 per minute.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK540985/",
+   "s": "NCBI Bookshelf (StatPearls): Atrial Flutter"
+  },
+  {
+   "t": "What is the typical atrial rate in atrial flutter?",
+   "d": "About 300 per minute",
+   "c": 1,
+   "w": [
+    "About 60 per minute",
+    "About 100 per minute",
+    "About 600 per minute"
+   ],
+   "qd": "About 300 per minute",
+   "qw": [
+    "About 60 per minute",
+    "About 100 per minute",
+    "About 600 per minute"
+   ],
+   "e": "In typical atrial flutter the atria fire at roughly 300 per minute. The AV node usually lets only some of these through, often in a 2 to 1 pattern.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK540985/",
+   "s": "NCBI Bookshelf (StatPearls): Atrial Flutter"
+  },
+  {
+   "t": "Why does atrial fibrillation raise the risk of stroke?",
+   "d": "Blood can pool in the atria and form clots",
+   "c": 1,
+   "w": [
+    "The heart rate drops too low to reach the brain",
+    "The ventricles stop pumping between beats",
+    "The SA node sends signals to the brain"
+   ],
+   "qd": "Blood can pool in the atria and form clots",
+   "qw": [
+    "The heart rate drops too low to reach the brain",
+    "The ventricles stop pumping between beats",
+    "The SA node sends signals to the brain"
+   ],
+   "e": "In atrial fibrillation the atria quiver instead of contracting, so blood can pool and clot. A clot that travels to the brain can cause a stroke.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+   "s": "NCBI Bookshelf (StatPearls): Atrial Fibrillation"
+  },
+  {
+   "t": "In which leads are atrial flutter waves usually easiest to see?",
+   "d": "II, III, and aVF",
+   "c": 1,
+   "w": [
+    "I and aVL",
+    "V5 and V6",
+    "aVR and aVL alone"
+   ],
+   "qd": "II, III, and aVF",
+   "qw": [
+    "I and aVL",
+    "V5 and V6",
+    "aVR and aVL alone"
+   ],
+   "e": "StatPearls notes that typical flutter waves are most visible in the inferior leads II, III, and aVF. They may look like a sawtooth along the baseline.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK540985/",
+   "s": "NCBI Bookshelf (StatPearls): Atrial Flutter"
+  },
+  {
+   "t": "What rate range describes a junctional escape rhythm?",
+   "d": "40 to 60 beats per minute",
+   "c": 2,
+   "w": [
+    "60 to 100 beats per minute",
+    "20 to 40 beats per minute",
+    "100 to 150 beats per minute"
+   ],
+   "qd": "40 to 60 beats per minute",
+   "qw": [
+    "60 to 100 beats per minute",
+    "20 to 40 beats per minute",
+    "100 to 150 beats per minute"
+   ],
+   "e": "StatPearls describes junctional escape rhythm at 40 to 60 beats per minute, matching the AV node's intrinsic rate. It takes over when the SA node slows or fails.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What rate range describes an accelerated junctional rhythm?",
+   "d": "60 to 100 beats per minute",
+   "c": 2,
+   "w": [
+    "40 to 60 beats per minute",
+    "20 to 40 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "qd": "60 to 100 beats per minute",
+   "qw": [
+    "40 to 60 beats per minute",
+    "20 to 40 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "e": "An accelerated junctional rhythm runs at 60 to 100 beats per minute, faster than the AV node's usual rate. Over 100 is called junctional tachycardia.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "How can the P wave appear in a junctional rhythm?",
+   "d": "Inverted, hidden in the QRS, or after the QRS",
+   "c": 2,
+   "w": [
+    "Upright and identical in front of every single QRS",
+    "Replaced by a regular sawtooth pattern",
+    "Taller than the QRS in every lead"
+   ],
+   "qd": "Inverted, hidden in the QRS, or after the QRS",
+   "qw": [
+    "Upright and identical in front of every single QRS",
+    "Replaced by a regular sawtooth pattern",
+    "Taller than the QRS in every lead"
+   ],
+   "e": "Junctional impulses travel backward into the atria, so the P wave may be inverted, buried in the QRS, or seen after it. The QRS is usually narrow.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What does the QRS usually look like in a junctional rhythm?",
+   "d": "Narrow, because the impulse uses normal pathways",
+   "c": 2,
+   "w": [
+    "Wide and bizarre, like a PVC",
+    "Absent, with a flat line between each pair of P waves",
+    "Chaotic, with no clear complexes"
+   ],
+   "qd": "Narrow, because the impulse uses normal pathways",
+   "qw": [
+    "Wide and bizarre, like a PVC",
+    "Absent, with a flat line between each pair of P waves",
+    "Chaotic, with no clear complexes"
+   ],
+   "e": "Junctional impulses travel down the normal His and bundle branch pathways, so the QRS is usually under 0.12 seconds. A wide QRS suggests a ventricular origin instead.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What does a premature ventricular contraction (PVC) look like on a strip?",
+   "d": "An early, wide QRS with no P wave before it",
+   "c": 3,
+   "w": [
+    "An early, narrow QRS with an upright P wave",
+    "A late P wave with no QRS after it",
+    "A sawtooth wave between two normal beats"
+   ],
+   "qd": "An early, wide QRS with no P wave before it",
+   "qw": [
+    "An early, narrow QRS with an upright P wave",
+    "A late P wave with no QRS after it",
+    "A sawtooth wave between two normal beats"
+   ],
+   "e": "A PVC starts in the ventricles, so it comes early, has a wide and bizarre QRS, and has no P wave in front of it. A pause often follows.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK532991/",
+   "s": "NCBI Bookshelf (StatPearls, archived): Premature Ventricular Contraction"
+  },
+  {
+   "t": "How is ventricular tachycardia defined?",
+   "d": "Three or more PVCs in a row at over 100 per minute",
+   "c": 3,
+   "w": [
+    "Two PVCs in a row at a slow rate under 60 per minute",
+    "A single PVC after every normal beat",
+    "A wavy baseline with no QRS at all"
+   ],
+   "qd": "Three or more PVCs in a row at over 100 per minute",
+   "qw": [
+    "Two PVCs in a row at a slow rate under 60 per minute",
+    "A single PVC after every normal beat",
+    "A wavy baseline with no QRS at all"
+   ],
+   "e": "StatPearls defines ventricular tachycardia as three or more consecutive ventricular beats at more than 100 per minute. It can be life threatening, especially without a pulse.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537120/",
+   "s": "NCBI Bookshelf (StatPearls): Ventricular Arrhythmias"
+  },
+  {
+   "t": "Which rhythm shows chaotic waves with no identifiable QRS complexes?",
+   "d": "Ventricular fibrillation",
+   "c": 3,
+   "w": [
+    "Atrial fibrillation",
+    "Atrial flutter",
+    "Sinus tachycardia (fast)"
+   ],
+   "qd": "Ventricular fibrillation",
+   "qw": [
+    "Atrial fibrillation",
+    "Atrial flutter",
+    "Sinus tachycardia (fast)"
+   ],
+   "e": "Ventricular fibrillation is disorganized electrical activity, so the heart cannot pump and there is no pulse. It needs immediate CPR and defibrillation.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK499899/",
+   "s": "NCBI Bookshelf (StatPearls): Defibrillation"
+  },
+  {
+   "t": "What does asystole look like on the monitor?",
+   "d": "A flat line with no electrical activity",
+   "c": 3,
+   "w": [
+    "Chaotic waves with no clear QRS",
+    "Wide QRS complexes at about 150 per minute",
+    "Sawtooth waves at about 300 per minute"
+   ],
+   "qd": "A flat line with no electrical activity",
+   "qw": [
+    "Chaotic waves with no clear QRS",
+    "Wide QRS complexes at about 150 per minute",
+    "Sawtooth waves at about 300 per minute"
+   ],
+   "e": "Asystole is the absence of electrical activity. Before calling it, confirm leads are attached and check more than one lead, because a loose lead can mimic a flat line.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430866/",
+   "s": "NCBI Bookshelf (StatPearls): Asystole"
+  },
+  {
+   "t": "Which two rhythms are treated with immediate defibrillation?",
+   "d": "Ventricular fibrillation and pulseless VT",
+   "c": 3,
+   "w": [
+    "Asystole and sinus bradycardia",
+    "Atrial flutter and atrial fibrillation (A fib)",
+    "First degree block and sinus arrhythmia"
+   ],
+   "qd": "Ventricular fibrillation and pulseless VT",
+   "qw": [
+    "Asystole and sinus bradycardia",
+    "Atrial flutter and atrial fibrillation (A fib)",
+    "First degree block and sinus arrhythmia"
+   ],
+   "e": "StatPearls lists ventricular fibrillation and pulseless ventricular tachycardia as shockable rhythms. Asystole is not shockable and is managed with CPR and medications.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK499899/",
+   "s": "NCBI Bookshelf (StatPearls): Defibrillation"
+  },
+  {
+   "t": "Why is asystole not treated with a defibrillator shock?",
+   "d": "There is no organized electrical activity to reset",
+   "c": 3,
+   "w": [
+    "The shock would make the heart beat much faster than normal",
+    "Asystole corrects itself within a few seconds",
+    "The leads must be removed before a shock"
+   ],
+   "qd": "There is no organized electrical activity to reset",
+   "qw": [
+    "The shock would make the heart beat much faster than normal",
+    "Asystole corrects itself within a few seconds",
+    "The leads must be removed before a shock"
+   ],
+   "e": "Defibrillation resets chaotic electrical activity so the SA node can take over. Asystole has no activity to reset, so care focuses on CPR and medications.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430866/",
+   "s": "NCBI Bookshelf (StatPearls): Asystole"
+  },
+  {
+   "t": "What is the rate of an idioventricular rhythm?",
+   "d": "Below 50 beats per minute",
+   "c": 3,
+   "w": [
+    "60 to 100 beats per minute",
+    "100 to 150 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "qd": "Below 50 beats per minute",
+   "qw": [
+    "60 to 100 beats per minute",
+    "100 to 150 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "e": "An idioventricular rhythm comes from the ventricles at a rate under 50 beats per minute, with wide QRS complexes. A rate of 50 to 110 is called accelerated idioventricular rhythm.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/32119407/",
+   "s": "PubMed (StatPearls): Idioventricular Rhythm"
+  },
+  {
+   "t": "What rate range describes accelerated idioventricular rhythm?",
+   "d": "50 to 110 beats per minute",
+   "c": 3,
+   "w": [
+    "20 to 40 beats per minute",
+    "150 to 250 beats per minute",
+    "Under 20 beats per minute"
+   ],
+   "qd": "50 to 110 beats per minute",
+   "qw": [
+    "20 to 40 beats per minute",
+    "150 to 250 beats per minute",
+    "Under 20 beats per minute"
+   ],
+   "e": "Accelerated idioventricular rhythm is a ventricular rhythm at 50 to 110 beats per minute. It often appears after blood flow is restored to the heart during a heart attack.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/32119407/",
+   "s": "PubMed (StatPearls): Idioventricular Rhythm"
+  },
+  {
+   "t": "Which rhythm is a polymorphic ventricular tachycardia linked to a long QT interval?",
+   "d": "Torsades de pointes",
+   "c": 3,
+   "w": [
+    "Atrial flutter",
+    "Junctional tachycardia",
+    "Wenckebach block"
+   ],
+   "qd": "Torsades de pointes",
+   "qw": [
+    "Atrial flutter",
+    "Junctional tachycardia",
+    "Wenckebach block"
+   ],
+   "e": "Torsades de pointes is a polymorphic ventricular tachycardia in which the QRS appears to twist around the baseline. A prolonged QT interval is the main risk factor.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441860/",
+   "s": "NCBI Bookshelf (StatPearls): Long QT Syndrome"
+  },
+  {
+   "t": "What should you check first when the monitor suddenly shows a flat line?",
+   "d": "Check the patient and confirm the leads are attached",
+   "c": 3,
+   "w": [
+    "Start recording a full 12 lead ECG right away instead",
+    "Turn the monitor gain all the way down to zero",
+    "Wait a few minutes for the rhythm to return"
+   ],
+   "qd": "Check the patient and confirm the leads are attached",
+   "qw": [
+    "Start recording a full 12 lead ECG right away instead",
+    "Turn the monitor gain all the way down to zero",
+    "Wait a few minutes for the rhythm to return"
+   ],
+   "e": "A flat line can be true asystole or a disconnected lead. Check the patient's responsiveness and pulse, and confirm the leads in more than one view.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430866/",
+   "s": "NCBI Bookshelf (StatPearls): Asystole"
+  },
+  {
+   "t": "Which feature defines first degree AV block?",
+   "d": "A PR interval longer than 0.20 seconds",
+   "c": 4,
+   "w": [
+    "A PR interval shorter than 0.12 seconds",
+    "P waves that fail to reach the ventricles",
+    "A QRS wider than 0.12 seconds"
+   ],
+   "qd": "A PR interval longer than 0.20 seconds",
+   "qw": [
+    "A PR interval shorter than 0.12 seconds",
+    "P waves that fail to reach the ventricles",
+    "A QRS wider than 0.12 seconds"
+   ],
+   "e": "StatPearls defines first degree AV block as a PR interval longer than 200 milliseconds with every P wave conducted. It usually causes no symptoms.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK448164/",
+   "s": "NCBI Bookshelf (StatPearls): First-Degree Atrioventricular Block"
+  },
+  {
+   "t": "Which heart block shows a PR interval that lengthens until a QRS is dropped?",
+   "d": "Second degree type I (Wenckebach)",
+   "c": 4,
+   "w": [
+    "Second degree type II",
+    "Third degree (complete) heart block",
+    "First degree AV block (long PR)"
+   ],
+   "qd": "Second degree type I (Wenckebach)",
+   "qw": [
+    "Second degree type II",
+    "Third degree (complete) heart block",
+    "First degree AV block (long PR)"
+   ],
+   "e": "In second degree type I block, the PR gets longer with each beat until a P wave is not conducted. The cycle then repeats.",
+   "u": "https://medlineplus.gov/ency/article/007658.htm",
+   "s": "MedlinePlus: Heart Block"
+  },
+  {
+   "t": "Which heart block drops a QRS suddenly without any PR lengthening?",
+   "d": "Second degree type II",
+   "c": 4,
+   "w": [
+    "Second degree type I (Wenckebach)",
+    "First degree AV block",
+    "Sinus arrhythmia"
+   ],
+   "qd": "Second degree type II",
+   "qw": [
+    "Second degree type I (Wenckebach)",
+    "First degree AV block",
+    "Sinus arrhythmia"
+   ],
+   "e": "In second degree type II block, the PR stays constant and some P waves suddenly fail to conduct. It can progress to complete heart block and often needs a pacemaker.",
+   "u": "https://medlineplus.gov/ency/article/007658.htm",
+   "s": "MedlinePlus: Heart Block"
+  },
+  {
+   "t": "Which heart block shows P waves and QRS complexes beating independently?",
+   "d": "Third degree (complete) block",
+   "c": 4,
+   "w": [
+    "Second degree type I block",
+    "First degree AV block",
+    "Second degree type II block (Mobitz)"
+   ],
+   "qd": "Third degree (complete) block",
+   "qw": [
+    "Second degree type I block",
+    "First degree AV block",
+    "Second degree type II block (Mobitz)"
+   ],
+   "e": "In complete heart block, no atrial impulses reach the ventricles. The atria and ventricles each keep their own rate, so P waves and QRS complexes have no fixed relationship.",
+   "u": "https://medlineplus.gov/ency/article/007658.htm",
+   "s": "MedlinePlus: Heart Block"
+  },
+  {
+   "t": "Why is complete heart block dangerous?",
+   "d": "The ventricles rely on a slow backup pacemaker",
+   "c": 4,
+   "w": [
+    "The atria stop contracting altogether",
+    "The heart rate rises to well above 200 per minute",
+    "The PR interval becomes too short to measure"
+   ],
+   "qd": "The ventricles rely on a slow backup pacemaker",
+   "qw": [
+    "The atria stop contracting altogether",
+    "The heart rate rises to well above 200 per minute",
+    "The PR interval becomes too short to measure"
+   ],
+   "e": "In complete block, a junctional or ventricular escape rhythm paces the ventricles, often slowly. MedlinePlus notes it may cause fainting and usually needs a pacemaker.",
+   "u": "https://medlineplus.gov/ency/article/007658.htm",
+   "s": "MedlinePlus: Heart Block"
+  },
+  {
+   "t": "Which heart block usually causes no symptoms and needs no treatment by itself?",
+   "d": "First degree AV block",
+   "c": 4,
+   "w": [
+    "Third degree (complete) block",
+    "Second degree type II block",
+    "Ventricular fibrillation"
+   ],
+   "qd": "First degree AV block",
+   "qw": [
+    "Third degree (complete) block",
+    "Second degree type II block",
+    "Ventricular fibrillation"
+   ],
+   "e": "First degree AV block only delays conduction; every impulse still reaches the ventricles. StatPearls notes it is usually benign but should be noted on the report.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK448164/",
+   "s": "NCBI Bookshelf (StatPearls): First-Degree Atrioventricular Block"
+  }
+ ]
+}

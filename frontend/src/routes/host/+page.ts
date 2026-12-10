@@ -1,14 +1,14 @@
-// SPDX-FileCopyrightText: 2023 Marlon W (Mawoka)
-//
-// SPDX-License-Identifier: MPL-2.0
-
 import type { PageLoad } from './$types';
-import { loadPublicQuizCatalog } from '$lib/cma/quiz-catalog';
 
-export const load = (async ({ fetch }) => {
-	const quizzes = await loadPublicQuizCatalog(fetch);
+export const load = (({ url }) => {
 	return {
-		quizzes,
-		ssrQuizLoadFailed: quizzes.length === 0
+		cert: url.searchParams.get('cert') ?? '',
+		difficulty: url.searchParams.get('difficulty') ?? '',
+		sort: url.searchParams.get('sort') ?? 'newest',
+		certs: [],
+		rows: [],
+		hasMore: false,
+		page: 1,
+		hostSsrFailed: false
 	};
 }) satisfies PageLoad;

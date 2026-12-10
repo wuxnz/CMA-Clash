@@ -13,12 +13,16 @@ SPDX-License-Identifier: MPL-2.0
 	import { flip } from 'svelte/animate';
 	import BrownButton from '$lib/components/buttons/brown.svelte';
 	import MediaComponent from '$lib/editor/MediaComponent.svelte';
+	import AskTutorLink from '$lib/components/ai-tutor/AskTutorLink.svelte';
 
 	interface Props {
 		question: Question;
+		/** Enables the AI tutor link once the question is answered. */
+		quizId?: string | null;
+		questionIndex?: number | null;
 	}
 
-	let { question = $bindable() }: Props = $props();
+	let { question = $bindable(), quizId = null, questionIndex = null }: Props = $props();
 
 	const { t } = getLocalization();
 
@@ -116,7 +120,7 @@ SPDX-License-Identifier: MPL-2.0
 	{#if question.type === QuizQuestionType.ABCD}
 		{#if show_results}
 			<div>
-				{#each question.answers as answer, i}
+				{#each question.answers as answer, i (i)}
 					<button
 						disabled
 						class:bg-green-500={question.answers[i].right}
@@ -127,10 +131,25 @@ SPDX-License-Identifier: MPL-2.0
 						>{answer.answer}</button
 					>
 				{/each}
+				{#if quizId && questionIndex !== null}
+					<AskTutorLink
+						class="block text-center"
+						label="Ask AI tutor about this"
+						context={{
+							context_type: 'quiz_question',
+							quiz_id: quizId,
+							question_index: questionIndex,
+							student_answer: selected_answer !== undefined ? question.answers[selected_answer]?.answer : undefined
+						}}
+						action={selected_answer !== undefined && question.answers[selected_answer]?.right
+							? 'teach_concept'
+							: 'explain_mine'}
+					/>
+				{/if}
 			</div>
 		{:else}
 			<div>
-				{#each question.answers as answer, i}
+				{#each question.answers as answer, i (i)}
 					<button
 						disabled={selected_answer !== undefined || timer_res === '0'}
 						type="button"
@@ -197,7 +216,7 @@ SPDX-License-Identifier: MPL-2.0
 			{/await}
 		{/if}
 	{:else if question.type === QuizQuestionType.VOTING}
-		{#each question.answers as answer, i}
+		{#each question.answers as answer, i (i)}
 			<button
 				type="button"
 				disabled={selected_answer !== undefined || timer_res === '0'}
@@ -221,7 +240,7 @@ SPDX-License-Identifier: MPL-2.0
 		{/await}
 	{:else if question.type === QuizQuestionType.TEXT}
 		{#if timer_res === '0'}
-			{#each question.answers as answer, i}
+			{#each question.answers as answer, i (i)}
 				<div
 					class="p-2 rounded-lg flex justify-center w-full transition bg-paper-muted my-5 text-ink"
 				>
@@ -250,7 +269,7 @@ SPDX-License-Identifier: MPL-2.0
 		{/if}
 	{:else if question.type === QuizQuestionType.ORDER}
 		<div class="flex flex-col w-full h-full gap-4 px-4 py-6">
-			{#each question.answers as answer, i (answer.id)}
+			{#each question.answers as answer, i (i)}
 				<div
 					class="w-full h-fit flex-row rounded-lg p-2 align-middle"
 					animate:flip={{ duration: 100 }}
@@ -324,7 +343,7 @@ SPDX-License-Identifier: MPL-2.0
 	{:else if question.type === QuizQuestionType.CHECK}
 		{#if show_results}
 			<div>
-				{#each question.answers as answer, i}
+				{#each question.answers as answer, i (i)}
 					<button
 						type="button"
 						disabled
@@ -337,7 +356,7 @@ SPDX-License-Identifier: MPL-2.0
 			</div>
 		{:else}
 			<div>
-				{#each question.answers as answer, i}
+				{#each question.answers as answer, i (i)}
 					<button
 						type="button"
 						disabled={selected_answer !== undefined || timer_res === '0'}

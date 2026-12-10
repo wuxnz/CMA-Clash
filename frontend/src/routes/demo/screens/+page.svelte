@@ -6,10 +6,13 @@
 	import AnswerTiles from '$lib/play/arena/AnswerTiles.svelte';
 	import RevealPhase from '$lib/play/arena/RevealPhase.svelte';
 	import RankingsBoard from '$lib/play/arena/RankingsBoard.svelte';
+	import FinalResults from '$lib/play/admin/final_results.svelte';
 	import Podium from '$lib/ui/Podium.svelte';
+	import GrayButton from '$lib/components/buttons/gray.svelte';
 	import { LEDGER_ANSWER_COLORS } from '$lib/ui/tokens';
 	import MasteryHeatmap from '$lib/ui/MasteryHeatmap.svelte';
 	import RetentionBar from '$lib/ui/RetentionBar.svelte';
+	import { resolve } from '$app/paths';
 
 	navbarVisible.visible = false;
 
@@ -34,6 +37,17 @@
 
 	const phase = $derived(page.url.searchParams.get('phase') ?? 'all');
 	const show = (id: string) => phase === 'all' || phase === id;
+
+	const podiumScores = {
+		'A. Okafor': 9420,
+		'M. Chen': 9105,
+		'Jordan Lee': 8870,
+		'Sam Rivera': 8200,
+		'Priya N.': 7905,
+		'Chris M.': 7650,
+		'Emma T.': 7100,
+		'Noah K.': 6800
+	};
 </script>
 
 <div class="bg-paper">
@@ -64,23 +78,29 @@
 		</section>
 	{/if}
 	{#if show('host-podium')}
+		<section id="host-podium" class="h-dvh max-h-dvh overflow-hidden">
+			<FinalResults data={podiumScores} show_final_results={true} hostLayout>
+				{#snippet actions()}
+					<GrayButton>Export results</GrayButton>
+					<GrayButton>Save results</GrayButton>
+				{/snippet}
+			</FinalResults>
+		</section>
+	{/if}
+	{#if show('host-podium-desktop')}
 		<section
-			id="host-podium"
-			class="h-dvh overflow-hidden flex flex-col items-center justify-center relative"
+			id="host-podium-desktop"
+			class="min-h-dvh flex flex-col items-center justify-center py-12 px-4"
 		>
-			<div
-				class="pointer-events-none absolute inset-0"
-				style="background: radial-gradient(ellipse at 50% 55%, rgba(200,255,46,0.16), transparent 55%);"
-				aria-hidden="true"
-			></div>
-			<p class="font-display text-gold text-sm tracking-[0.3em] relative">Final</p>
+			<p class="font-display text-gold text-sm tracking-[0.3em] mb-2">Final</p>
+			<h1 class="font-display text-5xl sm:text-6xl text-ink mb-8">Podium</h1>
 			<Podium
-				staged
-				celebrate
+				staged={false}
+				celebrate={false}
 				entries={[
-					{ name: 'A. Okafor', score: '9,420' },
-					{ name: 'M. Chen', score: '9,105' },
-					{ name: 'You', score: '8,870' }
+					{ name: 'A. Okafor', score: 9420 },
+					{ name: 'M. Chen', score: 9105 },
+					{ name: 'Jordan Lee', score: 8870 }
 				]}
 			/>
 		</section>
@@ -153,7 +173,7 @@
 				<div>
 					<h1 class="text-2xl font-semibold text-ink">Dashboard</h1>
 				</div>
-				<a href="/battle" class="ledger-btn-primary w-auto px-6">Battle queue</a>
+					<a href={resolve('/battle')} class="ledger-btn-primary w-auto px-6">Battle queue</a>
 			</div>
 			<RetentionBar streakDays={7} dailyGoalPercent={62} leagueName="Volt III" />
 			<div class="my-6">

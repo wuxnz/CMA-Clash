@@ -2,6 +2,8 @@
 # Apply from the Render Dashboard: New > Blueprint > connect this repo.
 # After sync, confirm ROOT_ADDRESS/CORS_ORIGINS (defaults: cmaclash.com + Vercel hostname).
 
+# Legacy Render database (free plan, expires). The API now uses Neon via DB_URL; delete this
+# database in the Render dashboard once its data has been copied to Neon.
 databases:
   - name: cmaclash-db
     plan: free
@@ -48,10 +50,10 @@ services:
     envVars:
       - key: SECRET_KEY
         generateValue: true
+      # Neon Postgres: set in the Render dashboard (never commit it). Use Neon's direct
+      # (non "-pooler") connection string ending in ?sslmode=require. See docs/DEPLOY_VERCEL.md.
       - key: DB_URL
-        fromDatabase:
-          name: cmaclash-db
-          property: connectionString
+        sync: false
       - key: REDIS
         fromService:
           type: keyvalue
@@ -101,7 +103,33 @@ services:
         value: https://cmaclash.com
         sync: false
       - key: CORS_ORIGINS
-        value: https://cmaclash.com,https://cmaclash.vercel.app
+        value: https://cmaclash.com,https://cmaclash.vercel.app,http://localhost:3000,http://127.0.0.1:3000
         sync: false
+      # Allows the local dev server (vite dev on :3000) to call the API directly.
+      # The dev site normally goes through the same-origin proxy, so this is a
+      # convenience for tools that talk to the API cross-origin.
+      - key: CORS_ALLOW_LOCALHOST
+        value: "true"
       - key: ADMIN_EMAILS
+        sync: false
+      # AI tutor (docs/AI_TUTOR.md). Set ZENMUX_API_KEY in the Render dashboard (never commit it),
+      # then switch AI_TUTOR_ENABLED to "true". Chat, voice input and voice output all use ZenMux.
+      - key: AI_TUTOR_ENABLED
+        value: "false"
+      - key: ZENMUX_API_KEY
+        sync: false
+      - key: AI_DEFAULT_PROVIDER
+        value: zenmux
+      - key: AI_DEFAULT_MODEL
+        value: deepseek/deepseek-v4.1-flash
+      - key: AI_SECONDARY_PROVIDER
+        value: zenmux
+      - key: AI_SECONDARY_MODEL
+        value: z-ai/glm-5.3-flash
+      # Add later for the OpenCode Go subscription, then set AI_DEFAULT_PROVIDER=opencode_go and
+      # AI_DEFAULT_MODEL=deepseek-v4.1-flash (ZenMux stays as the fallback).
+      - key: OPENCODE_GO_API_KEY
+        sync: false
+      # Contact address sent to MedlinePlus/NCBI (no key needed for either).
+      - key: AI_EXTERNAL_CONTACT_EMAIL
         sync: false

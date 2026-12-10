@@ -91,6 +91,13 @@ async def build_question_results_payload(game_pin: str, question_index: int) -> 
         "explanation": explanation,
         "correct_answer": correct_answer,
     }
+    if game_data.team_mode:
+        from classquiz.helpers.live_scoring import standings_top_n
+        from classquiz.socket_server.team_live import team_results_summary, team_standings
+
+        payload["teams"] = await team_results_summary(game_pin, question_index)
+        # Team games: the scoreboard shows teams only, never individual player names.
+        payload["standings_top"] = standings_top_n(await team_standings(game_pin), 5)
     return payload, answer_data_list
 
 
@@ -125,6 +132,9 @@ async def _advance_after_reveal(
 
                 results = await generate_final_results(game_data, game_pin)
                 await sio.emit("final_results", results, room=game_pin)
+                from classquiz.socket_server.team_live import emit_team_final
+
+                await emit_team_final(sio, game_pin)
                 await sio.emit("battle_finished", room=game_pin)
                 await finalize_battle(game_pin, game_data)
                 return
@@ -139,6 +149,9 @@ async def _advance_after_reveal(
 
             results = await generate_final_results(game_data, game_pin)
             await sio.emit("final_results", results, room=game_pin)
+            from classquiz.socket_server.team_live import emit_team_final
+
+            await emit_team_final(sio, game_pin)
             return
         from classquiz.socket_server.game_sync import emit_show_question
 
@@ -171,6 +184,9 @@ async def close_question_now(sio, game_pin: str, question_index: int) -> bool:
     if not game_data.question_show:
         return False
     cancel_question_lifecycle(game_pin)
+    from classquiz.socket_server.team_live import resolve_team_round
+
+    await resolve_team_round(game_pin, question_index)
     await record_non_answers_as_wrong(game_pin, question_index)
     _, payload = await broadcast_question_results(sio, game_pin, question_index)
     _schedule_advance(

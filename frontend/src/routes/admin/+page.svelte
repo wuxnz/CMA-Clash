@@ -10,7 +10,7 @@ SPDX-License-Identifier: MPL-2.0
 	import { navbarVisible } from '$lib/stores.svelte.ts';
 	import SomeAdminScreen from '$lib/admin.svelte';
 	import GameNotStarted from '$lib/play/admin/game_not_started.svelte';
-	import { browser } from '$app/environment';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import FinalResults from '$lib/play/admin/final_results.svelte';
 	import GrayButton from '$lib/components/buttons/gray.svelte';
@@ -41,6 +41,7 @@ SPDX-License-Identifier: MPL-2.0
 		public selected_question: number;
 		public timer_res: string;
 		public question_results: any;
+		public team_results: any;
 		public answer_count: number;
 		public shown_question_now: number;
 		public final_results: Array<null> | Array<Array<PlayerAnswer>>;
@@ -60,6 +61,7 @@ SPDX-License-Identifier: MPL-2.0
 			this.final_results = $state([null]);
 			this.game_started = $state(false);
 			this.question_results = $state(null);
+			this.team_results = $state(null);
 			this.answer_count = $state(0);
 		}
 
@@ -99,7 +101,6 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	let { data }: Props = $props();
-	let game_mode = $state();
 	let { auto_connect, game_token } = $state(data);
 	const game_pin = data.game_pin;
 	let errorMessage = $state('');
@@ -111,15 +112,81 @@ SPDX-License-Identifier: MPL-2.0
 	const socket_game_controls: SocketGameControls = new SocketGameControls(socket);
 	let game_state: GameState = $state(new GameState(game_token));
 
-	const connect = async () => {
+	// Connection status for the host lobby. The page must never be blank while
+	// we wait for the socket (Render's free tier can take ~60s to wake up).
+	type ConnectionStatus = 'idle' | 'connecting' | 'error';
+	let connectionStatus: ConnectionStatus = $state(auto_connect ? 'connecting' : 'idle');
+	let connectionError = $state('');
+	let registerTimeout: ReturnType<typeof setTimeout> | undefined;
+	const REGISTER_TIMEOUT_MS = 20000;
+
+	const clearRegisterTimeout = () => {
+		if (registerTimeout) {
+			clearTimeout(registerTimeout);
+			registerTimeout = undefined;
+		}
+	};
+
+	const failConnection = (message: string) => {
+		if (success) return;
+		clearRegisterTimeout();
+		connectionStatus = 'error';
+		connectionError = message;
+	};
+
+	const emitRegister = () => {
 		socket.emit('register_as_admin', {
 			game_pin: game_pin,
 			game_id: game_token
 		});
-		const res = await fetch(`/api/v1/quiz/play/check_captcha/${game_pin}`);
-		const json = await res.json();
-		game_mode = json.game_mode;
 	};
+
+	const connect = async () => {
+		if (!game_pin || !game_token) {
+			failConnection(
+				'This host link is missing its game PIN or token. Go back to Host a Clash and start the game again.'
+			);
+			return;
+		}
+		errorMessage = '';
+		connectionError = '';
+		connectionStatus = 'connecting';
+		clearRegisterTimeout();
+		registerTimeout = setTimeout(() => {
+			failConnection(
+				'The game server did not respond in time. It may be waking up (this can take up to a minute). Please retry.'
+			);
+		}, REGISTER_TIMEOUT_MS);
+		if (socket.connected) {
+			emitRegister();
+		} else {
+			socket.once('connect', emitRegister);
+			socket.connect();
+		}
+		try {
+			const res = await fetch(`/api/v1/quiz/play/check_captcha/${game_pin}`);
+			const json = await res.json();
+				void json.game_mode;
+		} catch (e) {
+			console.warn('Could not load game mode', e);
+		}
+	};
+
+	const retryConnection = () => {
+		socket.off('connect', emitRegister);
+		if (!socket.connected) {
+			socket.disconnect();
+		}
+		connect();
+	};
+
+	socket.on('connect_error', (err) => {
+		console.error('Socket connect_error', err);
+		failConnection(
+			'Could not connect to the game server. It may be waking up (this can take up to a minute). Please retry.'
+		);
+	});
+
 	onMount(() => {
 		if (auto_connect) {
 			connect();
@@ -129,22 +196,37 @@ SPDX-License-Identifier: MPL-2.0
 			Space: next_action
 		});
 	});
-	socket.on('session_id', (d) => {
-		const session_id = d.session_id;
-	});
+		socket.on('session_id', () => {});
 
 	socket.on('registered_as_admin', (data) => {
-		game_state.quiz_data = JSON.parse(data['game']);
-		console.log(game_state.quiz_data);
+		clearRegisterTimeout();
+		if (!data?.['game']) {
+			failConnection(
+				'This game could not be found on the server. It may have expired; start a new game from Host a Clash.'
+			);
+			return;
+		}
+		try {
+			game_state.quiz_data = JSON.parse(data['game']);
+		} catch (e) {
+			console.error('Failed to parse game data', e);
+			failConnection('The game data from the server could not be read. Please retry.');
+			return;
+		}
 		success = true;
+		connectionStatus = 'idle';
 	});
 	socket.on('player_joined', (int_data) => {
+		// Host refreshes re-emit the current roster; de-dupe so we don't list
+		// the same player twice.
+		if (game_state.players.some((p: any) => p?.username === int_data?.username)) return;
 		game_state.players = [...game_state.players, int_data];
 	});
 	socket.on('already_registered_as_admin', () => {
-		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-		// @ts-ignore
+		// @ts-ignore -- the key is not in the generated translation types
 		errorMessage = $t('admin_page.already_registered_as_admin');
+		clearRegisterTimeout();
+		connectionStatus = 'error';
 	});
 
 	socket.on('start_game', (_) => {
@@ -180,8 +262,7 @@ SPDX-License-Identifier: MPL-2.0
 	const confirmUnload = () => {
 		if (warnToLeave) {
 			event.preventDefault();
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-			// @ts-ignore
+			// @ts-ignore -- `returnValue` is typed as boolean
 			event.returnValue = '';
 		}
 	};
@@ -232,7 +313,7 @@ SPDX-License-Identifier: MPL-2.0
 
 <svelte:window onbeforeunload={confirmUnload} />
 <svelte:head>
-	<title>CMA Clash — Host</title>
+	<title>CMA Clash: Host</title>
 </svelte:head>
 <div
 	class="min-h-screen min-w-full bg-paper"
@@ -242,52 +323,85 @@ SPDX-License-Identifier: MPL-2.0
 	class:text-ink={bg_color}
 >
 	{#if JSON.stringify(game_state.final_results) !== JSON.stringify([null])}
-		{#if game_state.control_visible}
-			<div class="w-screen flex justify-center mt-16">
-				<div class="w-fit">
-					{#if export_token === undefined}
-						<GrayButton onclick={request_answer_export}
-							>{$t('admin_page.request_export_results')}</GrayButton
-						>
-					{:else}
-						<GrayButton
-							target="_blank"
-							href="/api/v1/quiz/export_data/{export_token}?ts={new Date().getTime()}&game_pin={game_pin}"
-							>{$t('admin_page.download_export_results')}</GrayButton
-						>
-					{/if}
-				</div>
-			</div>
-			<div class="w-screen flex justify-center mt-2">
-				<div class="w-fit">
-					<GrayButton onclick={save_quiz} flex={true} disabled={results_saved}>
-						{#if results_saved}
-							<svg
-								class="w-4 h-4"
-								aria-hidden="true"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg"
+		<div class="h-dvh max-h-dvh flex flex-col overflow-hidden">
+			<FinalResults bind:data={game_state.player_scores} {show_final_results} hostLayout>
+				{#snippet actions()}
+					{#if game_state.control_visible}
+						{#if export_token === undefined}
+							<GrayButton onclick={request_answer_export}
+								>{$t('admin_page.request_export_results')}</GrayButton
 							>
-								<path
-									d="M5 13l4 4L19 7"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-						{:else}{$t('admin_page.save_results')}{/if}
-					</GrayButton>
-				</div>
+						{:else}
+							<GrayButton
+								target="_blank"
+								href="/api/v1/quiz/export_data/{export_token}?ts={new Date().getTime()}&game_pin={game_pin}"
+								>{$t('admin_page.download_export_results')}</GrayButton
+							>
+						{/if}
+						<GrayButton onclick={save_quiz} flex={true} disabled={results_saved}>
+							{#if results_saved}
+								<svg
+									class="w-4 h-4"
+									aria-hidden="true"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									viewBox="0 0 24 24"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M5 13l4 4L19 7"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							{:else}{$t('admin_page.save_results')}{/if}
+						</GrayButton>
+					{/if}
+				{/snippet}
+			</FinalResults>
+		</div>
+	{:else if !success}
+		<div class="flex min-h-screen w-full items-center justify-center p-6">
+			<div
+				class="w-full max-w-md border border-line bg-paper p-8 text-center"
+				role="status"
+				aria-live="polite"
+			>
+				{#if connectionStatus === 'error' || errorMessage !== ''}
+					<p class="eyebrow">Host console</p>
+					<h1 class="font-display text-2xl text-ink mt-4">
+						Couldn't open the host lobby
+					</h1>
+					<p class="mt-3 text-sm text-danger">{errorMessage || connectionError}</p>
+					<div class="mt-6 flex flex-wrap justify-center gap-3">
+						<button type="button" class="btn btn-primary" onclick={retryConnection}
+							>Retry</button
+						>
+							<a href={resolve('/host')} class="btn btn-secondary">Back to Host a Clash</a>
+					</div>
+				{:else if connectionStatus === 'connecting'}
+					<div
+						class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-line border-t-primary"
+						aria-hidden="true"
+					></div>
+					<p class="eyebrow mt-5">Host console</p>
+					<h1 class="font-display text-2xl text-ink mt-3">Connecting to game…</h1>
+					<p class="mt-3 text-sm text-ink-muted">
+						If the server was asleep, this can take up to a minute.
+					</p>
+				{:else}
+					<p class="eyebrow">Host console</p>
+					<h1 class="font-display text-2xl text-ink mt-4">Ready to host</h1>
+					<p class="mt-3 text-sm text-ink-muted">
+						Connect to start the lobby for game {game_pin}.
+					</p>
+					<button type="button" class="btn btn-primary mt-6" onclick={connect}
+						>Connect</button
+					>
+				{/if}
 			</div>
-		{/if}
-		<FinalResults bind:data={game_state.player_scores} {show_final_results} />
-	{/if}
-	{#if !success}
-		{#if errorMessage !== ''}
-			<p class="text-red-700">{errorMessage}</p>
-		{/if}
+		</div>
 	{:else if !game_state.game_started}
 		<GameNotStarted
 			{game_pin}

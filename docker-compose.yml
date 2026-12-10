@@ -34,7 +34,7 @@ services:
       # -- DON'T CHANGE TILL HERE ---
 
       # --- GENERAL CONFIG ---
-      ROOT_ADDRESS: "https://cmaclash.example" # CHANGE IT (without a "/" at the end)
+      ROOT_ADDRESS: "https://cmaclash.com" # CHANGE IT for local dev (without a "/" at the end)
       AUTO_SEED_CONTENT: "true"
       MEILISEARCH_INDEX: "cmaclash"
 
@@ -45,6 +45,11 @@ services:
       MAIL_USERNAME: "email@email@email.email"
       MAIL_SERVER: "smtp.email.email"
       SKIP_EMAIL_VERIFICATION: "True" # Does the user have to confirm its email by clicking a link?
+
+      # --- AI TUTOR (optional, see docs/AI_TUTOR.md) ---
+      # AI_TUTOR_ENABLED: "true"
+      # ZENMUX_API_KEY: ""            # chat + voice; defaults: deepseek/deepseek-v4.1-flash, fallback z-ai/glm-5.3-flash
+      # OPENCODE_GO_API_KEY: ""       # optional; then AI_DEFAULT_PROVIDER: "opencode_go", AI_DEFAULT_MODEL: "deepseek-v4.1-flash"
 
       # --- EXTERNAL API CONFIG ---
       # HCAPTCHA_KEY: ""

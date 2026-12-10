@@ -10,7 +10,7 @@ CMA Clash is a **split stack**: the SvelteKit UI can run on [Vercel](https://ver
 | Variable | Example | Purpose |
 |----------|---------|---------|
 | `BACKEND_URL` | `https://cmaclash-api.onrender.com` | Build-time `vercel.json` rewrites to your Render API |
-| `API_URL` | `https://cmaclash.vercel.app` | SSR auth refresh (`hooks.server.ts`) |
+| `API_URL` | `https://cmaclash.com` | SSR auth refresh (`hooks.server.ts`); use your custom domain, not the backend URL |
 | `PUBLIC_SOCKET_URL` | `https://cmaclash-api.onrender.com` | Direct Socket.IO (recommended) |
 
 3. Build: `node scripts/write-vercel-config.mjs && pnpm run build:app` (default in `package.json` when using this repo’s frontend).
@@ -36,7 +36,7 @@ Use the repo-root [`render.yaml`](../render.yaml) (**New → Blueprint** in Rend
 | Resource | Render type | Notes |
 |----------|-------------|--------|
 | `cmaclash-api` | Docker web service | Root `Dockerfile`, `render_start.sh` (migrations + seed + `uvicorn --proxy-headers`) |
-| `cmaclash-db` | PostgreSQL | **Free DB expires after 90 days** (Render policy) |
+| `cmaclash-db` | PostgreSQL | **Legacy.** Free Render databases expire after 30 days, so the API now uses **Neon** via `DB_URL` (see below). Delete it once its data is copied. |
 | `cmaclash-redis` | Key Value (Redis) | Sessions / cache |
 | `cmaclash-meilisearch` | Docker image web service | `MEILI_MASTER_KEY` auto-generated; API uses `MEILISEARCH_URL` (`RENDER_EXTERNAL_URL`) + `MEILISEARCH_API_KEY`. **Ephemeral** on free tier; index rebuilt from Postgres when API starts |
 
@@ -53,12 +53,51 @@ Render prompts for these (`sync: false`):
 
 | Variable | What to enter |
 |----------|----------------|
-| `ROOT_ADDRESS` | Your **Vercel** site URL, e.g. `https://cmaclash.vercel.app` (no trailing slash). Used for emails, OAuth callbacks, QR links. |
-| `CORS_ORIGINS` | Same URL as `ROOT_ADDRESS`, or comma-separated list if you use preview domains too |
+| `ROOT_ADDRESS` | Public site URL, e.g. `https://cmaclash.com` (no trailing slash). Used for emails, OAuth callbacks, QR links. |
+| `CORS_ORIGINS` | Comma-separated browser origins, e.g. `https://cmaclash.com,https://cmaclash.vercel.app` (keep the Vercel hostname if you still serve previews there) |
 
 Render auto-generates **`SECRET_KEY`** and **`MEILI_MASTER_KEY`** (on the Meilisearch service; copied to the API as `MEILISEARCH_API_KEY`). Redis uses **`ipAllowList: []`** so only private-network access is allowed.
 
-`DB_URL` uses Render’s `postgresql://…` connection string (compatible with the app’s `databases` + SQLAlchemy setup).
+### Database: Neon Postgres
+
+`DB_URL` is set in the Render dashboard (`sync: false`) to a **Neon** connection string.
+
+- Use Neon's **direct** connection string (host without `-pooler`), ending in `?sslmode=require`:
+  `postgresql://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/neondb?sslmode=require`.
+  The API's async driver and Alembic both need SSL; the app passes `sslmode` to the async driver itself.
+  The direct host avoids PgBouncer quirks with migrations and prepared statements, and this app needs few connections.
+- Put Neon in the same area as the Render services when you can (Render: Oregon → Neon AWS `us-west-2`).
+  Every query crosses the network between them.
+
+#### Copying data from the old Render database
+
+Do this **before** pointing `DB_URL` at Neon, so the first deploy migrates the copied data instead of creating
+empty tables. Needs PostgreSQL 16+ client tools (or Docker).
+
+```sh
+# 1. Render dashboard → cmaclash-db → Connect → External Database URL
+#    (an expired free database must be upgraded first; Render blocks connections to it).
+RENDER_URL='postgresql://...render.com/classquiz'
+NEON_URL='postgresql://...neon.tech/neondb?sslmode=require'   # direct host, no -pooler
+
+# 2. Dump and restore (schema, data, and the Alembic version table).
+pg_dump "$RENDER_URL" --format=custom --no-owner --no-privileges --file=cmaclash.dump
+pg_restore --no-owner --no-privileges --dbname="$NEON_URL" cmaclash.dump
+
+# Without local tools:
+# docker run --rm -v "$PWD":/w -w /w postgres:17 sh -c \
+#   'pg_dump "$0" -Fc --no-owner --no-privileges -f cmaclash.dump && pg_restore --no-owner --no-privileges -d "$1" cmaclash.dump' \
+#   "$RENDER_URL" "$NEON_URL"
+
+# 3. Check row counts match, e.g.:
+psql "$NEON_URL" -c 'select count(*) from users; select count(*) from quiz; select version_num from alembic_version;'
+```
+
+Then set `DB_URL` on `cmaclash-api` and redeploy. `render_start.sh` runs `alembic upgrade head`, which adds any
+newer tables (such as the AI tutor's) on top of the copied data.
+
+If the API already started once against an empty Neon database, clear it before restoring:
+`psql "$NEON_URL" -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'`.
 
 Other important defaults are set in the blueprint:
 
@@ -82,7 +121,7 @@ If no transport is configured, the API **logs** the verification URL instead of 
 ### After Render deploys
 
 1. Copy the API URL: `https://cmaclash-api.onrender.com` (or your custom domain).
-2. On **Vercel**, set `BACKEND_URL` and `PUBLIC_SOCKET_URL` to that URL; set `API_URL` to your Vercel URL.
+2. On **Vercel**, set `BACKEND_URL` and `PUBLIC_SOCKET_URL` to that URL; set `API_URL` to `https://cmaclash.com` (or your custom domain).
 3. Redeploy Vercel so rewrites regenerate.
 
 ### Health check
@@ -98,8 +137,8 @@ Host UI and API on different domains and configure:
 **Backend `.env`:**
 
 ```env
-ROOT_ADDRESS=https://cmaclash.vercel.app
-CORS_ORIGINS=https://cmaclash.vercel.app
+ROOT_ADDRESS=https://cmaclash.com
+CORS_ORIGINS=https://cmaclash.com,https://cmaclash.vercel.app
 COOKIE_CROSS_SITE=true
 ```
 
@@ -124,7 +163,7 @@ Vite dev also proxies `/api` to `:8000` if you use `:3000` directly.
 | Symptom | Fix |
 |---------|-----|
 | Login 404 on Vercel | Set `BACKEND_URL` to Render API; redeploy frontend |
-| Logged out after login | Set Vercel `API_URL` to your Vercel origin; set Render `CORS_ORIGINS` + `ROOT_ADDRESS` |
+| Logged out after login | Set Vercel `API_URL` to `https://cmaclash.com`; set Render `ROOT_ADDRESS` + `CORS_ORIGINS` (include `https://cmaclash.vercel.app` if needed) |
 | Live game disconnects | Render free spin-down; use `PUBLIC_SOCKET_URL` + paid API or keep-alive |
 | Uploads disappear | Expected on free + `local` storage; switch to S3 or a persistent disk |
 | No Register link | `VITE_REGISTRATION_DISABLED=true` hides register unless explicitly enabled |

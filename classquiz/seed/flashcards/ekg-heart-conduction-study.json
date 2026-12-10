@@ -1,0 +1,642 @@
+{
+ "slug": "ekg-heart-conduction-study",
+ "cert": "ekg",
+ "title": "Heart, Blood Flow & Conduction Study Guide (Handout)",
+ "label": "EKG: Heart, Blood Flow & Conduction (Handout)",
+ "lede": "Heart chambers, valves, blood flow, blood groups, and the conduction system from the EKG binder.",
+ "categories": [
+  "Heart anatomy and blood flow",
+  "Blood and blood groups",
+  "Conduction system",
+  "Depolarization and the ECG waves"
+ ],
+ "guide": [
+  {
+   "title": "Chambers and valves",
+   "summary": "The heart has four hollow chambers. The two atria on top collect blood as it returns, and the two ventricles below pump it out to the lungs and the body. Four valves open to let blood move forward and close to keep it from flowing backward.",
+   "bullets": [
+    "Right atrium and right ventricle are separated by the tricuspid valve.",
+    "Left atrium and left ventricle are separated by the mitral valve.",
+    "The pulmonary valve leads to the lungs; the aortic valve leads to the body."
+   ],
+   "url": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+   "source": "NHLBI: How the Heart Works, What the Heart Looks Like"
+  },
+  {
+   "title": "The path of blood through the heart",
+   "summary": "Oxygen-poor blood from the body enters the right atrium through the superior and inferior venae cavae, passes the tricuspid valve into the right ventricle, and is pumped through the pulmonary valve to the lungs. Oxygen-rich blood returns to the left atrium, crosses the mitral valve into the left ventricle, and leaves through the aortic valve to the body.",
+   "bullets": [
+    "Body, venae cavae, right atrium, tricuspid, right ventricle, pulmonary valve, lungs.",
+    "Lungs, left atrium, mitral, left ventricle, aortic valve, aorta, body.",
+    "The left ventricle has the thickest wall because it pumps to the whole body."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "source": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "title": "The conduction system and pacemaker rates",
+   "summary": "Each heartbeat starts in the sinoatrial (SA) node, slows briefly in the atrioventricular (AV) node, then travels through the bundle of His, the right and left bundle branches, and the Purkinje fibers. Every pacemaker site has its own intrinsic rate, and the fastest site normally controls the heart.",
+   "bullets": [
+    "SA node: 60 to 100 beats per minute (normal sinus rhythm).",
+    "AV junction: 40 to 60 beats per minute (junctional escape rhythm).",
+    "Ventricles and Purkinje fibers: 20 to 40 beats per minute."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "source": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "title": "Depolarization, repolarization, and the waves they make",
+   "summary": "Depolarization is the electrical activation that triggers contraction, and repolarization is the recovery that resets the cells. The ECG records these electrical events, not the pumping itself.",
+   "bullets": [
+    "P wave: atrial depolarization.",
+    "QRS complex: ventricular depolarization.",
+    "T wave: ventricular repolarization. U wave: small, not always seen."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "title": "Blood groups and transfusion basics",
+   "summary": "ABO blood group antigens are sugars on the red cell surface. People naturally make antibodies against the ABO antigens they lack, so donor red cells must be matched to the patient to avoid a transfusion reaction.",
+   "bullets": [
+    "Group O cells have neither A nor B antigen; plasma has anti-A and anti-B.",
+    "Group AB cells have both antigens; plasma has neither antibody.",
+    "Group O is the most common ABO group; group AB is the least common."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+   "source": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): The ABO Blood Group"
+  }
+ ],
+ "cards": [
+  {
+   "t": "Which chamber of the heart receives oxygen-poor blood returning from the body?",
+   "d": "The right atrium",
+   "c": 0,
+   "w": [
+    "The left atrium",
+    "The right ventricle",
+    "The left ventricle"
+   ],
+   "qd": "The right atrium",
+   "qw": [
+    "The left atrium",
+    "The right ventricle",
+    "The left ventricle"
+   ],
+   "e": "Oxygen-poor blood returns through the superior and inferior venae cavae into the right atrium. From there it passes through the tricuspid valve into the right ventricle.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which valve separates the right atrium from the right ventricle?",
+   "d": "The tricuspid valve",
+   "c": 0,
+   "w": [
+    "The mitral valve",
+    "The pulmonary valve",
+    "The aortic valve"
+   ],
+   "qd": "The tricuspid valve",
+   "qw": [
+    "The mitral valve",
+    "The pulmonary valve",
+    "The aortic valve"
+   ],
+   "e": "The tricuspid valve sits between the right atrium and right ventricle and keeps blood from flowing backward. The mitral valve does the same job on the left side of the heart.",
+   "u": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "s": "NHLBI: How the Heart Works, How Blood Flows through the Heart"
+  },
+  {
+   "t": "After blood leaves the right ventricle, where does it go next?",
+   "d": "Through the pulmonary valve to the lungs",
+   "c": 0,
+   "w": [
+    "Through the aortic valve to the body",
+    "Back into the right atrium to refill",
+    "Through the mitral valve to the left atrium"
+   ],
+   "qd": "Through the pulmonary valve to the lungs",
+   "qw": [
+    "Through the aortic valve to the body",
+    "Back into the right atrium to refill",
+    "Through the mitral valve to the left atrium"
+   ],
+   "e": "The right ventricle pumps oxygen-poor blood through the pulmonary valve toward the lungs. Oxygen-rich blood then returns to the left atrium.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "Which chamber pumps oxygen-rich blood through the aortic valve to the rest of the body?",
+   "d": "The left ventricle",
+   "c": 0,
+   "w": [
+    "The right ventricle",
+    "The left atrium",
+    "The right atrium"
+   ],
+   "qd": "The left ventricle",
+   "qw": [
+    "The right ventricle",
+    "The left atrium",
+    "The right atrium"
+   ],
+   "e": "The left ventricle receives oxygen-rich blood through the mitral valve and ejects it through the aortic valve. Open RN notes it is slightly larger than the right ventricle because it pumps to the whole body.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "What is the main job of the heart valves?",
+   "d": "To keep blood moving in one direction",
+   "c": 0,
+   "w": [
+    "To produce the electrical impulse for each beat",
+    "To add oxygen to blood as it passes through",
+    "To store extra blood between heartbeats"
+   ],
+   "qd": "To keep blood moving in one direction",
+   "qw": [
+    "To produce the electrical impulse for each beat",
+    "To add oxygen to blood as it passes through",
+    "To store extra blood between heartbeats"
+   ],
+   "e": "Heart valves open to let blood move forward and close to prevent backflow. NHLBI describes the four valves as controlling the direction of blood flow through the chambers.",
+   "u": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "s": "NHLBI: How the Heart Works, How Blood Flows through the Heart"
+  },
+  {
+   "t": "Which two chambers are the upper chambers that collect blood entering the heart?",
+   "d": "The right and left atria",
+   "c": 0,
+   "w": [
+    "The right and left ventricles",
+    "The aorta and pulmonary artery",
+    "The superior and inferior venae cavae"
+   ],
+   "qd": "The right and left atria",
+   "qw": [
+    "The right and left ventricles",
+    "The aorta and pulmonary artery",
+    "The superior and inferior venae cavae"
+   ],
+   "e": "The two atria sit on top and collect blood as it returns to the heart. The two ventricles below them pump blood out to the lungs and the body.",
+   "u": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+   "s": "NHLBI: How the Heart Works, What the Heart Looks Like"
+  },
+  {
+   "t": "How many chambers and valves does the heart have?",
+   "d": "Four chambers and four valves",
+   "c": 0,
+   "w": [
+    "Four chambers and three valves",
+    "Two chambers and four valves",
+    "Two chambers and two valves"
+   ],
+   "qd": "Four chambers and four valves",
+   "qw": [
+    "Four chambers and three valves",
+    "Two chambers and four valves",
+    "Two chambers and two valves"
+   ],
+   "e": "The heart has two atria and two ventricles, and NHLBI notes it has four valves. The valves keep blood flowing forward through the chambers.",
+   "u": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "s": "NHLBI: How the Heart Works, How Blood Flows through the Heart"
+  },
+  {
+   "t": "Which artery carries oxygen-rich blood from the left ventricle to the body?",
+   "d": "The aorta, the body's largest artery",
+   "c": 0,
+   "w": [
+    "The pulmonary artery, which leads to the lungs",
+    "The superior vena cava",
+    "The pulmonary vein"
+   ],
+   "qd": "The aorta, the body's largest artery",
+   "qw": [
+    "The pulmonary artery, which leads to the lungs",
+    "The superior vena cava",
+    "The pulmonary vein"
+   ],
+   "e": "The left ventricle ejects blood through the aortic valve into the aorta. The pulmonary artery instead carries oxygen-poor blood from the right ventricle toward the lungs.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "Which blood vessels carry oxygen-rich blood from the lungs back to the heart?",
+   "d": "The pulmonary veins",
+   "c": 1,
+   "w": [
+    "The pulmonary arteries",
+    "The venae cavae",
+    "The coronary sinus"
+   ],
+   "qd": "The pulmonary veins",
+   "qw": [
+    "The pulmonary arteries",
+    "The venae cavae",
+    "The coronary sinus"
+   ],
+   "e": "After blood is oxygenated in the lungs, it returns to the left atrium through the pulmonary veins. They are the main exception to the rule that veins carry oxygen-poor blood.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the ABO blood type of a person whose red cells carry neither the A nor the B antigen?",
+   "d": "Type O",
+   "c": 1,
+   "w": [
+    "Type AB",
+    "Type A",
+    "Type B"
+   ],
+   "qd": "Type O",
+   "qw": [
+    "Type AB",
+    "Type A",
+    "Type B"
+   ],
+   "e": "Group O red cells lack both A and B antigens because the O allele leaves the precursor H antigen unmodified. Group AB cells carry both antigens.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): The ABO Blood Group"
+  },
+  {
+   "t": "Which antibodies are found in the plasma of a person with blood group O?",
+   "d": "Both anti-A and anti-B",
+   "c": 1,
+   "w": [
+    "Anti-A but not anti-B",
+    "Anti-B but not anti-A",
+    "Neither anti-A nor anti-B"
+   ],
+   "qd": "Both anti-A and anti-B",
+   "qw": [
+    "Anti-A but not anti-B",
+    "Anti-B but not anti-A",
+    "Neither anti-A nor anti-B"
+   ],
+   "e": "People naturally make antibodies against the ABO antigens they lack. Group O people lack both antigens, so their plasma carries both anti-A and anti-B, while group AB plasma has neither.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): The ABO Blood Group"
+  },
+  {
+   "t": "Why must donor red cells be matched to the patient's ABO antigens before a transfusion?",
+   "d": "The patient's immune system attacks red cells with foreign antigens",
+   "c": 1,
+   "w": [
+    "Mismatched cells release toxins that slowly damage the patient's kidneys",
+    "Foreign antigens make the donor blood clot inside the bag",
+    "Mismatched cells are filtered out before they reach the heart"
+   ],
+   "qd": "The patient's immune system attacks red cells with foreign antigens",
+   "qw": [
+    "Mismatched cells release toxins that slowly damage the patient's kidneys",
+    "Foreign antigens make the donor blood clot inside the bag",
+    "Mismatched cells are filtered out before they reach the heart"
+   ],
+   "e": "Blood group antigens are surface markers on red cells. A patient's immune system will attack transfused red cells whose antigens differ from its own, so matching is essential for a safe transfusion.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2264/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): Blood Group Antigens Are Surface Markers"
+  },
+  {
+   "t": "Which ABO group has both A and B antigens and neither anti-A nor anti-B antibodies?",
+   "d": "Blood group AB",
+   "c": 1,
+   "w": [
+    "Blood group O",
+    "Blood group A1",
+    "Blood group B"
+   ],
+   "qd": "Blood group AB",
+   "qw": [
+    "Blood group O",
+    "Blood group A1",
+    "Blood group B"
+   ],
+   "e": "Group AB red cells carry both A and B antigens, so the plasma has neither anti-A nor anti-B. Dean notes that group AB is the least common ABO group.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): The ABO Blood Group"
+  },
+  {
+   "t": "Which ABO group is the most common in most populations?",
+   "d": "Group O",
+   "c": 1,
+   "w": [
+    "Group AB",
+    "Group A",
+    "Group B"
+   ],
+   "qd": "Group O",
+   "qw": [
+    "Group AB",
+    "Group A",
+    "Group B"
+   ],
+   "e": "Dean reports that group O is the most common ABO phenotype in most populations. Frequencies still vary between ethnic groups.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2267/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): The ABO Blood Group"
+  },
+  {
+   "t": "What kind of molecule are the A and B red cell antigens?",
+   "d": "Sugars attached to the red cell surface",
+   "c": 1,
+   "w": [
+    "Proteins dissolved in the plasma around each cell",
+    "Fats stored inside the red cell",
+    "Hormones released by the bone marrow"
+   ],
+   "qd": "Sugars attached to the red cell surface",
+   "qw": [
+    "Proteins dissolved in the plasma around each cell",
+    "Fats stored inside the red cell",
+    "Hormones released by the bone marrow"
+   ],
+   "e": "Blood group antigens are surface markers on the red cell membrane and can be sugars or proteins. The antigens of the ABO system are sugars.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2264/",
+   "s": "NCBI Bookshelf (Blood Groups and Red Cell Antigens): Blood Group Antigens Are Surface Markers"
+  },
+  {
+   "t": "Which structure is the heart's natural pacemaker?",
+   "d": "The sinoatrial (SA) node",
+   "c": 2,
+   "w": [
+    "The atrioventricular (AV) node",
+    "The bundle of His",
+    "The Purkinje fibers"
+   ],
+   "qd": "The sinoatrial (SA) node",
+   "qw": [
+    "The atrioventricular (AV) node",
+    "The bundle of His",
+    "The Purkinje fibers"
+   ],
+   "e": "The SA node in the right atrium starts each normal heartbeat. Its intrinsic rate of 60 to 100 beats per minute sets normal sinus rhythm.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK459238/",
+   "s": "NCBI Bookshelf (StatPearls): Physiology, Sinoatrial Node"
+  },
+  {
+   "t": "What is the intrinsic firing rate of the SA node?",
+   "d": "60 to 100 beats per minute",
+   "c": 2,
+   "w": [
+    "40 to 60 beats per minute",
+    "20 to 40 beats per minute",
+    "100 to 150 beats per minute"
+   ],
+   "qd": "60 to 100 beats per minute",
+   "qw": [
+    "40 to 60 beats per minute",
+    "20 to 40 beats per minute",
+    "100 to 150 beats per minute"
+   ],
+   "e": "At rest, SA node cells depolarize at an intrinsic rate of 60 to 100 beats per minute, which is considered a normal heart rate. Lower pacemakers take over only if the SA node slows or fails.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK459238/",
+   "s": "NCBI Bookshelf (StatPearls): Physiology, Sinoatrial Node"
+  },
+  {
+   "t": "If the SA node fails, at what rate does the AV node usually pace the heart?",
+   "d": "40 to 60 beats per minute",
+   "c": 2,
+   "w": [
+    "60 to 100 beats per minute",
+    "20 to 40 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "qd": "40 to 60 beats per minute",
+   "qw": [
+    "60 to 100 beats per minute",
+    "20 to 40 beats per minute",
+    "Above 150 beats per minute"
+   ],
+   "e": "The AV node has an intrinsic rate of about 40 to 60 beats per minute. A rhythm from this backup pacemaker is called a junctional escape rhythm.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK557664/",
+   "s": "NCBI Bookshelf (StatPearls): Atrioventricular Node"
+  },
+  {
+   "t": "What is the intrinsic rate of the ventricular (Purkinje) pacemaker cells?",
+   "d": "20 to 40 beats per minute",
+   "c": 2,
+   "w": [
+    "40 to 60 beats per minute",
+    "60 to 100 beats per minute",
+    "100 to 120 beats per minute"
+   ],
+   "qd": "20 to 40 beats per minute",
+   "qw": [
+    "40 to 60 beats per minute",
+    "60 to 100 beats per minute",
+    "100 to 120 beats per minute"
+   ],
+   "e": "Open RN notes the Purkinje fibers will pace the heart at 20 to 40 beats per minute when higher pacemakers fail. Such a slow rate often lowers cardiac output.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "What is the normal order of the electrical conduction pathway?",
+   "d": "SA node, AV node, bundle of His, bundle branches, Purkinje fibers",
+   "c": 2,
+   "w": [
+    "AV node, SA node, bundle branches, bundle of His, Purkinje fibers",
+    "SA node, bundle of His, AV node, Purkinje fibers, bundle branches",
+    "Purkinje fibers, bundle branches, bundle of His, AV node, SA node"
+   ],
+   "qd": "SA node, AV node, bundle of His, bundle branches, Purkinje fibers",
+   "qw": [
+    "AV node, SA node, bundle branches, bundle of His, Purkinje fibers",
+    "SA node, bundle of His, AV node, Purkinje fibers, bundle branches",
+    "Purkinje fibers, bundle branches, bundle of His, AV node, SA node"
+   ],
+   "e": "The impulse begins in the SA node, slows briefly in the AV node, then continues through the bundle of His and the Purkinje fibers to trigger ventricular contraction. This sequence produces a coordinated heartbeat.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "Why does conduction slow briefly at the AV node?",
+   "d": "To let the atria finish emptying before the ventricles contract",
+   "c": 2,
+   "w": [
+    "To let the SA node recharge before the next beat begins",
+    "To give the Purkinje fibers enough time to fire a second impulse",
+    "To allow the coronary arteries to refill with blood first"
+   ],
+   "qd": "To let the atria finish emptying before the ventricles contract",
+   "qw": [
+    "To let the SA node recharge before the next beat begins",
+    "To give the Purkinje fibers enough time to fire a second impulse",
+    "To allow the coronary arteries to refill with blood first"
+   ],
+   "e": "The pause at the AV node lets atrial contraction fill the ventricles before ventricular depolarization starts. On the ECG this delay is part of the PR interval.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK557664/",
+   "s": "NCBI Bookshelf (StatPearls): Atrioventricular Node"
+  },
+  {
+   "t": "Which conduction structure carries impulses from the AV node into the interventricular septum?",
+   "d": "The bundle of His",
+   "c": 2,
+   "w": [
+    "The SA node",
+    "The Purkinje fibers",
+    "The internodal pathways"
+   ],
+   "qd": "The bundle of His",
+   "qw": [
+    "The SA node",
+    "The Purkinje fibers",
+    "The internodal pathways"
+   ],
+   "e": "The bundle of His leaves the AV node and runs into the ventricular septum, where it divides into the right and left bundle branches. Damage here can block conduction to the ventricles.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What happens when a lower pacemaker site fires faster than the SA node?",
+   "d": "The faster site takes over as the dominant pacemaker",
+   "c": 2,
+   "w": [
+    "The SA node speeds up to match the rate of the lower site",
+    "The two sites cancel each other out on the ECG",
+    "The heart stops until the SA node fires again"
+   ],
+   "qd": "The faster site takes over as the dominant pacemaker",
+   "qw": [
+    "The SA node speeds up to match the rate of the lower site",
+    "The two sites cancel each other out on the ECG",
+    "The heart stops until the SA node fires again"
+   ],
+   "e": "Each pacemaker region has its own intrinsic rate, and the fastest one normally controls the heart. If the SA node slows below another site's rate, that site assumes control.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What is the main role of the Purkinje fibers?",
+   "d": "Spreading the impulse quickly through the ventricular walls",
+   "c": 2,
+   "w": [
+    "Starting each normal heartbeat in the right atrium",
+    "Holding the impulse back long enough for the atria to finish emptying",
+    "Carrying blood to the conduction system"
+   ],
+   "qd": "Spreading the impulse quickly through the ventricular walls",
+   "qw": [
+    "Starting each normal heartbeat in the right atrium",
+    "Holding the impulse back long enough for the atria to finish emptying",
+    "Carrying blood to the conduction system"
+   ],
+   "e": "Purkinje fibers deliver the impulse rapidly through the ventricles so both contract together. Open RN notes they can also act as a last backup pacemaker at 20 to 40 beats per minute.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "Where does the heartbeat start in a junctional rhythm?",
+   "d": "In the AV node or bundle of His",
+   "c": 2,
+   "w": [
+    "In the SA node at a faster rate",
+    "In the Purkinje fibers of the ventricles",
+    "In several areas of the atria at once"
+   ],
+   "qd": "In the AV node or bundle of His",
+   "qw": [
+    "In the SA node at a faster rate",
+    "In the Purkinje fibers of the ventricles",
+    "In several areas of the atria at once"
+   ],
+   "e": "A junctional rhythm originates in the AV node or His bundle at the junction of the atria and ventricles. It usually appears when the SA node slows or fails.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK507715/",
+   "s": "NCBI Bookshelf (StatPearls): Junctional Rhythm"
+  },
+  {
+   "t": "What does depolarization of a heart muscle cell trigger?",
+   "d": "Contraction of the heart muscle",
+   "c": 3,
+   "w": [
+    "Relaxation and refilling of the chamber",
+    "Closing of the heart valves",
+    "Repolarization of the SA node"
+   ],
+   "qd": "Contraction of the heart muscle",
+   "qw": [
+    "Relaxation and refilling of the chamber",
+    "Closing of the heart valves",
+    "Repolarization of the SA node"
+   ],
+   "e": "Depolarization is the electrical activation of cardiac cells, and it leads to mechanical contraction. Repolarization is the recovery that lets the cells reset before the next beat.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "Which ECG event represents depolarization of the atria?",
+   "d": "The P wave",
+   "c": 3,
+   "w": [
+    "The QRS complex",
+    "The T wave",
+    "The U wave"
+   ],
+   "qd": "The P wave",
+   "qw": [
+    "The QRS complex",
+    "The T wave",
+    "The U wave"
+   ],
+   "e": "The P wave records atrial depolarization, which leads to atrial contraction. The QRS complex that follows records ventricular depolarization.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which ECG event represents ventricular repolarization?",
+   "d": "The T wave",
+   "c": 3,
+   "w": [
+    "The P wave",
+    "The PR interval",
+    "The QRS complex"
+   ],
+   "qd": "The T wave",
+   "qw": [
+    "The P wave",
+    "The PR interval",
+    "The QRS complex"
+   ],
+   "e": "The T wave follows the QRS complex and shows the ventricles recovering electrically. The P wave and the QRS complex both record depolarization, not recovery.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What does the QRS complex represent?",
+   "d": "Depolarization of the ventricles",
+   "c": 3,
+   "w": [
+    "Repolarization of the ventricles",
+    "Depolarization of the atria",
+    "Delay of the impulse in the AV node"
+   ],
+   "qd": "Depolarization of the ventricles",
+   "qw": [
+    "Repolarization of the ventricles",
+    "Depolarization of the atria",
+    "Delay of the impulse in the AV node"
+   ],
+   "e": "The QRS complex records ventricular depolarization as the impulse spreads through the ventricles. Ventricular contraction follows this electrical event.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What does the PR interval represent?",
+   "d": "Time for the impulse to travel from the atria through the AV node",
+   "c": 3,
+   "w": [
+    "Time for the ventricles to depolarize and contract",
+    "Time for the ventricles to recover electrically after each heartbeat",
+    "Time between two consecutive QRS complexes"
+   ],
+   "qd": "Time for the impulse to travel from the atria through the AV node",
+   "qw": [
+    "Time for the ventricles to depolarize and contract",
+    "Time for the ventricles to recover electrically after each heartbeat",
+    "Time between two consecutive QRS complexes"
+   ],
+   "e": "The PR interval runs from the start of the P wave to the start of the QRS complex. Open RN notes that a PR that is too long means a conduction problem between the SA node and AV node.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  }
+ ]
+}

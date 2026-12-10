@@ -5,8 +5,6 @@ SPDX-License-Identifier: MPL-2.0
 -->
 
 <script lang="ts">
-	import AnswerShapeIcon from '$lib/ui/AnswerShapeIcon.svelte';
-	import { LEDGER_ANSWER_COLORS, LEDGER_ANSWER_SHAPES } from '$lib/ui/tokens';
 	import { certificationShortLabel, type QuizBrowseItem } from '$lib/cma/client';
 	import { QuizQuestionType, type Answer, type Question } from '$lib/quiz_types';
 	import { normalizeQuizText } from '$lib/cma/text';
@@ -22,7 +20,7 @@ SPDX-License-Identifier: MPL-2.0
 	};
 
 	const STATIC_FALLBACK: PreviewPayload = {
-		tagLine: 'CCMA · Anatomy',
+		tagLine: 'CCMA — Anatomy',
 		question: 'Which chamber of the heart receives oxygenated blood from the pulmonary veins?',
 		answers: [
 			{ text: 'Left ventricle', right: false },
@@ -86,14 +84,25 @@ SPDX-License-Identifier: MPL-2.0
 		return abcd[Math.floor(Math.random() * abcd.length)];
 	}
 
+	/** Shorten a quiz title on a word boundary so the eyebrow never ends mid-word. */
+	function truncateTitle(title: string, max = 28): string {
+		if (title.length <= max) {
+			return title;
+		}
+		const clipped = title.slice(0, max - 1);
+		const lastSpace = clipped.lastIndexOf(' ');
+		const base = lastSpace > 12 ? clipped.slice(0, lastSpace) : clipped;
+		return `${base.replace(/[\s.,;:—–-]+$/, '')}…`;
+	}
+
 	function toPayload(quizTitle: string, q: Question): PreviewPayload {
 		const answers = (q.answers as Answer[]).slice(0, 4).map((a) => ({
 			text: a.answer,
 			right: Boolean(a.right)
 		}));
-		const shortTitle = quizTitle.length > 28 ? `${quizTitle.slice(0, 25)}…` : quizTitle;
+		const shortTitle = truncateTitle(quizTitle);
 		return {
-			tagLine: `${certificationShortLabel('ccma')} · ${shortTitle}`,
+			tagLine: `${certificationShortLabel('ccma')} — ${shortTitle}`,
 			question: q.question,
 			answers,
 			explanation: q.explanation ?? null
@@ -110,7 +119,15 @@ SPDX-License-Identifier: MPL-2.0
 		if (!res?.ok) {
 			return [];
 		}
-		const list = (await res.json()) as QuizBrowseItem[];
+		let list: QuizBrowseItem[];
+		try {
+			list = (await res.json()) as QuizBrowseItem[];
+		} catch {
+			return [];
+		}
+		if (!Array.isArray(list)) {
+			return [];
+		}
 		quizPool = list.filter((q) => q.question_count > 0);
 		return quizPool;
 	}
@@ -135,7 +152,12 @@ SPDX-License-Identifier: MPL-2.0
 			if (!res?.ok) {
 				continue;
 			}
-			const quiz = await res.json();
+			let quiz: { questions?: Question[] };
+			try {
+				quiz = (await res.json()) as { questions?: Question[] };
+			} catch {
+				continue;
+			}
 			const picked = pickAbcdQuestion(quiz.questions ?? []);
 			if (!picked) {
 				continue;
@@ -169,71 +191,90 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	onMount(() => {
-		loadRandomQuestion();
+		void loadRandomQuestion();
 	});
 
 	function answerTileClass(index: number): string {
+		const base =
+			'rounded-none p-4 sm:p-5 text-ink min-h-[6rem] sm:min-h-[7rem] flex flex-col items-start justify-between gap-3 press-scale cursor-pointer border-l-2 text-left transition-colors duration-200';
 		if (!revealed) {
-			return 'rounded-xl p-4 text-white min-h-[4.5rem] flex flex-col items-center justify-center gap-1 press-scale cursor-pointer border-2 border-transparent';
+			return `${base} border-line bg-paper hover:bg-elevated`;
 		}
 		const ans = payload.answers[index];
 		if (ans.right) {
-			return 'rounded-xl p-4 text-white min-h-[4.5rem] flex flex-col items-center justify-center gap-1 border-2 border-gold ring-2 ring-gold/40';
+			return `${base} border-success bg-success/10`;
 		}
 		if (index === selectedIndex) {
-			return 'rounded-xl p-4 text-white min-h-[4.5rem] flex flex-col items-center justify-center gap-1 border-2 border-white/70 opacity-80';
+			return `${base} border-danger bg-danger/10`;
 		}
-		return 'rounded-xl p-4 text-white min-h-[4.5rem] flex flex-col items-center justify-center gap-1 opacity-60';
+		return `${base} border-line bg-paper opacity-50`;
 	}
 </script>
 
-<div class="rounded-2xl bg-surface p-5 sm:p-6" aria-live="polite">
-	<div class="flex items-center justify-between mb-4">
-		<span class="font-display text-2xl text-gold">VS</span>
-		<span class="text-sm text-ink-muted tabular-nums">{questionNumber} / 12</span>
+<div
+	class="border border-line bg-paper p-5 sm:p-8 w-full min-w-0"
+	aria-live="polite"
+	data-testid="home-preview-question"
+>
+	<div class="flex items-center justify-between pb-4 border-b border-line">
+		<span class="font-mono text-[0.66rem] tracking-[0.2em] text-primary">Sample item</span>
+		<span class="font-mono text-xs text-ink-muted tabular-nums">{questionNumber} / 12</span>
 	</div>
-	<p class="text-sm text-ink-muted mb-2">{payload.tagLine}</p>
-	<p class="font-semibold text-ink mb-4">
+
+	<p class="eyebrow mt-5">{payload.tagLine}</p>
+	<p class="font-display text-xl sm:text-2xl leading-snug mt-2 text-ink">
 		{#if loading}
-			<span class="text-ink-muted">Loading a sample question…</span>
+			<span class="text-ink-muted">Loading a sample question.</span>
 		{:else}
 			{@html normalizeQuizText(payload.question)}
 		{/if}
 	</p>
-	<div class="grid grid-cols-2 gap-2">
-		{#each payload.answers as a, i}
+
+	<div class="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
+		{#each payload.answers as a, i (i)}
 			<button
 				type="button"
 				class={answerTileClass(i)}
-				style="background:{LEDGER_ANSWER_COLORS[i]}"
 				disabled={loading || revealed}
 				onclick={() => selectAnswer(i)}
 			>
-				<AnswerShapeIcon shape={LEDGER_ANSWER_SHAPES[i]} class="w-6 h-6" />
-				<span class="font-display text-sm normal-case">{normalizeQuizText(a.text)}</span>
+				<span class="font-mono text-[0.66rem] tracking-[0.18em] text-ink-subtle"
+					>{String.fromCharCode(65 + i)}</span
+				>
+				<span class="text-sm sm:text-base leading-snug line-clamp-3"
+					>{normalizeQuizText(a.text)}</span
+				>
 			</button>
 		{/each}
 	</div>
+
 	{#if revealed && payload.explanation}
-		<p class="mt-4 text-sm text-ink-muted leading-relaxed">
-			<span class="font-semibold text-ink">{lastCorrect ? 'Correct.' : 'Not quite.'}</span>
+		<p
+			class="mt-5 pt-4 border-t border-line text-sm sm:text-base text-ink-muted leading-relaxed"
+		>
+			<span class="text-ink font-semibold">{lastCorrect ? 'Correct.' : 'Not quite.'}</span>
 			{payload.explanation}
 		</p>
 	{/if}
-	<div class="mt-4 text-center text-sm text-ink-muted">
+
+	<div
+		class="mt-5 pt-4 border-t border-line flex flex-wrap items-center gap-3 text-sm text-ink-muted"
+	>
 		{#if revealed}
 			<button
 				type="button"
-				class="font-display text-gold normal-case hover:underline"
+				class="font-mono text-[0.68rem] tracking-[0.18em] text-primary hover:underline"
 				onclick={nextQuestion}
 			>
 				Next question
 			</button>
-			<span class="mx-2" aria-hidden="true">·</span>
+			<span aria-hidden="true">·</span>
 		{/if}
-		<span class="font-display text-gold normal-case">{streak}</span> streak
+		<span class="font-mono text-[0.68rem] tracking-[0.18em] text-ink-subtle"
+			>{streak} streak</span
+		>
 		{#if revealed && lastCorrect}
-			<span> · +240 XP</span>
+			<span class="font-mono text-[0.68rem] tracking-[0.18em] text-success">+240 XP</span>
 		{/if}
 	</div>
 </div>

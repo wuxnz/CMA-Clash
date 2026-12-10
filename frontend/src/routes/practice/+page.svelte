@@ -4,6 +4,9 @@ SPDX-FileCopyrightText: 2023 Marlon W (Mawoka)
 SPDX-License-Identifier: MPL-2.0
 -->
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { practiceTestPath } from '$lib/study/practice-test';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { QuizData } from '$lib/quiz_types';
 	import Spinner from '$lib/Spinner.svelte';
@@ -34,6 +37,10 @@ SPDX-License-Identifier: MPL-2.0
 			throw res.status;
 		}
 		quiz = await res.json();
+		const testPath = practiceTestPath(quiz);
+		if (testPath) {
+			await goto(testPath, { replaceState: true });
+		}
 		return quiz;
 	};
 	const reload_q = () => {
@@ -42,7 +49,7 @@ SPDX-License-Identifier: MPL-2.0
 </script>
 
 <svelte:head>
-	<title>CMA Clash — Practice</title>
+	<title>CMA Clash: Practice</title>
 </svelte:head>
 
 {#if !quizId}
@@ -50,9 +57,9 @@ SPDX-License-Identifier: MPL-2.0
 		<div>
 			<h1 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Practice</h1>
 			<p class="text-ink-muted mt-3 max-w-md leading-relaxed">
-				Answer a quiz against a timer. No lobby — pick a set and start.
+				Answer questions on a timer. Pick a set and start (no lobby).
 			</p>
-			<a href="/explore" class="ledger-btn-primary w-auto px-8 mt-8 inline-flex">Pick a quiz</a>
+			<a href={resolve('/explore')} class="btn btn-primary w-auto mt-8">Pick a quiz</a>
 		</div>
 		<div class="rounded-3xl bg-surface overflow-hidden h-[28rem]">
 			<div class="h-full [&_>div]:h-full [&_>div]:min-h-0">
@@ -70,13 +77,17 @@ SPDX-License-Identifier: MPL-2.0
 {:else}
 	{#await get_quiz()}
 		<Spinner />
-	{:then q}
+	{:then}
 		<div class="h-full overflow-hidden">
 			{#if selected_question === -1}
 				<TitleScreen bind:data={quiz} />
 			{:else}
 				{#key unique}
-					<Question bind:question={quiz.questions[selected_question]} />
+					<Question
+						bind:question={quiz.questions[selected_question]}
+						quizId={quizId}
+						questionIndex={selected_question}
+					/>
 				{/key}
 			{/if}
 
@@ -130,9 +141,9 @@ SPDX-License-Identifier: MPL-2.0
 		</div>
 	{:catch e}
 		{#if e === 404 || e === 400}
-			<h1 class="text-center text-5xl font-display pt-20">Quiz not found</h1>
+			<h1 class="text-center text-xl font-semibold text-ink tracking-tight pt-20">Quiz not found</h1>
 		{:else}
-			<h1 class="text-center text-5xl font-display pt-20">Could not load practice</h1>
+			<h1 class="text-center text-xl font-semibold text-ink tracking-tight pt-20">Could not load practice</h1>
 		{/if}
 	{/await}
 {/if}

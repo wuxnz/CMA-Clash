@@ -5,7 +5,8 @@
 import type { Handle } from '@sveltejs/kit';
 import * as jose from 'jose';
 import { fetchWithRetry } from '$lib/api/http';
-import { getBackendOrigin, serverApiUrl } from '$lib/server-api';
+import { getBackendOrigin, ssrBackendFetch } from '$lib/server-api';
+import { routeNeedsSessionRefresh } from '$lib/server/protectedRoutes';
 
 const PRIVATE_ROBOTS = 'noindex, nofollow';
 
@@ -69,6 +70,21 @@ async function proxyToBackend(request: Request): Promise<Response> {
 
 	const retryOpts = { attempts: 3, baseDelayMs: 1500, timeoutMs: 25_000 };
 
+	// AI tutor writes: stream for longer than the proxy timeout and must never be retried
+	// (a retried POST would send the student's message twice). Pass the client's abort signal
+	// through so "Stop" and closed tabs end the upstream request too.
+	if (request.method === 'POST' && pathname.startsWith('/api/v1/clash/ai/')) {
+		try {
+			const streamed = await fetch(target, { ...fetchOpts, signal: request.signal });
+			return sanitizeProxyResponse(streamed);
+		} catch {
+			return new Response(JSON.stringify({ detail: 'Upstream API unavailable' }), {
+				status: 502,
+				headers: { 'Content-Type': 'application/json', 'X-Robots-Tag': PRIVATE_ROBOTS }
+			});
+		}
+	}
+
 	let res = await fetchWithRetry(target, fetchOpts, retryOpts);
 
 	if (
@@ -128,16 +144,20 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.locals.email = null;
 		return withRobotsTag(await resolve(event));
 	}
-	// if token expires, do a request to get a new one and set the response-cookies on the response
+	// Refresh expired tokens only on routes that need SSR auth; public pages must not block on cold API.
+	if (Date.now() >= jwt.exp * 1000 && !routeNeedsSessionRefresh(event.url.pathname)) {
+		event.locals.email = typeof jwt.sub === 'string' ? jwt.sub : null;
+		return withRobotsTag(await resolve(event));
+	}
 	if (Date.now() >= jwt.exp * 1000) {
-		const res = await fetch(serverApiUrl('/api/v1/users/check'), {
+		const res = await ssrBackendFetch('/api/v1/users/check', {
 			method: 'GET',
 			headers: {
 				'Content-Type': 'application/json',
 				Cookie: event.request.headers.get('cookie') || ''
 			}
 		});
-		if (res.ok) {
+		if (res?.ok) {
 			event.locals.email = await res.text();
 			const resp = await resolve(event);
 			try {
@@ -147,7 +167,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 			}
 			return withRobotsTag(resp);
 		}
+		event.locals.email = null;
+		return withRobotsTag(await resolve(event));
 	}
-	event.locals.email = jwt.sub;
+	event.locals.email = typeof jwt.sub === 'string' ? jwt.sub : null;
 	return withRobotsTag(await resolve(event));
 };

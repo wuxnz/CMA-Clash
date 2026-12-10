@@ -102,6 +102,66 @@ class Settings(BaseSettings):
             return set()
         return {email.strip().lower() for email in self.admin_emails.split(",") if email.strip()}
 
+    # --- AI tutor (classquiz.ai_tutor). Off unless AI_TUTOR_ENABLED=true and a provider key is set. ---
+    ai_tutor_enabled: bool = False
+    # Provider names: zenmux, opencode_go, openrouter, custom (AI_BASE_URL + AI_API_KEY).
+    # Defaults use ZenMux for both routes (one key). To add OpenCode Go later, set
+    # AI_DEFAULT_PROVIDER=opencode_go, AI_DEFAULT_MODEL=deepseek-v4.1-flash and keep ZenMux as secondary.
+    ai_default_provider: str = "zenmux"
+    ai_default_model: str = "deepseek/deepseek-v4.1-flash"
+    ai_secondary_provider: str | None = "zenmux"
+    ai_secondary_model: str | None = "z-ai/glm-5.3-flash"
+    ai_multimodal_provider: str | None = None
+    ai_multimodal_model: str | None = None
+    # Generic OpenAI-compatible endpoint used by the "custom" provider.
+    ai_api_key: str | None = None
+    ai_base_url: str | None = None
+    # OpenCode Go subscription (https://opencode.ai/docs/console/go).
+    opencode_go_api_key: str | None = None
+    opencode_go_base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    # ZenMux gateway (https://zenmux.ai/docs).
+    zenmux_api_key: str | None = None
+    zenmux_base_url: str = "https://zenmux.ai/api/v1"
+    openrouter_api_key: str | None = None
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    ai_temperature: float = 0.4
+    ai_max_output_tokens: int = 4096
+    ai_streaming_enabled: bool = True
+    ai_max_tool_iterations: int = 5
+    ai_request_timeout_sec: float = 60.0
+    ai_max_retries: int = 2
+    ai_daily_user_limit: int = 100
+    ai_max_concurrent_requests: int = 3
+    ai_per_minute_user_limit: int = 12
+    ai_retrieval_enabled: bool = True
+    ai_external_search_enabled: bool = True
+    # Contact address sent to MedlinePlus and NCBI so NLM can reach you about problems (optional, recommended).
+    ai_external_contact_email: str | None = None
+    ai_mcp_enabled: bool = False
+    # JSON list: [{"name": "...", "url": "https://.../mcp", "headers": {...}, "allowed_tools": ["..."]}]
+    ai_mcp_servers: str = "[]"
+    # JSON map of model -> [input_usd_per_1m, output_usd_per_1m] for cost estimates.
+    ai_model_prices: str = "{}"
+    # Optional per-user daily spend cap in USD (0 = off). Subscription providers report 0 marginal cost.
+    ai_daily_user_spend_limit_usd: float = 0.0
+    # Voice (speech-to-text and text-to-speech). Uses the provider's OpenAI-compatible
+    # /audio/transcriptions and /audio/speech endpoints; the browser's built-in speech APIs are the fallback.
+    ai_voice_enabled: bool = True
+    ai_voice_provider: str = "zenmux"
+    ai_stt_model: str = "qwen/qwen3-asr-flash"
+    ai_tts_model: str = "qwen/qwen-audio-3.1-tts-flash"
+    # Qwen-Audio system voice (case-sensitive). American English options include Ava_v3.1, Abby_v3.1,
+    # Brian_v3.1 and David_v3.1. If ZenMux rejects it, the model's default voice is used.
+    ai_tts_voice: str = "Ava_v3.1"
+    ai_voice_max_seconds: int = 60
+    ai_tts_max_chars: int = 2500
+    ai_voice_daily_user_limit: int = 300  # speech-to-text requests per user per day
+    ai_tts_daily_chars: int = 60_000  # spoken characters per user per day (about an hour of speech)
+    # XP for completed AI practice sessions (off by default so AI practice cannot move leaderboards).
+    ai_practice_xp_enabled: bool = False
+    ai_practice_xp_per_session: int = 20
+    ai_practice_xp_daily_sessions: int = 3
+
     # storage_backend
     storage_backend: str  # either "local" or "s3"
 

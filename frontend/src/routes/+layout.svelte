@@ -5,6 +5,17 @@ SPDX-License-Identifier: MPL-2.0
 -->
 
 <script lang="ts">
+	// Imported via JS (not @import in app.css) so Vite rebases the font url()s.
+	import '@fontsource/barlow-condensed/800.css';
+	import '@fontsource/barlow-condensed/700.css';
+	import '@fontsource/inter/400.css';
+	import '@fontsource/inter/500.css';
+	import '@fontsource/inter/600.css';
+	import '@fontsource/inter/700.css';
+	import '@fontsource/jetbrains-mono/400.css';
+	import '@fontsource/jetbrains-mono/500.css';
+	import '@fontsource/jetbrains-mono/700.css';
+	import '@fontsource-variable/fraunces';
 	import '../app.css';
 	import Navbar from '$lib/navbar.svelte';
 	import { pathname } from '$lib/stores';
@@ -24,7 +35,11 @@ SPDX-License-Identifier: MPL-2.0
 
 	if (browser) {
 		pathname.set(window.location.pathname);
-		document.documentElement.classList.add('dark');
+		if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.getRegistrations().then((regs) => {
+				for (const reg of regs) reg.unregister();
+			});
+		}
 		import('lenis').then(({ default: Lenis }) => {
 			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const lenis = new Lenis({ smoothWheel: true });
@@ -56,7 +71,7 @@ SPDX-License-Identifier: MPL-2.0
 	<meta property="og:image" content={OG_IMAGE_URL} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="{SITE_NAME} — gamified CMA exam prep" />
+	<meta property="og:image:alt" content="{SITE_NAME}: CCMA and allied health exam prep" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content={OG_IMAGE_URL} />
 	{#if plausible_data_url}
