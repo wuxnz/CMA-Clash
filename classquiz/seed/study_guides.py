@@ -5395,3 +5395,36 @@ STUDY_BY_TOPIC["teas-test-study"] = _TEAS_OVERVIEW_BLOCKS + [
     }
     for card in _load_teas_test_deck()["cards"]
 ]
+
+
+# CMA and EKG study decks from the class binder. Each JSON deck carries its own sourced
+# guide sections; a question review follows, one block per card, as for the TEAS guide.
+def _source_deck_guide(slug: str) -> list[dict]:
+    from classquiz.seed.banks.source_study_decks import load_deck
+
+    deck = load_deck(slug)
+    sections = [dict(block) for block in deck["guide"]]
+    review = [
+        {
+            "title": card["t"],
+            "summary": f"{card['d'].rstrip('.')}. {card['e']}",
+            "url": card["u"],
+            "source": card["s"],
+        }
+        for card in deck["cards"]
+    ]
+    return sections + review
+
+
+for _slug in (
+    "ekg-heart-conduction-study",
+    "ekg-leads-placement-study",
+    "ekg-paper-intervals-study",
+    "ekg-rhythm-recognition-study",
+    "ekg-prep-artifacts-study",
+    "ccma-patient-rights-hipaa-study",
+    "ccma-legal-concepts-consent-study",
+    "ccma-infection-mental-health-study",
+    "ccma-body-systems-care-study",
+):
+    STUDY_BY_TOPIC[_slug] = _source_deck_guide(_slug)

@@ -1,0 +1,645 @@
+{
+ "slug": "ccma-infection-mental-health-study",
+ "cert": "ccma",
+ "title": "Infection Control, Mental Health & End-of-Life Care Study Guide (Handout)",
+ "label": "CMA: Infection Control, Mental Health & End of Life (Handout)",
+ "lede": "Standard and transmission precautions, key infections, delirium vs dementia, hospice, and dying.",
+ "categories": [
+  "Standard precautions",
+  "Transmission precautions and infections",
+  "Disinfection and sterilization",
+  "Mental health and cognition",
+  "End-of-life care"
+ ],
+ "guide": [
+  {
+   "title": "Standard precautions",
+   "summary": "Standard precautions are the minimum infection prevention practices used for every patient, in every setting, whether or not an infection is known. They grew out of universal precautions, which treat all blood and certain body fluids as potentially infectious.",
+   "bullets": [
+    "Hand hygiene before and after patient contact and after removing gloves.",
+    "Wear PPE such as gloves, gowns, masks, and eye protection based on expected exposure.",
+    "Respiratory hygiene and cough etiquette, safe injection practices, and sharps safety.",
+    "Clean and disinfect equipment and surfaces between patients."
+   ],
+   "url": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "source": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "title": "Transmission-based precautions",
+   "summary": "When a patient has or may have an infection that spreads in a specific way, CDC adds transmission-based precautions on top of standard precautions.",
+   "bullets": [
+    "Contact: gown and gloves for infections like MRSA and C. diff.",
+    "Droplet: a mask within close range for infections spread by large respiratory droplets.",
+    "Airborne: an airborne infection isolation room and a fit-tested respirator, as for TB."
+   ],
+   "url": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+   "source": "CDC: Isolation Precautions Guideline"
+  },
+  {
+   "title": "Key infections to know",
+   "summary": "Several infections come up often in medical offices. Knowing how each spreads tells you which precautions to use.",
+   "bullets": [
+    "C. diff: spores resist alcohol, so wash hands with soap and water.",
+    "MRSA: a staph infection resistant to common antibiotics, spread by contact.",
+    "Tuberculosis: spreads through the air when a person with active TB coughs or speaks.",
+    "Hepatitis B and C spread through blood; hepatitis A spreads mainly through the fecal oral route."
+   ],
+   "url": "https://www.cdc.gov/c-diff/hcp/clinical-guidance/index.html",
+   "source": "CDC: Clinical Guidance for C. diff Infection Prevention"
+  },
+  {
+   "title": "Delirium, dementia, and sundowning",
+   "summary": "Delirium and dementia both cause confusion, but they differ in how fast they start and whether they can be reversed. Recognizing the difference matters, because delirium is often a sign of a new medical problem.",
+   "bullets": [
+    "Delirium: sudden confusion over hours to days, often caused by illness or medicine, and often reversible.",
+    "Dementia: gradual, ongoing loss of memory and thinking that interferes with daily life.",
+    "Sundowning: increased confusion and agitation in the late afternoon and evening."
+   ],
+   "url": "https://medlineplus.gov/delirium.html",
+   "source": "MedlinePlus: Delirium"
+  },
+  {
+   "title": "Hospice, palliative care, and signs of dying",
+   "summary": "Palliative care relieves symptoms and can be given at any stage of a serious illness, along with treatment. Hospice is comfort care for people who are expected to live six months or less and have chosen to stop curative treatment.",
+   "bullets": [
+    "Hospice focuses on comfort, dignity, and support for the patient and family.",
+    "Cheyne-Stokes breathing: cycles of deeper, faster breaths followed by pauses in breathing.",
+    "Breathing changes like this are common near death and in severe heart failure."
+   ],
+   "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care",
+   "source": "NIA: What Are Palliative Care and Hospice Care?"
+  }
+ ],
+ "cards": [
+  {
+   "t": "When are standard precautions used?",
+   "d": "With every patient, infected or not",
+   "c": 0,
+   "w": [
+    "With patients who have a confirmed infection",
+    "With patients who look visibly sick that day",
+    "With patients older than 65 years of age"
+   ],
+   "qd": "With every patient, infected or not",
+   "qw": [
+    "With patients who have a confirmed infection",
+    "With patients who look visibly sick that day",
+    "With patients older than 65 years of age"
+   ],
+   "e": "CDC describes standard precautions as the minimum practices for all patient care, regardless of suspected or confirmed infection. They protect both staff and patients.",
+   "u": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "s": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "t": "What is the single most important way to prevent the spread of infection?",
+   "d": "Hand hygiene",
+   "c": 0,
+   "w": [
+    "Wearing a hair net",
+    "Taking vitamin C daily",
+    "Opening a window"
+   ],
+   "qd": "Hand hygiene",
+   "qw": [
+    "Wearing a hair net",
+    "Taking vitamin C daily",
+    "Opening a window"
+   ],
+   "e": "CDC lists hand hygiene first among standard precautions. Clean hands before and after patient contact and after removing gloves.",
+   "u": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "s": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "t": "When should a medical assistant perform hand hygiene?",
+   "d": "Before and after patient contact and after removing gloves",
+   "c": 0,
+   "w": [
+    "At the start of the shift and again at the end of the shift",
+    "After lunch breaks and after phone calls to the pharmacy",
+    "Before charting and after filing the morning's paperwork"
+   ],
+   "qd": "Before and after patient contact and after removing gloves",
+   "qw": [
+    "At the start of the shift and again at the end of the shift",
+    "After lunch breaks and after phone calls to the pharmacy",
+    "Before charting and after filing the morning's paperwork"
+   ],
+   "e": "CDC recommends hand hygiene before touching a patient, after contact, and after removing gloves. Gloves do not replace hand hygiene.",
+   "u": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "s": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "t": "What do universal precautions direct workers to do?",
+   "d": "Treat all blood as potentially infectious",
+   "c": 0,
+   "w": [
+    "Test every patient for HIV before care",
+    "Wear a gown for every patient encounter",
+    "Use gloves solely for patients with hepatitis"
+   ],
+   "qd": "Treat all blood as potentially infectious",
+   "qw": [
+    "Test every patient for HIV before care",
+    "Wear a gown for every patient encounter",
+    "Use gloves solely for patients with hepatitis"
+   ],
+   "e": "StatPearls explains that universal precautions treat all blood and certain body fluids as if they carry bloodborne pathogens. They were later folded into standard precautions.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470223/",
+   "s": "NCBI Bookshelf (StatPearls): Universal Precautions"
+  },
+  {
+   "t": "Which OSHA standard protects workers from exposure to blood and other infectious materials?",
+   "d": "The Bloodborne Pathogens rule",
+   "c": 0,
+   "w": [
+    "The Hazard Communication rule",
+    "The Walking-Working Surfaces rule",
+    "The Occupational Noise Exposure rule"
+   ],
+   "qd": "The Bloodborne Pathogens rule",
+   "qw": [
+    "The Hazard Communication rule",
+    "The Walking-Working Surfaces rule",
+    "The Occupational Noise Exposure rule"
+   ],
+   "e": "OSHA's Bloodborne Pathogens standard requires employers to protect workers exposed to blood and other potentially infectious materials. It covers PPE, training, and hepatitis B vaccination.",
+   "u": "https://www.osha.gov/bloodborne-pathogens/general",
+   "s": "OSHA: Bloodborne Pathogens, General"
+  },
+  {
+   "t": "How should used needles and other sharps be handled?",
+   "d": "Placed right away in a sharps container",
+   "c": 0,
+   "w": [
+    "Recapped with two hands and placed in the regular trash",
+    "Bent or broken before they are thrown away",
+    "Left on the tray for housekeeping to collect"
+   ],
+   "qd": "Placed right away in a sharps container",
+   "qw": [
+    "Recapped with two hands and placed in the regular trash",
+    "Bent or broken before they are thrown away",
+    "Left on the tray for housekeeping to collect"
+   ],
+   "e": "CDC lists safe handling of sharps under standard precautions. Used sharps go straight into a puncture resistant container to prevent needlestick injuries.",
+   "u": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "s": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "t": "What should be done with gloves after caring for one patient?",
+   "d": "Remove them and clean hands before the next patient",
+   "c": 0,
+   "w": [
+    "Wash the gloves and reuse them for the next patient",
+    "Keep them on for the rest of the shift",
+    "Wipe them with alcohol and keep going"
+   ],
+   "qd": "Remove them and clean hands before the next patient",
+   "qw": [
+    "Wash the gloves and reuse them for the next patient",
+    "Keep them on for the rest of the shift",
+    "Wipe them with alcohol and keep going"
+   ],
+   "e": "CDC directs staff to remove gloves after each patient and perform hand hygiene. Gloves can have tiny holes, and hands can become contaminated during removal.",
+   "u": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html",
+   "s": "CDC: Standard Precautions for All Patient Care"
+  },
+  {
+   "t": "Which type of precautions requires a gown and gloves for every room entry?",
+   "d": "Contact precautions",
+   "c": 1,
+   "w": [
+    "Droplet precautions",
+    "Airborne precautions",
+    "Reverse precautions"
+   ],
+   "qd": "Contact precautions",
+   "qw": [
+    "Droplet precautions",
+    "Airborne precautions",
+    "Reverse precautions"
+   ],
+   "e": "CDC uses contact precautions for organisms spread by touching the patient or surfaces, such as MRSA and C. diff. Staff wear a gown and gloves.",
+   "u": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+   "s": "CDC: Isolation Precautions Guideline"
+  },
+  {
+   "t": "Which precautions require an airborne infection isolation room and a fit-tested respirator?",
+   "d": "Airborne precautions",
+   "c": 1,
+   "w": [
+    "Contact precautions",
+    "Droplet precautions",
+    "Standard precautions"
+   ],
+   "qd": "Airborne precautions",
+   "qw": [
+    "Contact precautions",
+    "Droplet precautions",
+    "Standard precautions"
+   ],
+   "e": "CDC uses airborne precautions for organisms that stay suspended in the air, such as TB. Patients are placed in an airborne infection isolation room.",
+   "u": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+   "s": "CDC: Isolation Precautions Guideline"
+  },
+  {
+   "t": "Which precautions call for a mask when working close to the patient?",
+   "d": "Droplet precautions",
+   "c": 1,
+   "w": [
+    "Contact precautions",
+    "Airborne precautions",
+    "Protective precautions"
+   ],
+   "qd": "Droplet precautions",
+   "qw": [
+    "Contact precautions",
+    "Airborne precautions",
+    "Protective precautions"
+   ],
+   "e": "Droplet precautions apply to infections spread by large respiratory droplets that travel a short distance. CDC calls for a mask when in close contact.",
+   "u": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+   "s": "CDC: Isolation Precautions Guideline"
+  },
+  {
+   "t": "How is tuberculosis spread?",
+   "d": "Through the air when someone with active TB coughs",
+   "c": 1,
+   "w": [
+    "Through sharing food and drinks at the same dinner table",
+    "Through touching doorknobs and countertops",
+    "Through mosquito bites in warm climates"
+   ],
+   "qd": "Through the air when someone with active TB coughs",
+   "qw": [
+    "Through sharing food and drinks at the same dinner table",
+    "Through touching doorknobs and countertops",
+    "Through mosquito bites in warm climates"
+   ],
+   "e": "CDC explains that TB germs spread through the air when a person with active TB disease coughs, speaks, or sings. It is not spread by sharing dishes or touching surfaces.",
+   "u": "https://www.cdc.gov/tb/index.html",
+   "s": "CDC: Tuberculosis (TB)"
+  },
+  {
+   "t": "What is MRSA?",
+   "d": "Staph bacteria resistant to common antibiotics",
+   "c": 1,
+   "w": [
+    "A virus that causes the common cold",
+    "A fungus that grows mostly on the feet",
+    "A parasite spread by drinking contaminated water"
+   ],
+   "qd": "Staph bacteria resistant to common antibiotics",
+   "qw": [
+    "A virus that causes the common cold",
+    "A fungus that grows mostly on the feet",
+    "A parasite spread by drinking contaminated water"
+   ],
+   "e": "MedlinePlus describes MRSA as a staph bacterium that does not respond to many common antibiotics. It spreads by contact with infected skin or contaminated items.",
+   "u": "https://medlineplus.gov/mrsa.html",
+   "s": "MedlinePlus: MRSA"
+  },
+  {
+   "t": "Why is soap and water preferred over alcohol hand rub after caring for a patient with C. diff?",
+   "d": "Alcohol does not kill C. diff spores",
+   "c": 1,
+   "w": [
+    "Soap and water are less drying",
+    "Alcohol rub is too expensive to use often",
+    "C. diff is spread through the air"
+   ],
+   "qd": "Alcohol does not kill C. diff spores",
+   "qw": [
+    "Soap and water are less drying",
+    "Alcohol rub is too expensive to use often",
+    "C. diff is spread through the air"
+   ],
+   "e": "CDC notes that C. diff forms spores that alcohol hand rubs do not kill. Washing with soap and water physically removes the spores from the hands.",
+   "u": "https://www.cdc.gov/c-diff/hcp/clinical-guidance/index.html",
+   "s": "CDC: Clinical Guidance for C. diff Infection Prevention"
+  },
+  {
+   "t": "How are hepatitis B and hepatitis C mainly spread?",
+   "d": "Through contact with infected blood",
+   "c": 1,
+   "w": [
+    "Through coughing and sneezing",
+    "Through eating undercooked meat",
+    "Through skin to skin contact like hugs"
+   ],
+   "qd": "Through contact with infected blood",
+   "qw": [
+    "Through coughing and sneezing",
+    "Through eating undercooked meat",
+    "Through skin to skin contact like hugs"
+   ],
+   "e": "CDC explains that hepatitis B and C spread mainly through contact with infected blood, such as shared needles or needlesticks. A vaccine is available for hepatitis B.",
+   "u": "https://www.cdc.gov/hepatitis/index.html",
+   "s": "CDC: Viral Hepatitis"
+  },
+  {
+   "t": "Which hepatitis virus spreads mainly through the fecal oral route?",
+   "d": "Hepatitis A",
+   "c": 1,
+   "w": [
+    "Hepatitis B",
+    "Hepatitis C",
+    "Hepatitis D"
+   ],
+   "qd": "Hepatitis A",
+   "qw": [
+    "Hepatitis B",
+    "Hepatitis C",
+    "Hepatitis D"
+   ],
+   "e": "CDC describes hepatitis A as spreading mainly through contaminated food or water or close contact. Good hand washing and vaccination help prevent it.",
+   "u": "https://www.cdc.gov/hepatitis/index.html",
+   "s": "CDC: Viral Hepatitis"
+  },
+  {
+   "t": "Which vaccine must employers offer to workers with occupational exposure to blood?",
+   "d": "Hepatitis B vaccine",
+   "c": 1,
+   "w": [
+    "Shingles vaccine",
+    "Chickenpox vaccine",
+    "Hepatitis A vaccine"
+   ],
+   "qd": "Hepatitis B vaccine",
+   "qw": [
+    "Shingles vaccine",
+    "Chickenpox vaccine",
+    "Hepatitis A vaccine"
+   ],
+   "e": "OSHA's Bloodborne Pathogens standard requires employers to make the hepatitis B vaccine available to exposed workers at no cost. Hepatitis B is a bloodborne virus.",
+   "u": "https://www.osha.gov/bloodborne-pathogens/general",
+   "s": "OSHA: Bloodborne Pathogens, General"
+  },
+  {
+   "t": "What does sterilization destroy?",
+   "d": "All microbial life, including spores",
+   "c": 2,
+   "w": [
+    "Most bacteria but not spores",
+    "Visible dirt and debris on the surface",
+    "Odors left on the instrument"
+   ],
+   "qd": "All microbial life, including spores",
+   "qw": [
+    "Most bacteria but not spores",
+    "Visible dirt and debris on the surface",
+    "Odors left on the instrument"
+   ],
+   "e": "CDC explains that sterilization destroys all forms of microbial life, including bacterial spores. Disinfection kills many microorganisms but not all spores.",
+   "u": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+   "s": "CDC: A Rational Approach to Disinfection and Sterilization"
+  },
+  {
+   "t": "Which items must be sterile because they enter sterile tissue or the bloodstream?",
+   "d": "Critical items, such as surgical instruments",
+   "c": 2,
+   "w": [
+    "Noncritical items, such as blood pressure cuffs",
+    "Semicritical items, such as thermometers",
+    "Household items, such as chairs"
+   ],
+   "qd": "Critical items, such as surgical instruments",
+   "qw": [
+    "Noncritical items, such as blood pressure cuffs",
+    "Semicritical items, such as thermometers",
+    "Household items, such as chairs"
+   ],
+   "e": "Under the Spaulding system CDC describes, critical items enter sterile tissue or the vascular system and must be sterilized. Semicritical and noncritical items need less.",
+   "u": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+   "s": "CDC: A Rational Approach to Disinfection and Sterilization"
+  },
+  {
+   "t": "How should a blood pressure cuff that touches only intact skin be treated between patients?",
+   "d": "Cleaned with low level disinfection",
+   "c": 2,
+   "w": [
+    "Sterilized in an autoclave",
+    "Thrown away after each use",
+    "Soaked in sterile water for a full day"
+   ],
+   "qd": "Cleaned with low level disinfection",
+   "qw": [
+    "Sterilized in an autoclave",
+    "Thrown away after each use",
+    "Soaked in sterile water for a full day"
+   ],
+   "e": "CDC classifies items that touch only intact skin as noncritical. They need cleaning and low level disinfection rather than sterilization.",
+   "u": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+   "s": "CDC: A Rational Approach to Disinfection and Sterilization"
+  },
+  {
+   "t": "Which items touch mucous membranes and need at least high level disinfection?",
+   "d": "Semicritical items",
+   "c": 2,
+   "w": [
+    "Noncritical items",
+    "Critical items",
+    "Single-use disposable items"
+   ],
+   "qd": "Semicritical items",
+   "qw": [
+    "Noncritical items",
+    "Critical items",
+    "Single-use disposable items"
+   ],
+   "e": "In the Spaulding system, semicritical items contact mucous membranes or nonintact skin. CDC says they require at least high level disinfection.",
+   "u": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+   "s": "CDC: A Rational Approach to Disinfection and Sterilization"
+  },
+  {
+   "t": "Which condition causes sudden confusion that is often reversible?",
+   "d": "Delirium",
+   "c": 3,
+   "w": [
+    "Dementia",
+    "Alzheimer disease",
+    "Aphasia"
+   ],
+   "qd": "Delirium",
+   "qw": [
+    "Dementia",
+    "Alzheimer disease",
+    "Aphasia"
+   ],
+   "e": "MedlinePlus describes delirium as a sudden change in thinking that develops over hours to days. It is often caused by illness, infection, or medicines and can improve when the cause is treated.",
+   "u": "https://medlineplus.gov/delirium.html",
+   "s": "MedlinePlus: Delirium"
+  },
+  {
+   "t": "How does dementia usually develop?",
+   "d": "Gradually, with loss of memory and thinking",
+   "c": 3,
+   "w": [
+    "Suddenly, over a few hours after surgery",
+    "Mainly at night and fully gone by each morning",
+    "After a single high fever in childhood"
+   ],
+   "qd": "Gradually, with loss of memory and thinking",
+   "qw": [
+    "Suddenly, over a few hours after surgery",
+    "Mainly at night and fully gone by each morning",
+    "After a single high fever in childhood"
+   ],
+   "e": "MedlinePlus describes dementia as a gradual loss of brain function that affects memory, thinking, and behavior. It interferes with daily life.",
+   "u": "https://medlineplus.gov/ency/article/000739.htm",
+   "s": "MedlinePlus: Dementia"
+  },
+  {
+   "t": "What is sundowning?",
+   "d": "More confusion late in the afternoon and evening",
+   "c": 3,
+   "w": [
+    "Sleepiness that follows eating a very large lunch meal",
+    "Sunburn that appears late in the day",
+    "Early morning waking with no confusion"
+   ],
+   "qd": "More confusion late in the afternoon and evening",
+   "qw": [
+    "Sleepiness that follows eating a very large lunch meal",
+    "Sunburn that appears late in the day",
+    "Early morning waking with no confusion"
+   ],
+   "e": "NIA describes sundowning as restlessness, agitation, and confusion that can begin or worsen as daylight fades. It is common in people with Alzheimer disease.",
+   "u": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning",
+   "s": "NIA: Coping With Agitation, Aggression, and Sundowning"
+  },
+  {
+   "t": "Which approach can help a patient who is sundowning?",
+   "d": "Keeping a calm routine and good lighting",
+   "c": 3,
+   "w": [
+    "Scheduling more visitors late at night",
+    "Arguing until the patient agrees",
+    "Turning off all lights in the late afternoon"
+   ],
+   "qd": "Keeping a calm routine and good lighting",
+   "qw": [
+    "Scheduling more visitors late at night",
+    "Arguing until the patient agrees",
+    "Turning off all lights in the late afternoon"
+   ],
+   "e": "NIA suggests a predictable routine, a calm setting, and good lighting in the evening. Reducing noise and clutter can also ease agitation.",
+   "u": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning",
+   "s": "NIA: Coping With Agitation, Aggression, and Sundowning"
+  },
+  {
+   "t": "Why should sudden confusion in an older patient be reported right away?",
+   "d": "It may be delirium from a new medical problem",
+   "c": 3,
+   "w": [
+    "It is a normal part of aging and expected",
+    "It means the patient is not taking care of themselves",
+    "It shows the patient needs a new pair of glasses"
+   ],
+   "qd": "It may be delirium from a new medical problem",
+   "qw": [
+    "It is a normal part of aging and expected",
+    "It means the patient is not taking care of themselves",
+    "It shows the patient needs a new pair of glasses"
+   ],
+   "e": "MedlinePlus notes delirium is often caused by infection, medicines, or other illness. Prompt reporting lets the provider find and treat the cause.",
+   "u": "https://medlineplus.gov/delirium.html",
+   "s": "MedlinePlus: Delirium"
+  },
+  {
+   "t": "Who is eligible for hospice care?",
+   "d": "People expected to live six months or less",
+   "c": 4,
+   "w": [
+    "Anyone recovering from minor surgery",
+    "Patients newly diagnosed with high blood pressure",
+    "Children who need routine vaccines"
+   ],
+   "qd": "People expected to live six months or less",
+   "qw": [
+    "Anyone recovering from minor surgery",
+    "Patients newly diagnosed with high blood pressure",
+    "Children who need routine vaccines"
+   ],
+   "e": "NIA explains that hospice is for people whose doctor expects them to live six months or less if the illness runs its usual course. The focus is comfort rather than cure.",
+   "u": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care",
+   "s": "NIA: What Are Palliative Care and Hospice Care?"
+  },
+  {
+   "t": "How does palliative care differ from hospice care?",
+   "d": "It can start at any stage, alongside treatment",
+   "c": 4,
+   "w": [
+    "It is given in the last 24 hours of life",
+    "It requires the patient to stop taking all medicines",
+    "It is given in a hospital intensive care unit"
+   ],
+   "qd": "It can start at any stage, alongside treatment",
+   "qw": [
+    "It is given in the last 24 hours of life",
+    "It requires the patient to stop taking all medicines",
+    "It is given in a hospital intensive care unit"
+   ],
+   "e": "NIA explains that palliative care can begin at diagnosis and continue with curative treatment. Hospice is for people who have stopped treatment to cure the illness.",
+   "u": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care",
+   "s": "NIA: What Are Palliative Care and Hospice Care?"
+  },
+  {
+   "t": "What is the main goal of hospice care?",
+   "d": "Comfort and quality of life",
+   "c": 4,
+   "w": [
+    "Curing the illness quickly",
+    "Testing new experimental drugs",
+    "Moving the patient to surgery"
+   ],
+   "qd": "Comfort and quality of life",
+   "qw": [
+    "Curing the illness quickly",
+    "Testing new experimental drugs",
+    "Moving the patient to surgery"
+   ],
+   "e": "NCI describes hospice as care that focuses on comfort and quality of life rather than cure. It also supports family members.",
+   "u": "https://www.cancer.gov/about-cancer/advanced-cancer/planning/hospice-hp-pdq",
+   "s": "NCI: Hospice (PDQ), Health Professional Version"
+  },
+  {
+   "t": "Which breathing pattern shows cycles of deep breaths followed by pauses?",
+   "d": "Cheyne-Stokes respirations",
+   "c": 4,
+   "w": [
+    "Normal quiet breathing",
+    "Rapid shallow panting",
+    "Pursed lip breathing (COPD)"
+   ],
+   "qd": "Cheyne-Stokes respirations",
+   "qw": [
+    "Normal quiet breathing",
+    "Rapid shallow panting",
+    "Pursed lip breathing (COPD)"
+   ],
+   "e": "StatPearls describes Cheyne-Stokes respirations as a cycle of gradually deeper and then shallower breaths, followed by a pause. It can appear near death and in heart failure.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK448165/",
+   "s": "NCBI Bookshelf (StatPearls): Cheyne-Stokes Respirations"
+  },
+  {
+   "t": "Who does hospice care support besides the patient?",
+   "d": "The patient's family and caregivers",
+   "c": 4,
+   "w": [
+    "The patient's employer and coworkers",
+    "The patient's insurance company",
+    "The patient's neighbors and landlord"
+   ],
+   "qd": "The patient's family and caregivers",
+   "qw": [
+    "The patient's employer and coworkers",
+    "The patient's insurance company",
+    "The patient's neighbors and landlord"
+   ],
+   "e": "NIA notes that hospice teams support family members and caregivers as well as the patient. Support often continues through bereavement.",
+   "u": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care",
+   "s": "NIA: What Are Palliative Care and Hospice Care?"
+  }
+ ]
+}

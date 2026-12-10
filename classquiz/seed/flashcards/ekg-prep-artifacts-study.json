@@ -1,0 +1,642 @@
+{
+ "slug": "ekg-prep-artifacts-study",
+ "cert": "ekg",
+ "title": "Patient Prep, Artifacts & Troubleshooting Study Guide (Handout)",
+ "label": "EKG: Patient Prep, Artifacts & Troubleshooting (Handout)",
+ "lede": "Getting a clean tracing: patient prep, skin and electrode contact, artifact types, and lead errors.",
+ "categories": [
+  "Patient preparation",
+  "Skin prep and electrode contact",
+  "Artifacts and interference",
+  "Lead errors and response"
+ ],
+ "guide": [
+  {
+   "title": "Preparing the patient",
+   "summary": "A good tracing starts before the electrodes go on. Explain the test, give privacy, and help the patient lie still and relaxed, because movement and muscle tension show up on the ECG.",
+   "bullets": [
+    "Identify the patient, explain that the test is painless, and answer questions.",
+    "Position the patient supine, with arms resting at the sides and legs uncrossed.",
+    "Ask the patient to stay still, breathe normally, and avoid talking during the recording."
+   ],
+   "url": "https://medlineplus.gov/ency/article/003868.htm",
+   "source": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "title": "Skin prep and electrode contact",
+   "summary": "Poor skin contact is one of the most common causes of a noisy tracing. Clean, dry skin and fresh, moist electrodes give the best signal.",
+   "bullets": [
+    "Clean oily skin, dry it well, and remove lotion before placing electrodes.",
+    "Clip hair if it keeps the electrode from sticking flat to the skin.",
+    "Check that electrode gel is not dried out and that each electrode is pressed firmly in place."
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "source": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "title": "Recognizing artifacts",
+   "summary": "Artifacts are distortions that do not come from the heart. They can mimic dangerous rhythms, so learn their patterns and always look at the patient before reacting to the screen.",
+   "bullets": [
+    "Somatic tremor: fine, irregular spikes from muscle tension, shivering, or tremors.",
+    "60 cycle (AC) interference: thick, regular, fuzzy baseline from nearby electrical equipment.",
+    "Wandering baseline: a slow upward and downward drift, often from breathing or loose electrodes."
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "source": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "title": "Lead reversals and misplacement",
+   "summary": "Swapped wires or electrodes placed in the wrong spot can change the waveforms enough to suggest a heart problem that is not there. A quick check of placement prevents misdiagnosis.",
+   "bullets": [
+    "Right and left arm reversal makes lead I negative, with inverted P, QRS, and T.",
+    "Placing V1 and V2 too high is the most common chest lead error.",
+    "When a tracing looks unexpected, recheck wire colors and landmarks before repeating it."
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "source": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "title": "Responding to a problem",
+   "summary": "Your first job is the patient, not the paper. If the monitor shows a dangerous rhythm or a flat line, check the patient right away, then fix the equipment.",
+   "bullets": [
+    "Check responsiveness and breathing before assuming a rhythm is an artifact.",
+    "Fix one problem at a time: skin, electrodes, wires, then the machine settings.",
+    "Label and report the tracing according to facility policy."
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "source": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  }
+ ],
+ "cards": [
+  {
+   "t": "What should you do before placing electrodes on a patient?",
+   "d": "Identify the patient and explain the test",
+   "c": 0,
+   "w": [
+    "Ask the patient to hold their breath",
+    "Have the patient walk to raise the heart rate",
+    "Apply lotion to help the electrodes stick"
+   ],
+   "qd": "Identify the patient and explain the test",
+   "qw": [
+    "Ask the patient to hold their breath",
+    "Have the patient walk to raise the heart rate",
+    "Apply lotion to help the electrodes stick"
+   ],
+   "e": "Confirming identity and explaining the procedure helps the patient relax and cooperate. MedlinePlus notes an ECG is painless, which is worth telling an anxious patient.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "In which position is a patient usually placed for a resting 12-lead ECG?",
+   "d": "Lying flat on the back (supine)",
+   "c": 0,
+   "w": [
+    "Standing with arms raised overhead",
+    "Sitting upright with legs crossed",
+    "Lying on the stomach (prone)"
+   ],
+   "qd": "Lying flat on the back (supine)",
+   "qw": [
+    "Standing with arms raised overhead",
+    "Sitting upright with legs crossed",
+    "Lying on the stomach (prone)"
+   ],
+   "e": "MedlinePlus describes the patient lying down for the test. A supine, relaxed position reduces muscle artifact and gives a steady tracing.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "What should a patient be told to do during the recording?",
+   "d": "Lie still, breathe normally, and not talk",
+   "c": 0,
+   "w": [
+    "Take deep breaths and hold each one",
+    "Squeeze both fists to keep the arms steady",
+    "Cough once at the start of the strip"
+   ],
+   "qd": "Lie still, breathe normally, and not talk",
+   "qw": [
+    "Take deep breaths and hold each one",
+    "Squeeze both fists to keep the arms steady",
+    "Cough once at the start of the strip"
+   ],
+   "e": "Movement, talking, and muscle tension all add artifact to the tracing. MedlinePlus notes that the patient should stay still during the test.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "Why should a patient's arms rest at the sides with legs uncrossed?",
+   "d": "To relax the muscles and reduce artifact",
+   "c": 0,
+   "w": [
+    "To make the heart beat more slowly",
+    "To bring the electrodes closer to the heart",
+    "To keep the lead wires from tangling"
+   ],
+   "qd": "To relax the muscles and reduce artifact",
+   "qw": [
+    "To make the heart beat more slowly",
+    "To bring the electrodes closer to the heart",
+    "To keep the lead wires from tangling"
+   ],
+   "e": "Tense or crossed limbs cause muscle activity that shows up as somatic tremor. A relaxed position gives a cleaner baseline.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "Is an ECG a painful test for the patient?",
+   "d": "No, it only records the heart's own signals",
+   "c": 0,
+   "w": [
+    "Yes, a small current is sent into the heart",
+    "Yes, the electrodes pierce the outer layer of skin",
+    "No, but it requires numbing medicine first"
+   ],
+   "qd": "No, it only records the heart's own signals",
+   "qw": [
+    "Yes, a small current is sent into the heart",
+    "Yes, the electrodes pierce the outer layer of skin",
+    "No, but it requires numbing medicine first"
+   ],
+   "e": "MedlinePlus explains that an ECG is painless and no electricity is sent through the body. The electrodes simply record the heart's electrical activity.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "What should you ask a patient to remove before a 12-lead ECG?",
+   "d": "Clothing and jewelry over the chest and limbs",
+   "c": 0,
+   "w": [
+    "Glasses and hearing aids worn on the head too",
+    "Shoes and socks from both feet",
+    "Bandages placed after earlier blood draws"
+   ],
+   "qd": "Clothing and jewelry over the chest and limbs",
+   "qw": [
+    "Glasses and hearing aids worn on the head too",
+    "Shoes and socks from both feet",
+    "Bandages placed after earlier blood draws"
+   ],
+   "e": "Electrodes need direct contact with the skin at the chest and limb sites. Removing clothing and jewelry from those areas allows correct placement.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "Why should you tell a patient that an ECG does not send electricity into the body?",
+   "d": "It eases fear and helps the patient relax",
+   "c": 0,
+   "w": [
+    "It is required before every lab draw",
+    "It means the electrodes need no skin prep",
+    "It lets the patient keep the leads on later"
+   ],
+   "qd": "It eases fear and helps the patient relax",
+   "qw": [
+    "It is required before every lab draw",
+    "It means the electrodes need no skin prep",
+    "It lets the patient keep the leads on later"
+   ],
+   "e": "MedlinePlus notes no electricity is sent through the body during an ECG. Reassuring an anxious patient reduces tension and muscle artifact.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "Why should skin be cleaned and dried before applying electrodes?",
+   "d": "Oil and moisture weaken electrode contact",
+   "c": 1,
+   "w": [
+    "Clean skin makes the heart signal stronger",
+    "Drying the skin makes the test less painful",
+    "Moist skin changes the patient's heart rate"
+   ],
+   "qd": "Oil and moisture weaken electrode contact",
+   "qw": [
+    "Clean skin makes the heart signal stronger",
+    "Drying the skin makes the test less painful",
+    "Moist skin changes the patient's heart rate"
+   ],
+   "e": "Poor skin contact is a leading cause of noisy tracings. Removing oil and lotion and drying the skin help each electrode stick firmly.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "What should you do if heavy chest hair keeps an electrode from sticking?",
+   "d": "Clip the hair so the electrode lies flat",
+   "c": 1,
+   "w": [
+    "Place the electrode on top of the hair anyway",
+    "Move the electrode to the patient's back",
+    "Tape the lead wire over the electrode"
+   ],
+   "qd": "Clip the hair so the electrode lies flat",
+   "qw": [
+    "Place the electrode on top of the hair anyway",
+    "Move the electrode to the patient's back",
+    "Tape the lead wire over the electrode"
+   ],
+   "e": "Hair keeps the electrode from making full contact and causes artifact. Clipping the area allows the electrode to lie flat at the correct landmark.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "What problem can dried out electrode gel cause?",
+   "d": "Poor contact and a noisy tracing",
+   "c": 1,
+   "w": [
+    "A false reading of a slow heart rate",
+    "Skin burns during the recording",
+    "A reversed lead I on the printout"
+   ],
+   "qd": "Poor contact and a noisy tracing",
+   "qw": [
+    "A false reading of a slow heart rate",
+    "Skin burns during the recording",
+    "A reversed lead I on the printout"
+   ],
+   "e": "Dry gel cannot conduct the signal well, which causes a wandering or noisy baseline. Use fresh electrodes from a sealed package and check expiration dates.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "When placing an electrode, what helps it make good contact?",
+   "d": "Pressing it firmly onto dry skin",
+   "c": 1,
+   "w": [
+    "Placing it over a bony prominence",
+    "Wetting it with tap water first",
+    "Stretching the skin tightly with tape"
+   ],
+   "qd": "Pressing it firmly onto dry skin",
+   "qw": [
+    "Placing it over a bony prominence",
+    "Wetting it with tap water first",
+    "Stretching the skin tightly with tape"
+   ],
+   "e": "Firm pressure on prepared skin gives the electrode full contact. Loose electrodes cause baseline drift and spikes that can mimic arrhythmias.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "Where should limb electrodes be placed for a resting 12-lead ECG?",
+   "d": "On fleshy parts of the limbs, away from bone",
+   "c": 1,
+   "w": [
+    "Directly over the elbows and kneecaps",
+    "On the palms of the hands and soles of the feet",
+    "Over the shoulder blades and hips"
+   ],
+   "qd": "On fleshy parts of the limbs, away from bone",
+   "qw": [
+    "Directly over the elbows and kneecaps",
+    "On the palms of the hands and soles of the feet",
+    "Over the shoulder blades and hips"
+   ],
+   "e": "Limb electrodes work best on fleshy areas of the limbs, away from bone and large muscles that may tense. This reduces artifact.",
+   "u": "https://stacks.cdc.gov/view/cdc/46868",
+   "s": "CDC Stacks: NHANES III Electrocardiogram Procedures Manual"
+  },
+  {
+   "t": "Why should electrodes come from a sealed, unexpired package?",
+   "d": "Old electrodes can dry out and lose contact",
+   "c": 1,
+   "w": [
+    "New electrodes send a stronger current",
+    "Expired electrodes make the heart beat irregularly",
+    "Sealed electrodes need no skin prep"
+   ],
+   "qd": "Old electrodes can dry out and lose contact",
+   "qw": [
+    "New electrodes send a stronger current",
+    "Expired electrodes make the heart beat irregularly",
+    "Sealed electrodes need no skin prep"
+   ],
+   "e": "Electrode gel dries over time, which weakens skin contact and adds artifact. Fresh electrodes from a sealed package give a steadier signal.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "Why should electrodes be placed at exact anatomical landmarks?",
+   "d": "Small shifts can change the waveforms",
+   "c": 1,
+   "w": [
+    "Exact placement makes the test less painful",
+    "The machine refuses to print if placement is off",
+    "Landmarks keep the gel from drying out"
+   ],
+   "qd": "Small shifts can change the waveforms",
+   "qw": [
+    "Exact placement makes the test less painful",
+    "The machine refuses to print if placement is off",
+    "Landmarks keep the gel from drying out"
+   ],
+   "e": "Each lead views the heart from a fixed point, so even small shifts can change wave shapes. Studies link misplacement to diagnostic errors.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "Which artifact looks like fine, irregular spikes from muscle tension or shivering?",
+   "d": "Somatic tremor",
+   "c": 2,
+   "w": [
+    "60 cycle interference",
+    "Wandering baseline",
+    "Atrial flutter"
+   ],
+   "qd": "Somatic tremor",
+   "qw": [
+    "60 cycle interference",
+    "Wandering baseline",
+    "Atrial flutter"
+   ],
+   "e": "Somatic tremor comes from skeletal muscle activity, such as shivering, tension, or a tremor. Helping the patient relax and stay warm reduces it.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "Which artifact causes a thick, regular, fuzzy baseline from nearby electrical equipment?",
+   "d": "60 cycle (AC) interference",
+   "c": 2,
+   "w": [
+    "Somatic tremor",
+    "Wandering baseline drift",
+    "Ventricular fibrillation (VF)"
+   ],
+   "qd": "60 cycle (AC) interference",
+   "qw": [
+    "Somatic tremor",
+    "Wandering baseline drift",
+    "Ventricular fibrillation (VF)"
+   ],
+   "e": "Alternating current from nearby devices creates a regular, fuzzy pattern along the baseline. Unplug nearby equipment not in use and keep cables away from cords.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "Which artifact causes the baseline to drift slowly up and down?",
+   "d": "Wandering baseline",
+   "c": 2,
+   "w": [
+    "60 cycle interference",
+    "Somatic tremor",
+    "Sinus arrhythmia"
+   ],
+   "qd": "Wandering baseline",
+   "qw": [
+    "60 cycle interference",
+    "Somatic tremor",
+    "Sinus arrhythmia"
+   ],
+   "e": "A wandering baseline often comes from breathing, movement, or loose electrodes. Checking contact and asking the patient to breathe gently can steady it.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "Why can artifacts be dangerous to misread?",
+   "d": "They can mimic serious arrhythmias such as VT",
+   "c": 2,
+   "w": [
+    "They damage the ECG machine if left alone",
+    "They change the patient's actual heart rhythm",
+    "They make the patient's skin itch"
+   ],
+   "qd": "They can mimic serious arrhythmias such as VT",
+   "qw": [
+    "They damage the ECG machine if left alone",
+    "They change the patient's actual heart rhythm",
+    "They make the patient's skin itch"
+   ],
+   "e": "Artifacts can look like ventricular tachycardia or fibrillation and lead to unneeded treatment. Always check the patient before reacting to the monitor.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "What is a likely fix for 60 cycle interference?",
+   "d": "Unplug nearby devices and reroute the cables",
+   "c": 2,
+   "w": [
+    "Ask the patient to take a series of deep breaths",
+    "Turn up the speed of the ECG paper to 50 mm/s",
+    "Move every electrode to the patient's back"
+   ],
+   "qd": "Unplug nearby devices and reroute the cables",
+   "qw": [
+    "Ask the patient to take a series of deep breaths",
+    "Turn up the speed of the ECG paper to 50 mm/s",
+    "Move every electrode to the patient's back"
+   ],
+   "e": "AC interference comes from electrical equipment near the patient. Unplugging unused devices and keeping lead wires away from power cords usually clears it.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "What can help reduce somatic tremor in a cold, shivering patient?",
+   "d": "Offer a blanket and help the patient relax",
+   "c": 2,
+   "w": [
+    "Ask the patient to tense the arms",
+    "Raise the head of the bed to 90 degrees",
+    "Place the electrodes over the patient's bones"
+   ],
+   "qd": "Offer a blanket and help the patient relax",
+   "qw": [
+    "Ask the patient to tense the arms",
+    "Raise the head of the bed to 90 degrees",
+    "Place the electrodes over the patient's bones"
+   ],
+   "e": "Shivering creates muscle artifact. Keeping the patient warm and relaxed reduces somatic tremor and gives a cleaner tracing.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "How does a loose electrode usually show up on the tracing?",
+   "d": "As drift or sudden spikes in that lead",
+   "c": 2,
+   "w": [
+    "As a perfectly flat line in all 12 leads",
+    "As a slower heart rate in every lead",
+    "As an upright P wave before each QRS"
+   ],
+   "qd": "As drift or sudden spikes in that lead",
+   "qw": [
+    "As a perfectly flat line in all 12 leads",
+    "As a slower heart rate in every lead",
+    "As an upright P wave before each QRS"
+   ],
+   "e": "A loose electrode moves against the skin and creates drift, spikes, or a lost signal in the leads that use it. Pressing it back on or replacing it usually fixes the problem.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "What does a patient talking or moving during the test do to the tracing?",
+   "d": "Adds muscle artifact to the baseline",
+   "c": 2,
+   "w": [
+    "Lowers the true heart rate on the strip",
+    "Changes the color of the printed grid",
+    "Makes the P waves larger in every lead"
+   ],
+   "qd": "Adds muscle artifact to the baseline",
+   "qw": [
+    "Lowers the true heart rate on the strip",
+    "Changes the color of the printed grid",
+    "Makes the P waves larger in every lead"
+   ],
+   "e": "Talking and movement use skeletal muscles whose electrical activity shows up as artifact. Asking the patient to stay still and quiet gives a cleaner recording.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "What happens to lead I when the arm electrodes are swapped?",
+   "d": "P, QRS, and T in lead I turn negative",
+   "c": 3,
+   "w": [
+    "Lead I shows a flat line with no waves",
+    "Lead I shows a much faster heart rate",
+    "Lead I becomes identical to V6"
+   ],
+   "qd": "P, QRS, and T in lead I turn negative",
+   "qw": [
+    "Lead I shows a flat line with no waves",
+    "Lead I shows a much faster heart rate",
+    "Lead I becomes identical to V6"
+   ],
+   "e": "Arm lead reversal inverts lead I in sinus rhythm and swaps aVR with aVL. This can falsely suggest a heart problem, so recheck wire placement.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "Which chest lead placement error is the most common?",
+   "d": "Placing V1 and V2 too high on the chest",
+   "c": 3,
+   "w": [
+    "Placing V6 at the posterior axillary line",
+    "Placing V4 in the third intercostal space",
+    "Placing V3 to the right of the sternum"
+   ],
+   "qd": "Placing V1 and V2 too high on the chest",
+   "qw": [
+    "Placing V6 at the posterior axillary line",
+    "Placing V4 in the third intercostal space",
+    "Placing V3 to the right of the sternum"
+   ],
+   "e": "Studies of ECG errors find that V1 and V2 are most often placed above the fourth intercostal space. This can change the waveforms and lead to a wrong reading.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "Why can misplaced chest electrodes cause a wrong interpretation?",
+   "d": "They change wave shapes and mimic disease",
+   "c": 3,
+   "w": [
+    "They slow down the patient's actual heart rate",
+    "They stop the machine from printing the strip",
+    "They cause the patient to feel chest pain"
+   ],
+   "qd": "They change wave shapes and mimic disease",
+   "qw": [
+    "They slow down the patient's actual heart rate",
+    "They stop the machine from printing the strip",
+    "They cause the patient to feel chest pain"
+   ],
+   "e": "Chest leads view the heart from fixed points, so moving an electrode changes the waveforms. Misplacement can mimic old infarction or other changes.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "What is the first step when the monitor shows what looks like ventricular fibrillation?",
+   "d": "Check the patient's response and pulse",
+   "c": 3,
+   "w": [
+    "Reprint the strip and file it in the chart",
+    "Turn off the monitor alarm and wait",
+    "Replace all of the electrodes first"
+   ],
+   "qd": "Check the patient's response and pulse",
+   "qw": [
+    "Reprint the strip and file it in the chart",
+    "Turn off the monitor alarm and wait",
+    "Replace all of the electrodes first"
+   ],
+   "e": "Artifact can mimic ventricular fibrillation, but a real arrest needs immediate action. Check the patient first, then troubleshoot the equipment if the patient is fine.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK499899/",
+   "s": "NCBI Bookshelf (StatPearls): Defibrillation"
+  },
+  {
+   "t": "If a tracing looks unexpected, what should you check before repeating it?",
+   "d": "The wire colors and electrode landmarks",
+   "c": 3,
+   "w": [
+    "The patient's last meal and fluid intake",
+    "The brand of the ECG paper roll",
+    "The time of day the test was ordered"
+   ],
+   "qd": "The wire colors and electrode landmarks",
+   "qw": [
+    "The patient's last meal and fluid intake",
+    "The brand of the ECG paper roll",
+    "The time of day the test was ordered"
+   ],
+   "e": "Lead reversal and misplacement are common technical mistakes. Rechecking colors and landmarks before repeating the test prevents misdiagnosis.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "What should be done with a completed ECG tracing?",
+   "d": "Label and report it per facility policy",
+   "c": 3,
+   "w": [
+    "Discard it if the rhythm looks normal",
+    "Give it to the patient to interpret at home",
+    "Keep it in the machine until the next shift"
+   ],
+   "qd": "Label and report it per facility policy",
+   "qw": [
+    "Discard it if the rhythm looks normal",
+    "Give it to the patient to interpret at home",
+    "Keep it in the machine until the next shift"
+   ],
+   "e": "A completed tracing needs correct patient identification and timely handoff for review. Follow the facility's policy for labeling and reporting.",
+   "u": "https://stacks.cdc.gov/view/cdc/46868",
+   "s": "CDC Stacks: NHANES III Electrocardiogram Procedures Manual"
+  },
+  {
+   "t": "If the patient is fine but the strip shows a chaotic pattern, what comes next?",
+   "d": "Troubleshoot the skin, electrodes, and wires",
+   "c": 3,
+   "w": [
+    "Start CPR and call for a defibrillator",
+    "Ask the patient to exercise to raise the heart rate",
+    "Document the strip as ventricular fibrillation"
+   ],
+   "qd": "Troubleshoot the skin, electrodes, and wires",
+   "qw": [
+    "Start CPR and call for a defibrillator",
+    "Ask the patient to exercise to raise the heart rate",
+    "Document the strip as ventricular fibrillation"
+   ],
+   "e": "A responsive patient with a pulse cannot be in true ventricular fibrillation. Work through skin prep, electrode contact, and wire connections to remove the artifact.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931710/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Main Artifacts in Electrocardiography"
+  },
+  {
+   "t": "What should you do if a lead wire is connected to the wrong electrode?",
+   "d": "Reconnect it correctly and repeat the tracing",
+   "c": 3,
+   "w": [
+    "Note the error and send the strip in as it is",
+    "Leave it, since the machine corrects it",
+    "Remove that electrode and record 11 leads"
+   ],
+   "qd": "Reconnect it correctly and repeat the tracing",
+   "qw": [
+    "Note the error and send the strip in as it is",
+    "Leave it, since the machine corrects it",
+    "Remove that electrode and record 11 leads"
+   ],
+   "e": "Swapped wires change the waveforms and can suggest a false diagnosis. Fix the connection and record a new tracing before it is reviewed.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  }
+ ]
+}

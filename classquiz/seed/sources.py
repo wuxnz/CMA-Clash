@@ -935,6 +935,7 @@ OFFICIAL_SOURCE_DOMAINS: frozenset[str] = frozenset(
         "hhs.gov",
         "ahrq.gov",
         "ama-assn.org",
+        "ihs.gov",
         "medlineplus.gov",
         "nhanow.com",
         "ncbi.nlm.nih.gov",

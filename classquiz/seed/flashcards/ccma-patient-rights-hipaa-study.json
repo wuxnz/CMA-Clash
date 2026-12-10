@@ -1,0 +1,644 @@
+{
+ "slug": "ccma-patient-rights-hipaa-study",
+ "cert": "ccma",
+ "title": "Patients' Rights, Advance Directives & HIPAA Study Guide (Handout)",
+ "label": "CMA: Patients' Rights, Advance Directives & HIPAA (Handout)",
+ "lede": "Patient rights, advance directives and the PSDA, HIPAA privacy, HITECH, and GINA from CMA chapter 2.",
+ "categories": [
+  "Patients' rights",
+  "Advance directives",
+  "HIPAA Privacy Rule",
+  "HITECH and GINA"
+ ],
+ "guide": [
+  {
+   "title": "Patients' rights",
+   "summary": "Patients have the right to respectful care, to information about their condition and treatment, to make decisions about their care, and to privacy. The American Hospital Association adopted a Patient's Bill of Rights in 1973, and rights such as informed consent and refusal of treatment are built into law and accreditation standards.",
+   "bullets": [
+    "Right to be informed about diagnosis, treatment options, risks, and costs.",
+    "Right to consent to or refuse treatment, and to privacy and confidentiality.",
+    "Right to access and request amendments to their own medical records."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538279/",
+   "source": "NCBI Bookshelf (StatPearls): Patient Rights"
+  },
+  {
+   "title": "Advance directives",
+   "summary": "An advance directive is a legal document that tells providers what care a person wants if they cannot speak for themselves. The two main types are the living will and the durable power of attorney for health care.",
+   "bullets": [
+    "Living will: states which treatments the person wants or does not want at the end of life.",
+    "Durable power of attorney for health care: names a health care agent (proxy) to decide.",
+    "A do not resuscitate (DNR) order tells staff not to start CPR if breathing or the heart stops."
+   ],
+   "url": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care",
+   "source": "NIA: Advance Care Planning, Advance Directives for Health Care"
+  },
+  {
+   "title": "The Patient Self-Determination Act",
+   "summary": "The federal Patient Self-Determination Act took effect on December 1, 1991. Hospitals, nursing facilities, home health agencies, hospices, and managed care plans that take Medicare or Medicaid must tell adult patients about their right to make advance directives.",
+   "bullets": [
+    "Facilities must give written information on advance directive rights at admission.",
+    "They must document in the record whether the patient has an advance directive.",
+    "Care may not be conditioned on whether a patient has signed an advance directive."
+   ],
+   "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-I",
+   "source": "eCFR: Advance Directives (42 CFR Part 489, Subpart I)"
+  },
+  {
+   "title": "HIPAA Privacy Rule",
+   "summary": "The HIPAA Privacy Rule protects individually identifiable health information, called protected health information (PHI). It applies to covered entities (health plans, clearinghouses, and providers who bill electronically) and their business associates, and it is enforced by the HHS Office for Civil Rights.",
+   "bullets": [
+    "PHI may be used for treatment, payment, and health care operations without written authorization.",
+    "Most other uses need the patient's written authorization.",
+    "Follow the minimum necessary standard: share only what is needed for the task.",
+    "Patients can see and get a copy of their records and request corrections."
+   ],
+   "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "source": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "title": "HITECH and GINA",
+   "summary": "Two later federal laws expanded patient protections. HITECH, signed February 17, 2009 as part of the American Recovery and Reinvestment Act, strengthened HIPAA enforcement and breach notification. GINA, signed May 21, 2008, bars genetic discrimination in health coverage and employment.",
+   "bullets": [
+    "HITECH: promotes electronic health records and requires notice of PHI breaches.",
+    "HIPAA criminal penalties: up to $50,000 and 1 year; up to $100,000 and 5 years for false pretenses.",
+    "Up to $250,000 and 10 years for intent to sell or misuse PHI for gain or harm.",
+    "GINA: health plans and employers may not use genetic information against a person."
+   ],
+   "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "source": "HHS: HITECH Act Enforcement Interim Final Rule"
+  }
+ ],
+ "cards": [
+  {
+   "t": "Which right lets a patient decline a treatment that a provider recommends?",
+   "d": "The right to refuse treatment",
+   "c": 0,
+   "w": [
+    "The right to a second opinion",
+    "The right to see the bill",
+    "The right to choose a room"
+   ],
+   "qd": "The right to refuse treatment",
+   "qw": [
+    "The right to a second opinion",
+    "The right to see the bill",
+    "The right to choose a room"
+   ],
+   "e": "Competent adults may accept or refuse recommended treatment after being informed of the risks. StatPearls lists the right to refuse care among core patient rights.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK538279/",
+   "s": "NCBI Bookshelf (StatPearls): Patient Rights"
+  },
+  {
+   "t": "In what year did the American Hospital Association adopt its Patient's Bill of Rights?",
+   "d": "1973",
+   "c": 0,
+   "w": [
+    "1991",
+    "1996",
+    "2009"
+   ],
+   "qd": "1973",
+   "qw": [
+    "1991",
+    "1996",
+    "2009"
+   ],
+   "e": "The AHA adopted a Patient's Bill of Rights in 1973. It laid out expectations such as respectful care, information, and the right to make decisions.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK538279/",
+   "s": "NCBI Bookshelf (StatPearls): Patient Rights"
+  },
+  {
+   "t": "What information must a patient receive to make an informed decision about treatment?",
+   "d": "The diagnosis, options, risks, and benefits",
+   "c": 0,
+   "w": [
+    "The provider's salary and job history",
+    "A list of other patients with the same illness",
+    "The names of every staff member on duty"
+   ],
+   "qd": "The diagnosis, options, risks, and benefits",
+   "qw": [
+    "The provider's salary and job history",
+    "A list of other patients with the same illness",
+    "The names of every staff member on duty"
+   ],
+   "e": "Patients have the right to understandable information about their condition and the risks, benefits, and alternatives of treatment. This is the basis of informed consent.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK538279/",
+   "s": "NCBI Bookshelf (StatPearls): Patient Rights"
+  },
+  {
+   "t": "Who has the right to see and get a copy of a patient's own medical record?",
+   "d": "The patient, with limited exceptions",
+   "c": 0,
+   "w": [
+    "The patient's employer, on request",
+    "A family member who calls the front desk",
+    "The patient's neighbor with a note"
+   ],
+   "qd": "The patient, with limited exceptions",
+   "qw": [
+    "The patient's employer, on request",
+    "A family member who calls the front desk",
+    "The patient's neighbor with a note"
+   ],
+   "e": "HHS explains that the Privacy Rule gives individuals the right to inspect and obtain a copy of their records, with limited exceptions. They may also request corrections.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "What may a patient do if they find an error in their medical record?",
+   "d": "Ask the provider to amend the record",
+   "c": 0,
+   "w": [
+    "Delete the incorrect entry from the record",
+    "Rewrite the chart note themselves",
+    "Have the whole record destroyed"
+   ],
+   "qd": "Ask the provider to amend the record",
+   "qw": [
+    "Delete the incorrect entry from the record",
+    "Rewrite the chart note themselves",
+    "Have the whole record destroyed"
+   ],
+   "e": "Under the Privacy Rule, individuals may request that a covered entity amend inaccurate or incomplete information. The entity must act on the request within set time limits.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "What is an advance directive?",
+   "d": "A legal document stating future care wishes",
+   "c": 1,
+   "w": [
+    "A doctor's order for a lab test",
+    "A bill sent after a hospital stay",
+    "A form that transfers records to a new clinic"
+   ],
+   "qd": "A legal document stating future care wishes",
+   "qw": [
+    "A doctor's order for a lab test",
+    "A bill sent after a hospital stay",
+    "A form that transfers records to a new clinic"
+   ],
+   "e": "MedlinePlus describes advance directives as legal documents that state a person's wishes if they cannot speak for themselves. Living wills and health care powers of attorney are the main types.",
+   "u": "https://medlineplus.gov/ency/patientinstructions/000472.htm",
+   "s": "MedlinePlus: Advance Care Directives"
+  },
+  {
+   "t": "Which advance directive states which treatments a person wants or refuses at the end of life?",
+   "d": "A living will (health care directive)",
+   "c": 1,
+   "w": [
+    "A durable power of attorney for finances",
+    "A last will and testament",
+    "A HIPAA authorization"
+   ],
+   "qd": "A living will (health care directive)",
+   "qw": [
+    "A durable power of attorney for finances",
+    "A last will and testament",
+    "A HIPAA authorization"
+   ],
+   "e": "NIA explains that a living will records wishes about treatments such as CPR, ventilators, and tube feeding. It takes effect only when the person cannot decide for themselves.",
+   "u": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care",
+   "s": "NIA: Advance Care Planning, Advance Directives for Health Care"
+  },
+  {
+   "t": "What does a durable power of attorney for health care do?",
+   "d": "Names an agent to make health decisions",
+   "c": 1,
+   "w": [
+    "Gives a bank control of the patient's money",
+    "Orders staff to start CPR in all cases",
+    "Releases records to an insurance company"
+   ],
+   "qd": "Names an agent to make health decisions",
+   "qw": [
+    "Gives a bank control of the patient's money",
+    "Orders staff to start CPR in all cases",
+    "Releases records to an insurance company"
+   ],
+   "e": "A durable power of attorney for health care names a health care agent, or proxy. NIA notes this person makes medical decisions when the patient cannot.",
+   "u": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care",
+   "s": "NIA: Advance Care Planning, Advance Directives for Health Care"
+  },
+  {
+   "t": "What does a do not resuscitate (DNR) order tell the care team?",
+   "d": "Do not start CPR if breathing or the heart stops",
+   "c": 1,
+   "w": [
+    "Do not give the patient pain medicine or IV fluids",
+    "Do not let family members visit the patient",
+    "Do not share the patient's records with anyone"
+   ],
+   "qd": "Do not start CPR if breathing or the heart stops",
+   "qw": [
+    "Do not give the patient pain medicine or IV fluids",
+    "Do not let family members visit the patient",
+    "Do not share the patient's records with anyone"
+   ],
+   "e": "NIA describes a DNR order as an instruction not to attempt CPR if the heart or breathing stops. It does not mean other care is withheld.",
+   "u": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care",
+   "s": "NIA: Advance Care Planning, Advance Directives for Health Care"
+  },
+  {
+   "t": "When does the Patient Self-Determination Act take effect for a hospital patient?",
+   "d": "At admission, when rights must be explained",
+   "c": 1,
+   "w": [
+    "At discharge, when the final bill is sent",
+    "When the patient turns 65 and joins Medicare",
+    "When a court orders an evaluation"
+   ],
+   "qd": "At admission, when rights must be explained",
+   "qw": [
+    "At discharge, when the final bill is sent",
+    "When the patient turns 65 and joins Medicare",
+    "When a court orders an evaluation"
+   ],
+   "e": "Under 42 CFR Part 489, facilities must give adults written information about advance directive rights at admission. The law took effect on December 1, 1991.",
+   "u": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-I",
+   "s": "eCFR: Advance Directives (42 CFR Part 489, Subpart I)"
+  },
+  {
+   "t": "What date did the Patient Self-Determination Act take effect?",
+   "d": "December 1, 1991",
+   "c": 1,
+   "w": [
+    "July 4, 1973",
+    "August 21, 1996",
+    "February 17, 2009"
+   ],
+   "qd": "December 1, 1991",
+   "qw": [
+    "July 4, 1973",
+    "August 21, 1996",
+    "February 17, 2009"
+   ],
+   "e": "The Patient Self-Determination Act took effect on December 1, 1991. It applies to facilities that take Medicare or Medicaid.",
+   "u": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-I",
+   "s": "eCFR: Advance Directives (42 CFR Part 489, Subpart I)"
+  },
+  {
+   "t": "Under the PSDA, what must a facility record about each adult patient?",
+   "d": "Whether the patient has an advance directive",
+   "c": 1,
+   "w": [
+    "The patient's income and tax status",
+    "The patient's religious beliefs and practices",
+    "The names of the patient's employers"
+   ],
+   "qd": "Whether the patient has an advance directive",
+   "qw": [
+    "The patient's income and tax status",
+    "The patient's religious beliefs and practices",
+    "The names of the patient's employers"
+   ],
+   "e": "The federal rule requires facilities to document in the medical record whether the person has executed an advance directive. They may not condition care on having one.",
+   "u": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-I",
+   "s": "eCFR: Advance Directives (42 CFR Part 489, Subpart I)"
+  },
+  {
+   "t": "May a facility refuse care because a patient has not signed an advance directive?",
+   "d": "No, care may not depend on having one",
+   "c": 1,
+   "w": [
+    "Yes, if the patient is over 65",
+    "Yes, if the attending doctor requests it",
+    "No, unless the bill is unpaid"
+   ],
+   "qd": "No, care may not depend on having one",
+   "qw": [
+    "Yes, if the patient is over 65",
+    "Yes, if the attending doctor requests it",
+    "No, unless the bill is unpaid"
+   ],
+   "e": "42 CFR 489.102 bars facilities from conditioning care or discriminating based on whether a person has an advance directive. Patients may choose not to make one.",
+   "u": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-I",
+   "s": "eCFR: Advance Directives (42 CFR Part 489, Subpart I)"
+  },
+  {
+   "t": "What does PHI stand for under HIPAA?",
+   "d": "Protected health information",
+   "c": 2,
+   "w": [
+    "Personal hospital invoice number",
+    "Public health insurance",
+    "Patient history index"
+   ],
+   "qd": "Protected health information",
+   "qw": [
+    "Personal hospital invoice number",
+    "Public health insurance",
+    "Patient history index"
+   ],
+   "e": "HHS defines protected health information as individually identifiable health information held or sent by a covered entity or business associate. It can be electronic, paper, or oral.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "Which groups are covered entities under the HIPAA Privacy Rule?",
+   "d": "Health plans, clearinghouses, and e-billing providers",
+   "c": 2,
+   "w": [
+    "Gyms, schools, and employers that keep wellness records",
+    "Pharmaceutical companies and medical device makers",
+    "Life insurance companies and car insurance companies"
+   ],
+   "qd": "Health plans, clearinghouses, and e-billing providers",
+   "qw": [
+    "Gyms, schools, and employers that keep wellness records",
+    "Pharmaceutical companies and medical device makers",
+    "Life insurance companies and car insurance companies"
+   ],
+   "e": "HHS lists health plans, health care clearinghouses, and providers who transmit health information electronically as covered entities. Their business associates must also protect PHI.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "Which federal office enforces the HIPAA Privacy Rule?",
+   "d": "The HHS Office for Civil Rights",
+   "c": 2,
+   "w": [
+    "The Food and Drug Administration",
+    "The Occupational Safety and Health Administration",
+    "The Centers for Disease Control and Prevention"
+   ],
+   "qd": "The HHS Office for Civil Rights",
+   "qw": [
+    "The Food and Drug Administration",
+    "The Occupational Safety and Health Administration",
+    "The Centers for Disease Control and Prevention"
+   ],
+   "e": "HHS explains that its Office for Civil Rights is responsible for enforcing the Privacy Rule. Criminal cases are referred to the Department of Justice.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "For which purposes may PHI be used without the patient's written authorization?",
+   "d": "Treatment, payment, and health care operations",
+   "c": 2,
+   "w": [
+    "Marketing new products to the patient",
+    "Selling the information to outside research firms",
+    "Posting success stories online"
+   ],
+   "qd": "Treatment, payment, and health care operations",
+   "qw": [
+    "Marketing new products to the patient",
+    "Selling the information to outside research firms",
+    "Posting success stories online"
+   ],
+   "e": "The Privacy Rule permits use and disclosure of PHI for treatment, payment, and health care operations. Most other uses, such as marketing, require written authorization.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "Under the minimum necessary standard, how much PHI should staff share?",
+   "d": "Sharing just the PHI needed for the task",
+   "c": 2,
+   "w": [
+    "Keeping records for at least one year",
+    "Charging the lowest fee for record copies",
+    "Hiring at least one privacy officer per floor"
+   ],
+   "qd": "Sharing just the PHI needed for the task",
+   "qw": [
+    "Keeping records for at least one year",
+    "Charging the lowest fee for record copies",
+    "Hiring at least one privacy officer per floor"
+   ],
+   "e": "HHS explains that covered entities must make reasonable efforts to use or disclose the minimum PHI needed. This standard does not apply to disclosures for treatment.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "Which document must a covered entity give patients to explain how their PHI is used?",
+   "d": "A notice of privacy practices",
+   "c": 2,
+   "w": [
+    "A signed advance directive form",
+    "A durable power of attorney",
+    "An incident report"
+   ],
+   "qd": "A notice of privacy practices",
+   "qw": [
+    "A signed advance directive form",
+    "A durable power of attorney",
+    "An incident report"
+   ],
+   "e": "The Privacy Rule requires covered entities to give a notice of privacy practices. It explains how PHI may be used and what rights patients have.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "Which situation is a HIPAA violation by a medical assistant?",
+   "d": "Discussing a patient's diagnosis with a friend",
+   "c": 2,
+   "w": [
+    "Sending a lab result to the patient's treating doctor",
+    "Calling a pharmacy to confirm a prescription",
+    "Giving a patient a copy of their own record"
+   ],
+   "qd": "Discussing a patient's diagnosis with a friend",
+   "qw": [
+    "Sending a lab result to the patient's treating doctor",
+    "Calling a pharmacy to confirm a prescription",
+    "Giving a patient a copy of their own record"
+   ],
+   "e": "Sharing PHI with someone who has no treatment, payment, or operations role is an improper disclosure. The other actions are permitted uses of PHI.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "What is the maximum HIPAA criminal penalty for knowingly obtaining or disclosing PHI?",
+   "d": "$50,000 and up to 1 year in prison",
+   "c": 2,
+   "w": [
+    "$5,000 and up to 30 days in jail",
+    "$1,000,000 and up to 20 years in prison",
+    "$500 and a written warning"
+   ],
+   "qd": "$50,000 and up to 1 year in prison",
+   "qw": [
+    "$5,000 and up to 30 days in jail",
+    "$1,000,000 and up to 20 years in prison",
+    "$500 and a written warning"
+   ],
+   "e": "The base tier for knowing violations is a fine of up to $50,000 and up to one year in prison. Penalties rise for false pretenses or intent to sell PHI.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "What is the maximum criminal penalty for obtaining PHI under false pretenses?",
+   "d": "$100,000 and up to 5 years in prison",
+   "c": 2,
+   "w": [
+    "$10,000 and up to 6 months in jail",
+    "$2,000,000 and up to 25 years in prison",
+    "$250 and community service"
+   ],
+   "qd": "$100,000 and up to 5 years in prison",
+   "qw": [
+    "$10,000 and up to 6 months in jail",
+    "$2,000,000 and up to 25 years in prison",
+    "$250 and community service"
+   ],
+   "e": "Offenses committed under false pretenses carry fines up to $100,000 and up to five years in prison. The highest tier applies to intent to sell or misuse PHI.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "What is the highest HIPAA criminal penalty for intent to sell PHI for gain?",
+   "d": "$250,000 and up to 10 years in prison",
+   "c": 2,
+   "w": [
+    "$25,000 and up to 2 years in prison",
+    "$5,000,000 and up to 40 years in prison",
+    "$1,000 and a suspended license"
+   ],
+   "qd": "$250,000 and up to 10 years in prison",
+   "qw": [
+    "$25,000 and up to 2 years in prison",
+    "$5,000,000 and up to 40 years in prison",
+    "$1,000 and a suspended license"
+   ],
+   "e": "Intent to sell, transfer, or use PHI for commercial gain, personal gain, or harm carries fines up to $250,000 and up to ten years in prison. It is the top criminal tier.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "Who are business associates under HIPAA?",
+   "d": "Outside firms that handle PHI for a provider",
+   "c": 2,
+   "w": [
+    "Patients who pay their bills on time",
+    "Family members listed as the emergency contacts",
+    "Staff who work at the front desk part time"
+   ],
+   "qd": "Outside firms that handle PHI for a provider",
+   "qw": [
+    "Patients who pay their bills on time",
+    "Family members listed as the emergency contacts",
+    "Staff who work at the front desk part time"
+   ],
+   "e": "HHS describes business associates as persons or companies that perform services involving PHI for a covered entity, such as billing or claims processing. They must sign agreements to protect that PHI.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+   "s": "HHS: Summary of the HIPAA Privacy Rule"
+  },
+  {
+   "t": "When was the HITECH Act signed into law?",
+   "d": "February 17, 2009",
+   "c": 3,
+   "w": [
+    "December 1, 1991",
+    "September 1, 2007",
+    "May 21, 2008"
+   ],
+   "qd": "February 17, 2009",
+   "qw": [
+    "December 1, 1991",
+    "September 1, 2007",
+    "May 21, 2008"
+   ],
+   "e": "HITECH was enacted on February 17, 2009 as part of the American Recovery and Reinvestment Act. It strengthened HIPAA enforcement.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "What is one main purpose of the HITECH Act?",
+   "d": "To promote EHRs and strengthen HIPAA enforcement",
+   "c": 3,
+   "w": [
+    "To set the federal minimum wage for health care workers",
+    "To require advance directives for every patient",
+    "To license medical assistants in every state"
+   ],
+   "qd": "To promote EHRs and strengthen HIPAA enforcement",
+   "qw": [
+    "To set the federal minimum wage for health care workers",
+    "To require advance directives for every patient",
+    "To license medical assistants in every state"
+   ],
+   "e": "HITECH promotes the adoption of health information technology and strengthens HIPAA privacy and security enforcement. It also added breach notification duties.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "Which law makes covered entities notify patients after a breach of unsecured PHI?",
+   "d": "The HITECH Act of 2009",
+   "c": 3,
+   "w": [
+    "The Patient Self-Determination Act",
+    "The Good Samaritan law",
+    "The Controlled Substances Act"
+   ],
+   "qd": "The HITECH Act of 2009",
+   "qw": [
+    "The Patient Self-Determination Act",
+    "The Good Samaritan law",
+    "The Controlled Substances Act"
+   ],
+   "e": "HITECH created the requirement to notify affected individuals when unsecured PHI is breached. It also increased civil penalties for HIPAA violations.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/hitech-act-enforcement-interim-final-rule/index.html",
+   "s": "HHS: HITECH Act Enforcement Interim Final Rule"
+  },
+  {
+   "t": "What does GINA protect people from?",
+   "d": "Genetic bias in health coverage and hiring",
+   "c": 3,
+   "w": [
+    "Losing access to their own medical records later",
+    "Being charged for emergency care",
+    "Having to sign an advance directive"
+   ],
+   "qd": "Genetic bias in health coverage and hiring",
+   "qw": [
+    "Losing access to their own medical records later",
+    "Being charged for emergency care",
+    "Having to sign an advance directive"
+   ],
+   "e": "HHS explains that GINA bars health plans and employers from discriminating based on genetic information. It was signed on May 21, 2008.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/genetic-information/index.html",
+   "s": "HHS: Genetic Information (GINA)"
+  },
+  {
+   "t": "When was the Genetic Information Nondiscrimination Act (GINA) signed?",
+   "d": "May 21, 2008",
+   "c": 3,
+   "w": [
+    "February 17, 2009",
+    "December 1, 1991",
+    "July 1, 1973"
+   ],
+   "qd": "May 21, 2008",
+   "qw": [
+    "February 17, 2009",
+    "December 1, 1991",
+    "July 1, 1973"
+   ],
+   "e": "GINA was signed into law on May 21, 2008. It covers genetic discrimination in health coverage and employment.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/genetic-information/index.html",
+   "s": "HHS: Genetic Information (GINA)"
+  },
+  {
+   "t": "Which use of genetic information does GINA bar a health plan from making?",
+   "d": "Using it to set premiums or eligibility",
+   "c": 3,
+   "w": [
+    "Using it to schedule a patient's next visit",
+    "Using it to mail a privacy notice",
+    "Using it to update a phone number"
+   ],
+   "qd": "Using it to set premiums or eligibility",
+   "qw": [
+    "Using it to schedule a patient's next visit",
+    "Using it to mail a privacy notice",
+    "Using it to update a phone number"
+   ],
+   "e": "Under GINA, group health plans and insurers may not use genetic information to set premiums or decide eligibility. HHS also treats genetic information as PHI under HIPAA.",
+   "u": "https://www.hhs.gov/hipaa/for-professionals/special-topics/genetic-information/index.html",
+   "s": "HHS: Genetic Information (GINA)"
+  }
+ ]
+}
