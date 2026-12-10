@@ -26,13 +26,16 @@ SPDX-License-Identifier: MPL-2.0
 	import {
 		detectVoiceSupport,
 		dictate,
+		getTutorVoice,
 		MicSession,
 		PcmPlayer,
 		recognizeOnce,
+		setTutorVoice,
 		speakableText,
 		StreamingSpeech,
 		transcribe,
 		VoiceError,
+		voiceLabel,
 		type VoicePhase,
 		type VoiceSupport
 	} from '$lib/ai-tutor/voice';
@@ -99,6 +102,9 @@ SPDX-License-Identifier: MPL-2.0
 	let voiceHeard = $state('');
 	let voiceReply = $state('');
 	let voiceMuted = $state(false);
+	let tutorVoice = $state<string | null>(null);
+	let voicePreview: StreamingSpeech | null = null;
+	const voiceChoices = $derived(voice.server ? (status?.voice?.voices ?? []) : []);
 	let voiceError = $state<string | null>(null);
 	let mic: MicSession | null = null;
 	let replySpeech: StreamingSpeech | null = null;
@@ -461,7 +467,10 @@ SPDX-License-Identifier: MPL-2.0
 				voicePhase = 'idle';
 				return;
 			}
-			if (!voiceOn || voiceMuted) return;
+			if (!voiceOn || voiceMuted) {
+				if (voiceMuted) voicePhase = 'idle';
+				return;
+			}
 			if (!heard.trim()) {
 				voicePhase = 'idle'; // nothing said: wait for a tap rather than listening forever
 				return;
@@ -476,8 +485,8 @@ SPDX-License-Identifier: MPL-2.0
 				}
 			});
 			replySpeech = speech;
-			// Talking over the tutor interrupts it (needs the open mic of server voice).
-			stopBargeIn = mic ? mic.watchForBargeIn(() => interrupt()) : null;
+			// Talking over the tutor interrupts it (needs the open mic of server voice), unless muted.
+			stopBargeIn = mic && !voiceMuted ? mic.watchForBargeIn(() => interrupt()) : null;
 			await send(heard, undefined, {
 				voice: true,
 				onDelta: (d) => {
@@ -513,24 +522,51 @@ SPDX-License-Identifier: MPL-2.0
 		if (voicePhase === 'listening') {
 			mic ? mic.finish() : browserTurn?.stop();
 		} else if (voicePhase === 'speaking' || voicePhase === 'thinking') {
-			interrupt();
+			if (!voiceMuted) interrupt(); // muted: the tutor finishes what it is saying
 		} else if (voicePhase === 'idle') {
 			voiceMuted = false;
+			mic?.setMuted(false);
 			void voiceTurn();
 		}
 	}
 
+	/**
+	 * Mute turns the microphone off: the tutor can't hear the student and talking can't interrupt
+	 * it. A reply that is already playing keeps going. Unmuting listens again.
+	 */
 	function toggleMute() {
 		voiceMuted = !voiceMuted;
+		mic?.setMuted(voiceMuted);
 		if (voiceMuted) {
-			mic?.cancel();
-			browserTurn?.cancel();
+			stopBargeIn?.();
+			stopBargeIn = null;
+			if (voicePhase === 'listening' || voicePhase === 'transcribing') {
+				mic?.cancel();
+				browserTurn?.cancel();
+			}
 		} else if (voicePhase === 'idle') {
 			void voiceTurn();
+		} else if (mic && replySpeech && !stopBargeIn) {
+			stopBargeIn = mic.watchForBargeIn(() => interrupt());
 		}
+	}
+
+	/** Pick the tutor's voice. When nothing else is playing, it says a short line as a sample. */
+	function chooseVoice(choice: string) {
+		const fallback = status?.voice?.default_voice ?? null;
+		tutorVoice = choice;
+		setTutorVoice(choice === fallback ? null : choice);
+		voicePreview?.stop();
+		voicePreview = null;
+		if (!voiceOn || voicePhase !== 'idle') return;
+		const sample = new StreamingSpeech(voice, ensurePlayer());
+		voicePreview = sample;
+		sample.speakAll(`Hi, I'm ${voiceLabel(choice)}. Ask me anything about your exam.`);
 	}
 
 	function endVoice() {
+		voicePreview?.stop();
+		voicePreview = null;
 		voiceOn = false;
 		interrupt();
 		mic?.close();
@@ -554,6 +590,8 @@ SPDX-License-Identifier: MPL-2.0
 		voice = status.voice?.enabled
 			? detectVoiceSupport(Boolean(status.voice?.server))
 			: { input: false, output: false, server: false };
+		const saved = getTutorVoice();
+		tutorVoice = saved && status.voice?.voices?.includes(saved) ? saved : null;
 		if (!status.enabled || !status.signed_in) return;
 		void refreshList();
 		if (initialConversationId) {
@@ -693,6 +731,9 @@ SPDX-License-Identifier: MPL-2.0
 					onTap={tapVoice}
 					onToggleMute={toggleMute}
 					onEnd={endVoice}
+					voices={voiceChoices}
+					voice={tutorVoice ?? status?.voice?.default_voice ?? null}
+					onVoiceChange={chooseVoice}
 				/>
 			{:else}
 				<TutorComposer

@@ -27,6 +27,23 @@ _CACHE_TTL_SEC = 5.0
 DEFAULT_EXTERNAL_SOURCES = ["medlineplus", "ncbi_bookshelf"]
 
 
+# Qwen-Audio 3.1 system voices with an American accent (case-sensitive ids). Students may pick one;
+# anything else falls back to the configured default.
+TTS_VOICES: tuple[str, ...] = (
+    "Abby_v3.1",
+    "Annie_v3.1",
+    "Ava_v3.1",
+    "Beth_v3.1",
+    "Betty_v3.1",
+    "Cally_v3.1",
+    "Cindy_v3.1",
+    "Donna_v3.1",
+    "Andy_v3.1",
+    "Brian_v3.1",
+    "David_v3.1",
+)
+
+
 @dataclass
 class RuntimeConfig:
     enabled: bool
@@ -54,7 +71,7 @@ class RuntimeConfig:
     # Allow limited hints (never answers) while a live/battle question is open.
     live_hints_enabled: bool = True
     voice_enabled: bool = True
-    tts_voice: str = "Ava_v3.1"
+    tts_voice: str = "Cindy_v3.1"
     voice_daily_user_limit: int = 300
     tts_daily_chars: int = 60_000
 
