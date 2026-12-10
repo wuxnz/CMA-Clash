@@ -13,39 +13,39 @@ export interface StudyDeckSummary {
 export const STUDY_DECK_INDEX: StudyDeckSummary[] = [
 	{
 		slug: 'ekg-heart-conduction-study',
-		title: 'Heart, Blood Flow & Conduction Study Guide'
+		title: 'Heart, Blood Flow & Conduction Study Guide (Handout)'
 	},
 	{
 		slug: 'ekg-leads-placement-study',
-		title: 'Electrodes, Leads & Heart Walls Study Guide'
+		title: 'Electrodes, Leads & Heart Walls Study Guide (Handout)'
 	},
 	{
 		slug: 'ekg-paper-intervals-study',
-		title: 'ECG Paper, Intervals & Heart Rate Study Guide'
+		title: 'ECG Paper, Intervals & Heart Rate Study Guide (Handout)'
 	},
 	{
 		slug: 'ekg-rhythm-recognition-study',
-		title: 'Rhythm Strip Recognition Study Guide'
+		title: 'Rhythm Strip Recognition Study Guide (Handout)'
 	},
 	{
 		slug: 'ekg-prep-artifacts-study',
-		title: 'Patient Prep, Artifacts & Troubleshooting Study Guide'
+		title: 'Patient Prep, Artifacts & Troubleshooting Study Guide (Handout)'
 	},
 	{
 		slug: 'ccma-patient-rights-hipaa-study',
-		title: "Patients' Rights, Advance Directives & HIPAA Study Guide"
+		title: "Patients' Rights, Advance Directives & HIPAA Study Guide (Handout)"
 	},
 	{
 		slug: 'ccma-legal-concepts-consent-study',
-		title: 'Legal Concepts & Consent Study Guide'
+		title: 'Legal Concepts & Consent Study Guide (Handout)'
 	},
 	{
 		slug: 'ccma-infection-mental-health-study',
-		title: 'Infection Control, Mental Health & End-of-Life Care Study Guide'
+		title: 'Infection Control, Mental Health & End-of-Life Care Study Guide (Handout)'
 	},
 	{
 		slug: 'ccma-body-systems-care-study',
-		title: 'Vital Signs, Body Systems & Personal Care Study Guide'
+		title: 'Vital Signs, Body Systems & Personal Care Study Guide (Handout)'
 	}
 ];
 

@@ -25,8 +25,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ekg-heart-conduction-study',
 		cert: 'ekg',
-		title: 'Heart, Blood Flow & Conduction Study Guide',
-		label: 'EKG: Heart, Blood Flow & Conduction',
+		title: 'Heart, Blood Flow & Conduction Study Guide (Handout)',
+		label: 'EKG: Heart, Blood Flow & Conduction (Handout)',
 		lede: 'Heart chambers, valves, blood flow, blood groups, and the conduction system from the EKG binder.',
 		categories: [
 			'Heart anatomy and blood flow',
@@ -514,8 +514,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ekg-leads-placement-study',
 		cert: 'ekg',
-		title: 'Electrodes, Leads & Heart Walls Study Guide',
-		label: 'EKG: Electrodes, Leads & Heart Walls',
+		title: 'Electrodes, Leads & Heart Walls Study Guide (Handout)',
+		label: 'EKG: Electrodes, Leads & Heart Walls (Handout)',
 		lede: '10 electrodes, 12 leads, U.S. color codes, chest lead landmarks, and which leads view each wall.',
 		categories: [
 			'12-lead basics',
@@ -977,8 +977,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ekg-paper-intervals-study',
 		cert: 'ekg',
-		title: 'ECG Paper, Intervals & Heart Rate Study Guide',
-		label: 'EKG: Paper, Intervals & Heart Rate',
+		title: 'ECG Paper, Intervals & Heart Rate Study Guide (Handout)',
+		label: 'EKG: Paper, Intervals & Heart Rate (Handout)',
 		lede: 'Grid timing, normal intervals, three heart rate methods, and the step-by-step strip read.',
 		categories: [
 			'ECG paper and calibration',
@@ -1434,8 +1434,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ekg-rhythm-recognition-study',
 		cert: 'ekg',
-		title: 'Rhythm Strip Recognition Study Guide',
-		label: 'EKG: Rhythm Strip Recognition',
+		title: 'Rhythm Strip Recognition Study Guide (Handout)',
+		label: 'EKG: Rhythm Strip Recognition (Handout)',
 		lede: 'Sinus, atrial, junctional, and ventricular rhythms, heart blocks, and which strips need help now.',
 		categories: [
 			'Sinus rhythms',
@@ -1972,8 +1972,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ekg-prep-artifacts-study',
 		cert: 'ekg',
-		title: 'Patient Prep, Artifacts & Troubleshooting Study Guide',
-		label: 'EKG: Patient Prep, Artifacts & Troubleshooting',
+		title: 'Patient Prep, Artifacts & Troubleshooting Study Guide (Handout)',
+		label: 'EKG: Patient Prep, Artifacts & Troubleshooting (Handout)',
 		lede: 'Getting a clean tracing: patient prep, skin and electrode contact, artifact types, and lead errors.',
 		categories: [
 			'Patient preparation',
@@ -2533,8 +2533,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ccma-patient-rights-hipaa-study',
 		cert: 'ccma',
-		title: "Patients' Rights, Advance Directives & HIPAA Study Guide",
-		label: "CMA: Patients' Rights, Advance Directives & HIPAA",
+		title: "Patients' Rights, Advance Directives & HIPAA Study Guide (Handout)",
+		label: "CMA: Patients' Rights, Advance Directives & HIPAA (Handout)",
 		lede: 'Patient rights, advance directives and the PSDA, HIPAA privacy, HITECH, and GINA from CMA chapter 2.',
 		categories: [
 			"Patients' rights",
@@ -3086,8 +3086,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ccma-legal-concepts-consent-study',
 		cert: 'ccma',
-		title: 'Legal Concepts & Consent Study Guide',
-		label: 'CMA: Legal Concepts & Consent',
+		title: 'Legal Concepts & Consent Study Guide (Handout)',
+		label: 'CMA: Legal Concepts & Consent (Handout)',
 		lede: 'Torts, negligence and the four Ds, consent types, Good Samaritan laws, reporting duties, and abandonment.',
 		categories: [
 			'Torts and negligence',
@@ -3615,8 +3615,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ccma-infection-mental-health-study',
 		cert: 'ccma',
-		title: 'Infection Control, Mental Health & End-of-Life Care Study Guide',
-		label: 'CMA: Infection Control, Mental Health & End of Life',
+		title: 'Infection Control, Mental Health & End-of-Life Care Study Guide (Handout)',
+		label: 'CMA: Infection Control, Mental Health & End of Life (Handout)',
 		lede: 'Standard and transmission precautions, key infections, delirium vs dementia, hospice, and dying.',
 		categories: [
 			'Standard precautions',
@@ -4137,8 +4137,8 @@ export const STUDY_DECKS: StudyDeck[] = [
 	{
 		slug: 'ccma-body-systems-care-study',
 		cert: 'ccma',
-		title: 'Vital Signs, Body Systems & Personal Care Study Guide',
-		label: 'CMA: Vital Signs, Body Systems & Personal Care',
+		title: 'Vital Signs, Body Systems & Personal Care Study Guide (Handout)',
+		label: 'CMA: Vital Signs, Body Systems & Personal Care (Handout)',
 		lede: 'Vital sign ranges, pulse and blood pressure technique, common conditions, positioning, specimens, and nutrition.',
 		categories: [
 			'Vital signs',

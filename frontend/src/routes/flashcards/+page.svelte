@@ -87,7 +87,7 @@ SPDX-License-Identifier: MPL-2.0
 		...STUDY_DECKS.map((deck) => ({
 			id: deck.slug,
 			label: deck.label,
-			title: `${deck.title} questions`,
+			title: deck.title,
 			lede: `${deck.lede} Flip a card to check the answer. Use the arrow keys to move, Space to flip, and mark a card known when you have it.`,
 			cards: deck.cards,
 			categories: deck.categories,
