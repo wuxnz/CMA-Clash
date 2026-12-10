@@ -13,39 +13,39 @@ export interface StudyDeckSummary {
 export const STUDY_DECK_INDEX: StudyDeckSummary[] = [
 	{
 		slug: 'ekg-heart-conduction-study',
-		title: 'Heart, Blood Flow & Conduction Study Guide (Handout)'
+		title: '(Handout) Heart, Blood Flow & Conduction Study Guide'
 	},
 	{
 		slug: 'ekg-leads-placement-study',
-		title: 'Electrodes, Leads & Heart Walls Study Guide (Handout)'
+		title: '(Handout) Electrodes, Leads & Heart Walls Study Guide'
 	},
 	{
 		slug: 'ekg-paper-intervals-study',
-		title: 'ECG Paper, Intervals & Heart Rate Study Guide (Handout)'
+		title: '(Handout) ECG Paper, Intervals & Heart Rate Study Guide'
 	},
 	{
 		slug: 'ekg-rhythm-recognition-study',
-		title: 'Rhythm Strip Recognition Study Guide (Handout)'
+		title: '(Handout) Rhythm Strip Recognition Study Guide'
 	},
 	{
 		slug: 'ekg-prep-artifacts-study',
-		title: 'Patient Prep, Artifacts & Troubleshooting Study Guide (Handout)'
+		title: '(Handout) Patient Prep, Artifacts & Troubleshooting Study Guide'
 	},
 	{
 		slug: 'ccma-patient-rights-hipaa-study',
-		title: "Patients' Rights, Advance Directives & HIPAA Study Guide (Handout)"
+		title: "(Handout) Patients' Rights, Advance Directives & HIPAA Study Guide"
 	},
 	{
 		slug: 'ccma-legal-concepts-consent-study',
-		title: 'Legal Concepts & Consent Study Guide (Handout)'
+		title: '(Handout) Legal Concepts & Consent Study Guide'
 	},
 	{
 		slug: 'ccma-infection-mental-health-study',
-		title: 'Infection Control, Mental Health & End-of-Life Care Study Guide (Handout)'
+		title: '(Handout) Infection Control, Mental Health & End-of-Life Care Study Guide'
 	},
 	{
 		slug: 'ccma-body-systems-care-study',
-		title: 'Vital Signs, Body Systems & Personal Care Study Guide (Handout)'
+		title: '(Handout) Vital Signs, Body Systems & Personal Care Study Guide'
 	}
 ];
 

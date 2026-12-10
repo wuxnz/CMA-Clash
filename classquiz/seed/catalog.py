@@ -26,10 +26,10 @@ CERTIFICATIONS = [
             ("diabetes-flashcards-quiz", "Diabetes Flashcards Quiz", 13),
             ("diabetes-test-2nd-half", "Diabetes Test 2nd Half", 14),  # 154 questions, source-sheet order
             ("diabetes-test-1st-half", "Diabetes Test 1st Half", 15),  # 41 distinct questions, notes order
-            ("ccma-patient-rights-hipaa-study", "Patients' Rights, Advance Directives & HIPAA Study Guide (Handout)", 16),
-            ("ccma-legal-concepts-consent-study", "Legal Concepts & Consent Study Guide (Handout)", 17),
-            ("ccma-infection-mental-health-study", "Infection Control, Mental Health & End-of-Life Care Study Guide (Handout)", 18),
-            ("ccma-body-systems-care-study", "Vital Signs, Body Systems & Personal Care Study Guide (Handout)", 19),
+            ("ccma-patient-rights-hipaa-study", "(Handout) Patients' Rights, Advance Directives & HIPAA Study Guide", 16),
+            ("ccma-legal-concepts-consent-study", "(Handout) Legal Concepts & Consent Study Guide", 17),
+            ("ccma-infection-mental-health-study", "(Handout) Infection Control, Mental Health & End-of-Life Care Study Guide", 18),
+            ("ccma-body-systems-care-study", "(Handout) Vital Signs, Body Systems & Personal Care Study Guide", 19),
         ],
     },
     {
@@ -44,11 +44,11 @@ CERTIFICATIONS = [
             ("ekg-artifacts", "Artifacts & Troubleshooting", 4),
             ("ekg-cardiac-ap", "Cardiac Anatomy & Physiology", 5),
             ("ekg-acls-basics", "ACLS-Related CPR Metrics", 6),
-            ("ekg-heart-conduction-study", "Heart, Blood Flow & Conduction Study Guide (Handout)", 7),
-            ("ekg-leads-placement-study", "Electrodes, Leads & Heart Walls Study Guide (Handout)", 8),
-            ("ekg-paper-intervals-study", "ECG Paper, Intervals & Heart Rate Study Guide (Handout)", 9),
-            ("ekg-rhythm-recognition-study", "Rhythm Strip Recognition Study Guide (Handout)", 10),
-            ("ekg-prep-artifacts-study", "Patient Prep, Artifacts & Troubleshooting Study Guide (Handout)", 11),
+            ("ekg-heart-conduction-study", "(Handout) Heart, Blood Flow & Conduction Study Guide", 7),
+            ("ekg-leads-placement-study", "(Handout) Electrodes, Leads & Heart Walls Study Guide", 8),
+            ("ekg-paper-intervals-study", "(Handout) ECG Paper, Intervals & Heart Rate Study Guide", 9),
+            ("ekg-rhythm-recognition-study", "(Handout) Rhythm Strip Recognition Study Guide", 10),
+            ("ekg-prep-artifacts-study", "(Handout) Patient Prep, Artifacts & Troubleshooting Study Guide", 11),
         ],
     },
     {
