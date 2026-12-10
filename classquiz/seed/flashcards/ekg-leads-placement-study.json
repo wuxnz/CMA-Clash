@@ -1,0 +1,625 @@
+{
+ "slug": "ekg-leads-placement-study",
+ "cert": "ekg",
+ "title": "Electrodes, Leads & Heart Walls Study Guide",
+ "label": "EKG: Electrodes, Leads & Heart Walls",
+ "lede": "10 electrodes, 12 leads, U.S. color codes, chest lead landmarks, and which leads view each wall.",
+ "categories": [
+  "12-lead basics",
+  "Limb electrodes and colors",
+  "Chest lead placement",
+  "Heart walls and lead views",
+  "Telemetry (5-lead) placement"
+ ],
+ "guide": [
+  {
+   "title": "10 electrodes make 12 leads",
+   "summary": "A standard 12-lead ECG uses 10 electrodes: four on the limbs and six on the chest. The limb electrodes are combined in different pairs, so the machine records six limb leads and six chest leads from only 10 contact points.",
+   "bullets": [
+    "Standard limb leads: I, II, III. Augmented limb leads: aVR, aVL, aVF.",
+    "Precordial (chest) leads: V1, V2, V3, V4, V5, V6.",
+    "Each lead is a different angle on the same electrical activity."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "title": "Limb leads and what they compare",
+   "summary": "The three standard limb leads each compare two limb electrodes and form a triangle around the heart. The augmented leads use one limb electrode against the average of the others.",
+   "bullets": [
+    "Lead I: right arm to left arm. Lead II: right arm to left leg. Lead III: left leg to left arm.",
+    "aVR uses the right arm, aVL the left arm, and aVF the left leg (F for foot).",
+    "Lead II is a common rhythm strip because it runs along the normal path of conduction."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK2214/",
+   "source": "NCBI Bookshelf (Cardiology Explained): The Electrocardiogram"
+  },
+  {
+   "title": "Chest lead landmarks",
+   "summary": "Count intercostal spaces carefully. V1 and V2 go in the fourth intercostal space on either side of the sternum, V4 goes in the fifth space at the midclavicular line, and V3 sits halfway between V2 and V4. V5 and V6 continue horizontally from V4.",
+   "bullets": [
+    "V1: 4th intercostal space, right sternal border. V2: 4th space, left sternal border.",
+    "V3: midway between V2 and V4. V4: 5th space, midclavicular line.",
+    "V5: anterior axillary line level with V4. V6: midaxillary line level with V4.",
+    "Placing V1 and V2 too high is the most frequent chest lead error."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "title": "U.S. (AHA) colors and telemetry placement",
+   "summary": "In the United States, lead wires follow the AHA color code. Open RN's telemetry checklist places the arm electrodes below the clavicles near the shoulders, the leg electrodes below the rib cage on the upper abdomen, and the chest electrode at V1.",
+   "bullets": [
+    "White: right arm (RA). Black: left arm (LA). Red: left leg (LL). Green: right leg (RL).",
+    "Brown: chest electrode, placed at V1 (4th space, right sternal border) for telemetry.",
+    "Memory aids: white on right; smoke (black) over fire (red); clouds (white) over grass (green)."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "source": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "title": "Which leads view which wall",
+   "summary": "Leads that look at the same area of the heart are called contiguous. Changes that show up in a group of related leads point to the wall, and often the coronary artery, involved.",
+   "bullets": [
+    "Inferior wall: II, III, aVF (usually the right coronary artery).",
+    "Lateral wall: I, aVL, V5, V6 (circumflex and LAD branches).",
+    "Septal and anterior: V1 and V2, extending to V3 and V4 (left anterior descending artery)."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470572/",
+   "source": "NCBI Bookshelf (StatPearls): Inferior Myocardial Infarction"
+  }
+ ],
+ "cards": [
+  {
+   "t": "How many electrodes are used to record a standard 12-lead ECG?",
+   "d": "10 electrodes",
+   "c": 0,
+   "w": [
+    "12 electrodes",
+    "6 electrodes",
+    "5 electrodes"
+   ],
+   "qd": "10 electrodes",
+   "qw": [
+    "12 electrodes",
+    "6 electrodes",
+    "5 electrodes"
+   ],
+   "e": "StatPearls describes the 12-lead ECG as organized into ten wires: four limb electrodes and six chest electrodes. Some leads share electrodes, so 10 electrodes produce 12 views.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Why are there 12 leads when only 10 electrodes are used?",
+   "d": "Some leads are calculated from the same electrodes",
+   "c": 0,
+   "w": [
+    "Two electrodes record two leads at the same time",
+    "The machine adds two leads from the patient's pulse",
+    "Two leads come from the ground electrode alone"
+   ],
+   "qd": "Some leads are calculated from the same electrodes",
+   "qw": [
+    "Two electrodes record two leads at the same time",
+    "The machine adds two leads from the patient's pulse",
+    "Two leads come from the ground electrode alone"
+   ],
+   "e": "The limb electrodes are combined in different pairs to make the six limb leads, and the six chest electrodes give the six precordial leads. That is how 10 electrodes yield 12 views.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which three leads are the standard bipolar limb leads?",
+   "d": "Leads I, II, and III",
+   "c": 0,
+   "w": [
+    "Leads aVR, aVL, and aVF",
+    "Leads V1, V2, and V3",
+    "Leads V4, V5, and V6"
+   ],
+   "qd": "Leads I, II, and III",
+   "qw": [
+    "Leads aVR, aVL, and aVF",
+    "Leads V1, V2, and V3",
+    "Leads V4, V5, and V6"
+   ],
+   "e": "Leads I, II, and III each compare two limb electrodes. The augmented leads aVR, aVL, and aVF instead use one limb electrode as the positive pole.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2214/",
+   "s": "NCBI Bookshelf (Cardiology Explained): The Electrocardiogram"
+  },
+  {
+   "t": "Which electrodes does lead II compare?",
+   "d": "Right arm and left leg",
+   "c": 0,
+   "w": [
+    "Right arm and left arm",
+    "Left leg and left arm",
+    "Right leg and left arm"
+   ],
+   "qd": "Right arm and left leg",
+   "qw": [
+    "Right arm and left arm",
+    "Left leg and left arm",
+    "Right leg and left arm"
+   ],
+   "e": "Cardiology Explained lists lead I as right arm to left arm, lead II as right arm to left leg, and lead III as left leg to left arm. Lead II is often used as the rhythm strip.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2214/",
+   "s": "NCBI Bookshelf (Cardiology Explained): The Electrocardiogram"
+  },
+  {
+   "t": "How many precordial (chest) leads are in a 12-lead ECG?",
+   "d": "Six, labeled V1 through V6",
+   "c": 0,
+   "w": [
+    "Three, labeled V1 through V3",
+    "Four, labeled V1 through V4",
+    "Ten, labeled V1 through V10"
+   ],
+   "qd": "Six, labeled V1 through V6",
+   "qw": [
+    "Three, labeled V1 through V3",
+    "Four, labeled V1 through V4",
+    "Ten, labeled V1 through V10"
+   ],
+   "e": "The six precordial leads, V1 to V6, sit across the chest. Together with the six limb leads they give 12 views of the heart.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which augmented lead uses the left leg as its positive electrode?",
+   "d": "aVF",
+   "c": 0,
+   "w": [
+    "aVR",
+    "aVL",
+    "V6"
+   ],
+   "qd": "aVF",
+   "qw": [
+    "aVR",
+    "aVL",
+    "V6"
+   ],
+   "e": "Cardiology Explained pairs aVR with the right arm, aVL with the left arm, and aVF with the left leg. The F stands for foot, which points toward the inferior wall.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2214/",
+   "s": "NCBI Bookshelf (Cardiology Explained): The Electrocardiogram"
+  },
+  {
+   "t": "What does each ECG lead show?",
+   "d": "The electrical activity from one angle",
+   "c": 0,
+   "w": [
+    "The heart's pumping strength in one chamber",
+    "The blood flow through one coronary artery",
+    "The oxygen level in one region of the heart"
+   ],
+   "qd": "The electrical activity from one angle",
+   "qw": [
+    "The heart's pumping strength in one chamber",
+    "The blood flow through one coronary artery",
+    "The oxygen level in one region of the heart"
+   ],
+   "e": "MedlinePlus explains that an ECG records the electrical activity of the heart. Each lead is a different view of that same activity, so 12 leads give 12 angles.",
+   "u": "https://medlineplus.gov/ency/article/003868.htm",
+   "s": "MedlinePlus: Electrocardiogram"
+  },
+  {
+   "t": "Under the AHA color code used in the United States, which color is the right arm electrode?",
+   "d": "White",
+   "c": 1,
+   "w": [
+    "Black",
+    "Red",
+    "Green"
+   ],
+   "qd": "White",
+   "qw": [
+    "Black",
+    "Red",
+    "Green"
+   ],
+   "e": "Open RN lists white for the right arm, black for the left arm, red for the left leg, and green for the right leg. A common memory aid is white on the right.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "What color is the LA lead wire on a U.S. (AHA) cable?",
+   "d": "Black",
+   "c": 1,
+   "w": [
+    "White",
+    "Red",
+    "Brown"
+   ],
+   "qd": "Black",
+   "qw": [
+    "White",
+    "Red",
+    "Brown"
+   ],
+   "e": "The left arm lead is black and the left leg lead is red, which gives the memory aid smoke over fire. Both sit on the patient's left side.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "On the AHA color code, which lead wire is red?",
+   "d": "Left leg (LL)",
+   "c": 1,
+   "w": [
+    "Right leg (RL)",
+    "Left arm (LA)",
+    "Right arm (RA)"
+   ],
+   "qd": "Left leg (LL)",
+   "qw": [
+    "Right leg (RL)",
+    "Left arm (LA)",
+    "Right arm (RA)"
+   ],
+   "e": "In the U.S. color code the left leg electrode is red and the right leg electrode is green. Remember smoke (black) over fire (red) on the left side.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "Which limb electrode is green on a U.S. lead set?",
+   "d": "Right leg (RL)",
+   "c": 1,
+   "w": [
+    "Left leg (LL)",
+    "Right arm (RA)",
+    "Left arm (LA)"
+   ],
+   "qd": "Right leg (RL)",
+   "qw": [
+    "Left leg (LL)",
+    "Right arm (RA)",
+    "Left arm (LA)"
+   ],
+   "e": "The right leg electrode is green in the AHA code. Clouds (white) over grass (green) helps you remember the two electrodes on the right side.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "What happens on the ECG when the right and left arm electrodes are reversed?",
+   "d": "Lead I turns upside down, with negative P, QRS, and T",
+   "c": 1,
+   "w": [
+    "Lead II becomes a flat line with no visible waveforms at all",
+    "All chest leads show the same tall R wave",
+    "The rhythm strip shows a false fast heart rate"
+   ],
+   "qd": "Lead I turns upside down, with negative P, QRS, and T",
+   "qw": [
+    "Lead II becomes a flat line with no visible waveforms at all",
+    "All chest leads show the same tall R wave",
+    "The rhythm strip shows a false fast heart rate"
+   ],
+   "e": "Swapping the arm electrodes inverts lead I in sinus rhythm so P, QRS, and T are negative, and aVR swaps with aVL. Check the arm electrodes when lead I is unexpectedly negative.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932211/",
+   "s": "PubMed Central (Annals of Noninvasive Electrocardiology): Technical Mistakes during the Acquisition of the ECG"
+  },
+  {
+   "t": "Where is the V1 electrode placed?",
+   "d": "Fourth intercostal space, right sternal border",
+   "c": 2,
+   "w": [
+    "Fourth intercostal space, left sternal border",
+    "Fifth intercostal space, midclavicular line",
+    "Fifth intercostal space, left midaxillary line"
+   ],
+   "qd": "Fourth intercostal space, right sternal border",
+   "qw": [
+    "Fourth intercostal space, left sternal border",
+    "Fifth intercostal space, midclavicular line",
+    "Fifth intercostal space, left midaxillary line"
+   ],
+   "e": "V1 goes in the fourth intercostal space just right of the sternum, and V2 mirrors it on the left. Placing V1 and V2 too high is the most common chest lead error.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "Where is the V2 electrode placed?",
+   "d": "Fourth intercostal space, left sternal border",
+   "c": 2,
+   "w": [
+    "Fourth intercostal space, right sternal border",
+    "Third intercostal space, left sternal border",
+    "Fifth intercostal space, left sternal border"
+   ],
+   "qd": "Fourth intercostal space, left sternal border",
+   "qw": [
+    "Fourth intercostal space, right sternal border",
+    "Third intercostal space, left sternal border",
+    "Fifth intercostal space, left sternal border"
+   ],
+   "e": "V2 sits in the fourth intercostal space at the left edge of the sternum. Upward displacement of V1 and V2 is a frequent placement error.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "Where is the V4 electrode placed?",
+   "d": "Fifth intercostal space, midclavicular line",
+   "c": 2,
+   "w": [
+    "Fourth intercostal space, midclavicular line",
+    "Fifth intercostal space, anterior axillary line",
+    "Sixth intercostal space, midaxillary line"
+   ],
+   "qd": "Fifth intercostal space, midclavicular line",
+   "qw": [
+    "Fourth intercostal space, midclavicular line",
+    "Fifth intercostal space, anterior axillary line",
+    "Sixth intercostal space, midaxillary line"
+   ],
+   "e": "StatPearls places V4 in the fifth intercostal space at the midclavicular line. Placing V4 before V3 makes it easier to put V3 midway between V2 and V4.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Where should the V3 electrode go?",
+   "d": "Midway between V2 and V4",
+   "c": 2,
+   "w": [
+    "Midway between V1 and V2",
+    "Midway between V4 and V6",
+    "Directly over the lower sternum"
+   ],
+   "qd": "Midway between V2 and V4",
+   "qw": [
+    "Midway between V1 and V2",
+    "Midway between V4 and V6",
+    "Directly over the lower sternum"
+   ],
+   "e": "V3 does not have a rib space of its own; it sits halfway between V2 and V4. That is why V4 is usually placed before V3.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "At what landmark is the V6 electrode placed?",
+   "d": "Left midaxillary line, level with V4",
+   "c": 2,
+   "w": [
+    "Left anterior axillary line, level with V4",
+    "Left midclavicular line, level with V4",
+    "Left posterior axillary line, one space higher"
+   ],
+   "qd": "Left midaxillary line, level with V4",
+   "qw": [
+    "Left anterior axillary line, level with V4",
+    "Left midclavicular line, level with V4",
+    "Left posterior axillary line, one space higher"
+   ],
+   "e": "V6 sits at the left midaxillary line on the same horizontal level as V4, in the fifth intercostal space. V5 lies between V4 and V6.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which chest electrode sits at the left anterior axillary line?",
+   "d": "V5",
+   "c": 2,
+   "w": [
+    "V4",
+    "V6",
+    "V3"
+   ],
+   "qd": "V5",
+   "qw": [
+    "V4",
+    "V6",
+    "V3"
+   ],
+   "e": "V5 goes at the left anterior axillary line, between V4 and V6. Cardiology Explained stresses running V5 and V6 horizontally from V4 rather than up toward the axilla.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK2214/",
+   "s": "NCBI Bookshelf (Cardiology Explained): The Electrocardiogram"
+  },
+  {
+   "t": "Which common error places V1 and V2 too high on the chest?",
+   "d": "Putting them in the second or third intercostal space",
+   "c": 2,
+   "w": [
+    "Putting them along the left midclavicular line instead",
+    "Putting them on the left midaxillary line",
+    "Putting them below the xiphoid process"
+   ],
+   "qd": "Putting them in the second or third intercostal space",
+   "qw": [
+    "Putting them along the left midclavicular line instead",
+    "Putting them on the left midaxillary line",
+    "Putting them below the xiphoid process"
+   ],
+   "e": "Placing V1 and V2 above the fourth intercostal space is the most frequent chest lead misplacement. It can change the shape of the waves and lead to a wrong reading.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902517/",
+   "s": "PubMed Central (Cureus): ECG Changes Simulated by Improper Electrode Placement"
+  },
+  {
+   "t": "Which leads look at the inferior wall of the heart?",
+   "d": "II, III, and aVF",
+   "c": 3,
+   "w": [
+    "I, aVL, V5, and V6",
+    "V1 and V2",
+    "V3 and V4"
+   ],
+   "qd": "II, III, and aVF",
+   "qw": [
+    "I, aVL, V5, and V6",
+    "V1 and V2",
+    "V3 and V4"
+   ],
+   "e": "StatPearls describes inferior MI as ST elevation in the inferior leads II, III, and aVF. The right coronary artery usually supplies this wall.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470572/",
+   "s": "NCBI Bookshelf (StatPearls): Inferior Myocardial Infarction"
+  },
+  {
+   "t": "Which leads view the lateral wall?",
+   "d": "I, aVL, V5, and V6",
+   "c": 3,
+   "w": [
+    "II, III, aVF, and aVR",
+    "V1 and V2",
+    "aVR and V1"
+   ],
+   "qd": "I, aVL, V5, and V6",
+   "qw": [
+    "II, III, aVF, and aVR",
+    "V1 and V2",
+    "aVR and V1"
+   ],
+   "e": "StatPearls describes lateral wall infarction as ST elevation in leads I, aVL, V5, and V6. Branches of the circumflex and left anterior descending arteries supply this wall.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/30725913/",
+   "s": "PubMed (StatPearls): Lateral Wall Myocardial Infarction"
+  },
+  {
+   "t": "Which chest leads sit closest to the septum and define the classic anteroseptal pattern?",
+   "d": "V1 and V2",
+   "c": 3,
+   "w": [
+    "V5 and V6",
+    "II and III",
+    "I and aVL"
+   ],
+   "qd": "V1 and V2",
+   "qw": [
+    "V5 and V6",
+    "II and III",
+    "I and aVL"
+   ],
+   "e": "StatPearls notes that Q waves or ST changes in V1 and V2 define the classic anteroseptal presentation, sometimes extending to V3 or V4. These leads lie over the front of the septum.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK540996/",
+   "s": "NCBI Bookshelf (StatPearls): Anteroseptal Myocardial Infarction"
+  },
+  {
+   "t": "Which leads face the front of the heart and join V1 and V2 in the V1 to V4 group?",
+   "d": "V3 and V4",
+   "c": 3,
+   "w": [
+    "V5 and V6",
+    "aVR and aVL",
+    "II and III"
+   ],
+   "qd": "V3 and V4",
+   "qw": [
+    "V5 and V6",
+    "aVR and aVL",
+    "II and III"
+   ],
+   "e": "Anteroseptal changes can extend from V1 and V2 into V3 and V4, which lie over the anterior wall. A simple memory aid is anterior means front.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK540996/",
+   "s": "NCBI Bookshelf (StatPearls): Anteroseptal Myocardial Infarction"
+  },
+  {
+   "t": "Which coronary artery usually supplies the inferior wall?",
+   "d": "The right coronary artery",
+   "c": 3,
+   "w": [
+    "The left anterior descending artery",
+    "The circumflex artery",
+    "The left main coronary artery"
+   ],
+   "qd": "The right coronary artery",
+   "qw": [
+    "The left anterior descending artery",
+    "The circumflex artery",
+    "The left main coronary artery"
+   ],
+   "e": "StatPearls lists the right coronary artery as the usual supply to the inferior and posterior walls. The left anterior descending artery supplies the anteroseptal region.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which coronary artery supplies the anteroseptal region?",
+   "d": "The left anterior descending artery",
+   "c": 3,
+   "w": [
+    "The right coronary artery and its marginal branch",
+    "The circumflex artery",
+    "The posterior descending artery"
+   ],
+   "qd": "The left anterior descending artery",
+   "qw": [
+    "The right coronary artery and its marginal branch",
+    "The circumflex artery",
+    "The posterior descending artery"
+   ],
+   "e": "According to StatPearls, the left anterior descending artery supplies the anteroseptal wall and its distal part supplies the anteroapical area. The circumflex artery supplies the anterolateral region.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which artery usually supplies the lateral wall seen in I, aVL, V5, and V6?",
+   "d": "The circumflex artery",
+   "c": 3,
+   "w": [
+    "The right coronary artery",
+    "The left anterior descending artery",
+    "The posterior descending artery"
+   ],
+   "qd": "The circumflex artery",
+   "qw": [
+    "The right coronary artery",
+    "The left anterior descending artery",
+    "The posterior descending artery"
+   ],
+   "e": "StatPearls lists the circumflex artery as the usual supply for the anterolateral region. Lateral lead changes therefore often point to a blocked circumflex branch.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "In a 5-lead telemetry setup, where does the brown chest electrode usually go?",
+   "d": "Fourth intercostal space, right sternal border (V1)",
+   "c": 4,
+   "w": [
+    "Fifth intercostal space, left midaxillary line (V6)",
+    "Below the left clavicle near the shoulder",
+    "Left upper quadrant of the abdomen"
+   ],
+   "qd": "Fourth intercostal space, right sternal border (V1)",
+   "qw": [
+    "Fifth intercostal space, left midaxillary line (V6)",
+    "Below the left clavicle near the shoulder",
+    "Left upper quadrant of the abdomen"
+   ],
+   "e": "Open RN places the brown chest electrode at V1, the fourth intercostal space on the right sternal border. The other four electrodes sit near the shoulders and on the upper abdomen.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "In 5-lead telemetry, where is the white RA electrode placed?",
+   "d": "Below the right clavicle near the shoulder",
+   "c": 4,
+   "w": [
+    "Below the left clavicle near the shoulder",
+    "On the right upper quadrant of the abdomen",
+    "On the left upper quadrant of the abdomen"
+   ],
+   "qd": "Below the right clavicle near the shoulder",
+   "qw": [
+    "Below the left clavicle near the shoulder",
+    "On the right upper quadrant of the abdomen",
+    "On the left upper quadrant of the abdomen"
+   ],
+   "e": "Open RN places white RA in the right infraclavicular fossa near the shoulder and black LA in the same spot on the left. Red LL and green RL go below the rib cage on the upper abdomen.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "In 5-lead telemetry, where is the red LL electrode placed?",
+   "d": "Below the rib cage on the left upper abdomen",
+   "c": 4,
+   "w": [
+    "Below the rib cage on the right upper abdomen",
+    "Below the left clavicle near the shoulder",
+    "Fifth intercostal space, left midaxillary line"
+   ],
+   "qd": "Below the rib cage on the left upper abdomen",
+   "qw": [
+    "Below the rib cage on the right upper abdomen",
+    "Below the left clavicle near the shoulder",
+    "Fifth intercostal space, left midaxillary line"
+   ],
+   "e": "Red LL goes below the rib cage on the left upper quadrant of the abdomen in Open RN's telemetry checklist. Green RL takes the same position on the right.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  }
+ ]
+}

@@ -27,6 +27,7 @@ SPDX-License-Identifier: MPL-2.0
 	import { TEST_1ST_HALF_CARDS, TEST_1ST_HALF_CATEGORIES } from '$lib/study/diabetes-test-1st-half';
 	import { PHLEB_TEST_CARDS, PHLEB_TEST_CATEGORIES } from '$lib/study/phlebotomy-test-study';
 	import { TEAS_TEST_CARDS, TEAS_TEST_CATEGORIES } from '$lib/study/teas-test-study';
+	import { STUDY_DECKS, studyDeckPracticePath } from '$lib/study/source-study-decks';
 
 	navbarVisible.visible = true;
 
@@ -82,7 +83,16 @@ SPDX-License-Identifier: MPL-2.0
 			cards: TEAS_TEST_CARDS,
 			categories: TEAS_TEST_CATEGORIES,
 			practiceHref: '/practice-test/teas-test-study'
-		}
+		},
+		...STUDY_DECKS.map((deck) => ({
+			id: deck.slug,
+			label: deck.label,
+			title: `${deck.title} questions`,
+			lede: `${deck.lede} Flip a card to check the answer. Use the arrow keys to move, Space to flip, and mark a card known when you have it.`,
+			cards: deck.cards,
+			categories: deck.categories,
+			practiceHref: studyDeckPracticePath(deck.slug)
+		}))
 	];
 
 	let deckId = $state(DECKS[0].id);

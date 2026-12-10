@@ -1,0 +1,643 @@
+{
+ "slug": "ekg-paper-intervals-study",
+ "cert": "ekg",
+ "title": "ECG Paper, Intervals & Heart Rate Study Guide",
+ "label": "EKG: Paper, Intervals & Heart Rate",
+ "lede": "Grid timing, normal intervals, three heart rate methods, and the step-by-step strip read.",
+ "categories": [
+  "ECG paper and calibration",
+  "Waves and normal intervals",
+  "Heart rate methods",
+  "Systematic strip reading"
+ ],
+ "guide": [
+  {
+   "title": "Reading the ECG grid",
+   "summary": "Standard ECG paper moves at 25 mm per second. Time runs left to right along the horizontal axis and voltage runs up and down along the vertical axis, so every box stands for a fixed amount of time and amplitude.",
+   "bullets": [
+    "Small box: 1 mm wide, 0.04 seconds. Large box: 5 small boxes, 0.20 seconds.",
+    "Five large boxes equal one second; 30 large boxes equal a six second strip.",
+    "Standard calibration: 10 mm of height equals 1 mV."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "title": "Normal intervals",
+   "summary": "Intervals measure how long the impulse takes to move through each part of the conduction system. A value outside the normal range points to a conduction delay or a risk worth reporting.",
+   "bullets": [
+    "PR interval: 0.12 to 0.20 seconds (3 to 5 small boxes).",
+    "QRS duration: about 0.06 to 0.10 seconds, and under 0.12 seconds is considered narrow.",
+    "QT interval: roughly 0.36 to 0.44 seconds; a long QT raises the risk of dangerous arrhythmias."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK534864/",
+   "source": "NCBI Bookshelf (StatPearls): Physiology, QT Interval"
+  },
+  {
+   "title": "Three ways to count heart rate",
+   "summary": "Pick the method that fits the rhythm. The box methods are quick and precise for regular rhythms, and the six second method works best when the rhythm is irregular.",
+   "bullets": [
+    "300 method: 300 divided by the number of large boxes between two R waves.",
+    "1500 method: 1500 divided by the number of small boxes between two R waves.",
+    "Six second method: count the QRS complexes in a six second strip and multiply by 10."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "title": "A systematic way to read a strip",
+   "summary": "Read every strip in the same order so nothing is missed. Start with the rate and rhythm, then work through the waves and intervals before naming the rhythm.",
+   "bullets": [
+    "1. Rate. 2. Rhythm: are the R to R distances regular?",
+    "3. Is there a P wave before every QRS and a QRS after every P wave?",
+    "4. Measure the PR interval. 5. Measure the QRS. 6. Check the ST segment and T wave.",
+    "7. Put it together, name the rhythm, and report anything abnormal."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "source": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "title": "The ST segment",
+   "summary": "The ST segment runs from the end of the QRS complex to the start of the T wave and is normally flat at the baseline. Elevation or depression in a group of related leads can signal injury or ischemia and needs prompt attention.",
+   "bullets": [
+    "ST elevation of at least 1 mm in limb leads or 2 mm in chest leads is significant.",
+    "ST depression greater than 1 mm suggests ischemia.",
+    "Report ST changes right away; do not wait for the full interpretation."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "source": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  }
+ ],
+ "cards": [
+  {
+   "t": "At what speed does standard ECG paper run?",
+   "d": "25 mm per second",
+   "c": 0,
+   "w": [
+    "50 mm per second",
+    "10 mm per second",
+    "100 mm per second"
+   ],
+   "qd": "25 mm per second",
+   "qw": [
+    "50 mm per second",
+    "10 mm per second",
+    "100 mm per second"
+   ],
+   "e": "StatPearls lists a standard paper speed of 25 mm per second. At that speed each small box equals 0.04 seconds and each large box equals 0.20 seconds.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How much time does one small box represent at standard paper speed?",
+   "d": "0.04 seconds",
+   "c": 0,
+   "w": [
+    "0.20 seconds",
+    "0.08 seconds",
+    "0.40 seconds"
+   ],
+   "qd": "0.04 seconds",
+   "qw": [
+    "0.20 seconds",
+    "0.08 seconds",
+    "0.40 seconds"
+   ],
+   "e": "One small box is 1 mm wide and equals 0.04 seconds at 25 mm per second. Five small boxes make one large box of 0.20 seconds.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "At standard speed, what length of time fits inside one large box?",
+   "d": "0.20 seconds",
+   "c": 0,
+   "w": [
+    "0.04 seconds",
+    "0.50 seconds",
+    "1.00 second"
+   ],
+   "qd": "0.20 seconds",
+   "qw": [
+    "0.04 seconds",
+    "0.50 seconds",
+    "1.00 second"
+   ],
+   "e": "A large box contains five small boxes of 0.04 seconds each, for a total of 0.20 seconds. Five large boxes equal one second of recording.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How many large boxes make up one second on standard ECG paper?",
+   "d": "Five large boxes",
+   "c": 0,
+   "w": [
+    "Three large boxes",
+    "Ten large boxes",
+    "Twenty-five large boxes"
+   ],
+   "qd": "Five large boxes",
+   "qw": [
+    "Three large boxes",
+    "Ten large boxes",
+    "Twenty-five large boxes"
+   ],
+   "e": "Each large box equals 0.20 seconds, so five large boxes equal one second. That means 30 large boxes make a six second strip.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What does the vertical axis of ECG paper measure?",
+   "d": "Voltage, or the size of the electrical signal",
+   "c": 0,
+   "w": [
+    "Time, in fractions of a second",
+    "Heart rate in beats per minute",
+    "Blood pressure, in millimeters of mercury (mmHg)"
+   ],
+   "qd": "Voltage, or the size of the electrical signal",
+   "qw": [
+    "Time, in fractions of a second",
+    "Heart rate in beats per minute",
+    "Blood pressure, in millimeters of mercury (mmHg)"
+   ],
+   "e": "Time runs along the horizontal axis and voltage runs along the vertical axis. With standard calibration, 10 mm of height equals 1 mV.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the standard calibration for ECG amplitude?",
+   "d": "10 mm equals 1 mV",
+   "c": 0,
+   "w": [
+    "5 mm equals 1 mV",
+    "20 mm equals 1 mV",
+    "1 mm equals 1 mV"
+   ],
+   "qd": "10 mm equals 1 mV",
+   "qw": [
+    "5 mm equals 1 mV",
+    "20 mm equals 1 mV",
+    "1 mm equals 1 mV"
+   ],
+   "e": "StatPearls lists standard calibration as 10 mm per mV. Checking the calibration mark helps you tell real voltage changes from a machine setting change.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How many seconds of recording does a strip of 30 large boxes show?",
+   "d": "Six seconds",
+   "c": 0,
+   "w": [
+    "Three seconds",
+    "Ten seconds",
+    "Thirty seconds"
+   ],
+   "qd": "Six seconds",
+   "qw": [
+    "Three seconds",
+    "Ten seconds",
+    "Thirty seconds"
+   ],
+   "e": "Each large box is 0.20 seconds, so 30 large boxes equal six seconds. A six second strip is used for the count and multiply by 10 heart rate method.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What does the horizontal axis of ECG paper measure?",
+   "d": "Time, read from left to right",
+   "c": 0,
+   "w": [
+    "Voltage, read from bottom to top",
+    "Heart rate in beats per minute",
+    "Oxygen level in the blood"
+   ],
+   "qd": "Time, read from left to right",
+   "qw": [
+    "Voltage, read from bottom to top",
+    "Heart rate in beats per minute",
+    "Oxygen level in the blood"
+   ],
+   "e": "Time runs along the horizontal axis of ECG paper, so the width of a wave or interval shows how long it lasts. The vertical axis shows voltage.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the normal range for the PR interval?",
+   "d": "0.12 to 0.20 seconds",
+   "c": 1,
+   "w": [
+    "0.06 to 0.10 seconds",
+    "0.36 to 0.44 seconds",
+    "0.20 to 0.30 seconds"
+   ],
+   "qd": "0.12 to 0.20 seconds",
+   "qw": [
+    "0.06 to 0.10 seconds",
+    "0.36 to 0.44 seconds",
+    "0.20 to 0.30 seconds"
+   ],
+   "e": "StatPearls lists a normal PR interval of 120 to 200 milliseconds, or 3 to 5 small boxes. A PR longer than 0.20 seconds suggests first degree AV block.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK448164/",
+   "s": "NCBI Bookshelf (StatPearls): First-Degree Atrioventricular Block"
+  },
+  {
+   "t": "What is the upper limit of a normal, narrow QRS duration?",
+   "d": "Less than 0.12 seconds",
+   "c": 1,
+   "w": [
+    "Less than 0.20 seconds",
+    "Less than 0.04 seconds",
+    "Less than 0.44 seconds"
+   ],
+   "qd": "Less than 0.12 seconds",
+   "qw": [
+    "Less than 0.20 seconds",
+    "Less than 0.04 seconds",
+    "Less than 0.44 seconds"
+   ],
+   "e": "A normal QRS lasts about 60 to 100 milliseconds, and a QRS under 120 milliseconds is considered narrow. A wider QRS suggests a ventricular origin or a bundle branch delay.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the approximate normal range for the QT interval?",
+   "d": "0.36 to 0.44 seconds",
+   "c": 1,
+   "w": [
+    "0.12 to 0.20 seconds",
+    "0.06 to 0.10 seconds",
+    "0.50 to 0.60 seconds"
+   ],
+   "qd": "0.36 to 0.44 seconds",
+   "qw": [
+    "0.12 to 0.20 seconds",
+    "0.06 to 0.10 seconds",
+    "0.50 to 0.60 seconds"
+   ],
+   "e": "StatPearls describes a normal QT of roughly 360 to 440 milliseconds, adjusted for heart rate. A prolonged QT increases the risk of torsades de pointes.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK534864/",
+   "s": "NCBI Bookshelf (StatPearls): Physiology, QT Interval"
+  },
+  {
+   "t": "Where does the QT interval begin and end?",
+   "d": "From the start of the QRS to the end of the T wave",
+   "c": 1,
+   "w": [
+    "From the start of the P wave to the start of the QRS",
+    "From the end of the QRS to the start of the T wave",
+    "From the peak of one R wave to the next R wave"
+   ],
+   "qd": "From the start of the QRS to the end of the T wave",
+   "qw": [
+    "From the start of the P wave to the start of the QRS",
+    "From the end of the QRS to the start of the T wave",
+    "From the peak of one R wave to the next R wave"
+   ],
+   "e": "The QT interval covers ventricular depolarization and repolarization, from the start of the QRS complex to the end of the T wave. It shortens as heart rate rises.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK534864/",
+   "s": "NCBI Bookshelf (StatPearls): Physiology, QT Interval"
+  },
+  {
+   "t": "Why is a prolonged QT interval a concern?",
+   "d": "It raises the risk of a dangerous ventricular arrhythmia",
+   "c": 1,
+   "w": [
+    "It means the SA node has stopped firing on its own schedule",
+    "It shows the electrodes have come loose from the skin",
+    "It means the patient's blood pressure is low"
+   ],
+   "qd": "It raises the risk of a dangerous ventricular arrhythmia",
+   "qw": [
+    "It means the SA node has stopped firing on its own schedule",
+    "It shows the electrodes have come loose from the skin",
+    "It means the patient's blood pressure is low"
+   ],
+   "e": "Long QT syndrome makes the heart vulnerable to torsades de pointes, a polymorphic ventricular tachycardia. This can lead to fainting or sudden cardiac death.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441860/",
+   "s": "NCBI Bookshelf (StatPearls): Long QT Syndrome"
+  },
+  {
+   "t": "How many small boxes make up a normal PR interval?",
+   "d": "Three to five small boxes",
+   "c": 1,
+   "w": [
+    "One to two small boxes",
+    "Six to eight small boxes",
+    "Nine to eleven small boxes"
+   ],
+   "qd": "Three to five small boxes",
+   "qw": [
+    "One to two small boxes",
+    "Six to eight small boxes",
+    "Nine to eleven small boxes"
+   ],
+   "e": "Each small box is 0.04 seconds, so 3 to 5 small boxes equal 0.12 to 0.20 seconds. That is the normal PR interval range.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK448164/",
+   "s": "NCBI Bookshelf (StatPearls): First-Degree Atrioventricular Block"
+  },
+  {
+   "t": "Which part of the tracing runs from the end of the QRS complex to the start of the T wave?",
+   "d": "The ST segment",
+   "c": 1,
+   "w": [
+    "The PR interval",
+    "The QT interval",
+    "The R to R interval"
+   ],
+   "qd": "The ST segment",
+   "qw": [
+    "The PR interval",
+    "The QT interval",
+    "The R to R interval"
+   ],
+   "e": "The ST segment begins at the J point at the end of the QRS and ends at the start of the T wave. It is normally flat at the baseline.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What finding on an ECG suggests ischemia when it appears in related leads?",
+   "d": "ST depression greater than 1 mm",
+   "c": 1,
+   "w": [
+    "A PR interval of about 0.16 seconds",
+    "A narrow QRS of 0.08 seconds",
+    "An upright P wave in lead II"
+   ],
+   "qd": "ST depression greater than 1 mm",
+   "qw": [
+    "A PR interval of about 0.16 seconds",
+    "A narrow QRS of 0.08 seconds",
+    "An upright P wave in lead II"
+   ],
+   "e": "StatPearls notes that ST depression greater than 1 mm suggests myocardial ischemia. Report ST changes right away rather than waiting for the full read.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How much ST elevation in a chest lead is considered significant?",
+   "d": "At least 2 mm",
+   "c": 1,
+   "w": [
+    "At least 0.5 mm",
+    "At least 5 mm",
+    "At least 10 mm"
+   ],
+   "qd": "At least 2 mm",
+   "qw": [
+    "At least 0.5 mm",
+    "At least 5 mm",
+    "At least 10 mm"
+   ],
+   "e": "StatPearls lists significant ST elevation as at least 1 mm in a limb lead or at least 2 mm in a precordial lead. These changes can signal an acute heart attack.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How is heart rate found with the 300 method?",
+   "d": "Divide 300 by the number of large boxes between two R waves",
+   "c": 2,
+   "w": [
+    "Divide 300 by the number of small boxes between two R waves",
+    "Multiply the number of R waves in a strip by 300",
+    "Subtract the number of large boxes from 300"
+   ],
+   "qd": "Divide 300 by the number of large boxes between two R waves",
+   "qw": [
+    "Divide 300 by the number of small boxes between two R waves",
+    "Multiply the number of R waves in a strip by 300",
+    "Subtract the number of large boxes from 300"
+   ],
+   "e": "There are 300 large boxes in one minute of tracing, so 300 divided by the large boxes between R waves gives the rate. This works best for regular rhythms.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "How is heart rate found with the 1500 method?",
+   "d": "Divide 1500 by the number of small boxes between two R waves",
+   "c": 2,
+   "w": [
+    "Divide 1500 by the number of large boxes between two R waves",
+    "Multiply the number of P waves in a strip by 1500",
+    "Divide 1500 by the number of QRS complexes in a strip"
+   ],
+   "qd": "Divide 1500 by the number of small boxes between two R waves",
+   "qw": [
+    "Divide 1500 by the number of large boxes between two R waves",
+    "Multiply the number of P waves in a strip by 1500",
+    "Divide 1500 by the number of QRS complexes in a strip"
+   ],
+   "e": "One minute of tracing holds 1500 small boxes, so dividing 1500 by the small boxes between R waves gives a precise rate. It is used for regular rhythms.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "Which heart rate method works best for an irregular rhythm?",
+   "d": "Count QRS complexes in six seconds and multiply by 10",
+   "c": 2,
+   "w": [
+    "Divide 300 by the number of large boxes between two R waves",
+    "Divide 1500 by the small boxes between two R waves",
+    "Count P waves in one large box and multiply by 300"
+   ],
+   "qd": "Count QRS complexes in six seconds and multiply by 10",
+   "qw": [
+    "Divide 300 by the number of large boxes between two R waves",
+    "Divide 1500 by the small boxes between two R waves",
+    "Count P waves in one large box and multiply by 300"
+   ],
+   "e": "The six second method averages the rate over several beats, so it handles irregular rhythms. The box methods assume a regular R to R distance.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the heart rate when there are four large boxes between R waves?",
+   "d": "75 beats per minute",
+   "c": 2,
+   "w": [
+    "60 beats per minute",
+    "100 beats per minute",
+    "50 beats per minute"
+   ],
+   "qd": "75 beats per minute",
+   "qw": [
+    "60 beats per minute",
+    "100 beats per minute",
+    "50 beats per minute"
+   ],
+   "e": "Using the 300 method, 300 divided by 4 large boxes gives 75 beats per minute. That rate falls inside the normal sinus range of 60 to 100.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What heart rate is shown by 20 small boxes between R waves?",
+   "d": "75 beats per minute",
+   "c": 2,
+   "w": [
+    "150 beats per minute",
+    "50 beats per minute",
+    "30 beats per minute"
+   ],
+   "qd": "75 beats per minute",
+   "qw": [
+    "150 beats per minute",
+    "50 beats per minute",
+    "30 beats per minute"
+   ],
+   "e": "With the 1500 method, 1500 divided by 20 small boxes equals 75 beats per minute. Twenty small boxes is the same as four large boxes.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What is the heart rate if a six second strip shows 8 QRS complexes?",
+   "d": "80 beats per minute",
+   "c": 2,
+   "w": [
+    "48 beats per minute",
+    "60 beats per minute",
+    "100 beats per minute"
+   ],
+   "qd": "80 beats per minute",
+   "qw": [
+    "48 beats per minute",
+    "60 beats per minute",
+    "100 beats per minute"
+   ],
+   "e": "Multiply the QRS count in six seconds by 10 to estimate the rate per minute. Eight complexes times 10 gives 80 beats per minute.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "What heart rate is shown by two large boxes between R waves?",
+   "d": "150 beats per minute",
+   "c": 2,
+   "w": [
+    "75 beats per minute",
+    "100 beats per minute",
+    "300 beats per minute"
+   ],
+   "qd": "150 beats per minute",
+   "qw": [
+    "75 beats per minute",
+    "100 beats per minute",
+    "300 beats per minute"
+   ],
+   "e": "Using the 300 method, 300 divided by 2 large boxes gives 150 beats per minute. A rate above 100 is called tachycardia.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "If R waves are five large boxes apart, what is the heart rate?",
+   "d": "60 beats per minute",
+   "c": 2,
+   "w": [
+    "50 beats per minute",
+    "75 beats per minute",
+    "150 beats per minute"
+   ],
+   "qd": "60 beats per minute",
+   "qw": [
+    "50 beats per minute",
+    "75 beats per minute",
+    "150 beats per minute"
+   ],
+   "e": "Using the 300 method, 300 divided by 5 large boxes gives 60 beats per minute. That is the lower edge of the normal sinus range.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+   "s": "NCBI Bookshelf (StatPearls): Electrocardiogram"
+  },
+  {
+   "t": "When reading a strip, which step usually comes first?",
+   "d": "Determining the heart rate",
+   "c": 3,
+   "w": [
+    "Measuring the QT interval first",
+    "Naming the rhythm",
+    "Checking the ST segment"
+   ],
+   "qd": "Determining the heart rate",
+   "qw": [
+    "Measuring the QT interval first",
+    "Naming the rhythm",
+    "Checking the ST segment"
+   ],
+   "e": "A systematic read starts with the rate, then rhythm, P waves, PR interval, and QRS. Naming the rhythm comes last, after all measurements are done.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "How do you check whether a rhythm is regular?",
+   "d": "Compare the distances between consecutive R waves",
+   "c": 3,
+   "w": [
+    "Compare the height of each T wave",
+    "Count how many P waves fall inside one single large box",
+    "Measure the width of one QRS complex"
+   ],
+   "qd": "Compare the distances between consecutive R waves",
+   "qw": [
+    "Compare the height of each T wave",
+    "Count how many P waves fall inside one single large box",
+    "Measure the width of one QRS complex"
+   ],
+   "e": "A regular rhythm has equal R to R intervals. Calipers or a marked paper edge help compare each R to R distance across the strip.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK594492/",
+   "s": "NCBI Bookshelf (Open RN Nursing Advanced Skills): Chapter 7, Interpret Basic ECG"
+  },
+  {
+   "t": "What should you look for when checking P waves on a strip?",
+   "d": "A P wave before every QRS and a QRS after every P wave",
+   "c": 3,
+   "w": [
+    "A P wave that is taller than the QRS complex beside it",
+    "A P wave that appears after each T wave",
+    "A P wave that changes shape in every beat"
+   ],
+   "qd": "A P wave before every QRS and a QRS after every P wave",
+   "qw": [
+    "A P wave that is taller than the QRS complex beside it",
+    "A P wave that appears after each T wave",
+    "A P wave that changes shape in every beat"
+   ],
+   "e": "In normal sinus rhythm, each QRS is preceded by an upright, matching P wave. Missing, extra, or odd P waves point to an atrial or junctional rhythm or an AV block.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537011/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Arrhythmia"
+  },
+  {
+   "t": "What are the criteria for normal sinus rhythm?",
+   "d": "Regular rhythm, rate 60 to 100, P before each QRS, normal PR",
+   "c": 3,
+   "w": [
+    "Irregular rhythm, rate 40 to 60, inverted P waves, and short PR",
+    "Regular rhythm, rate 100 to 150, no P waves, wide QRS",
+    "Irregular rhythm, rate 60 to 100, wavy baseline, no PR"
+   ],
+   "qd": "Regular rhythm, rate 60 to 100, P before each QRS, normal PR",
+   "qw": [
+    "Irregular rhythm, rate 40 to 60, inverted P waves, and short PR",
+    "Regular rhythm, rate 100 to 150, no P waves, wide QRS",
+    "Irregular rhythm, rate 60 to 100, wavy baseline, no PR"
+   ],
+   "e": "Normal sinus rhythm comes from the SA node at 60 to 100 beats per minute with a P wave before each QRS and a normal PR interval. Rhythms outside these criteria need further review.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK537011/",
+   "s": "NCBI Bookshelf (StatPearls): Sinus Arrhythmia"
+  },
+  {
+   "t": "What should you do first if you see new ST elevation on a patient's ECG?",
+   "d": "Report it to the nurse or provider right away",
+   "c": 3,
+   "w": [
+    "Finish the full interpretation before telling anyone",
+    "Repeat the ECG tomorrow to see if it persists",
+    "Remove the electrodes and reapply them in new spots"
+   ],
+   "qd": "Report it to the nurse or provider right away",
+   "qw": [
+    "Finish the full interpretation before telling anyone",
+    "Repeat the ECG tomorrow to see if it persists",
+    "Remove the electrodes and reapply them in new spots"
+   ],
+   "e": "ST elevation in related leads can mean an acute heart attack, which is time sensitive. Report it at once and follow the facility's protocol.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470572/",
+   "s": "NCBI Bookshelf (StatPearls): Inferior Myocardial Infarction"
+  }
+ ]
+}

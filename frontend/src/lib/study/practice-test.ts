@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
+import { STUDY_DECK_INDEX, studyDeckPracticePath } from './source-study-deck-index';
+
 /** The untimed diabetes practice test. */
 export const PRACTICE_TEST_PATH = '/practice-test/diabetes';
 
@@ -19,6 +21,9 @@ export const TEAS_TEST_STUDY_PRACTICE_PATH = '/practice-test/teas-test-study';
 
 /** Practice test path for each seed quiz that has one. */
 const PRACTICE_TEST_PATHS: Record<string, string> = {
+	...Object.fromEntries(
+		STUDY_DECK_INDEX.map((deck) => [`quiz:${deck.slug}`, studyDeckPracticePath(deck.slug)])
+	),
 	'quiz:ccma-diabetes': PRACTICE_TEST_PATH,
 	'quiz:diabetes-study-guide': PRACTICE_TEST_PATH,
 	'quiz:diabetes-test-2nd-half': TEST_2ND_HALF_PRACTICE_PATH,

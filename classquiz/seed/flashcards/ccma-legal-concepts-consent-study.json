@@ -1,0 +1,645 @@
+{
+ "slug": "ccma-legal-concepts-consent-study",
+ "cert": "ccma",
+ "title": "Legal Concepts & Consent Study Guide",
+ "label": "CMA: Legal Concepts & Consent",
+ "lede": "Torts, negligence and the four Ds, consent types, Good Samaritan laws, reporting duties, and abandonment.",
+ "categories": [
+  "Torts and negligence",
+  "Malpractice and the four Ds",
+  "Consent",
+  "Reporting, Good Samaritan, and ending care"
+ ],
+ "guide": [
+  {
+   "title": "Torts",
+   "summary": "A tort is a civil wrong that causes harm to another person and can lead to a lawsuit for damages. Torts are either intentional, where the person meant to do the act, or unintentional, such as negligence.",
+   "bullets": [
+    "Assault: a threat that makes someone fear harmful or offensive contact.",
+    "Battery: touching a person without consent, such as a procedure the patient refused.",
+    "False imprisonment: keeping a person from leaving without legal reason.",
+    "Defamation: false statements that harm a reputation; libel is written, slander is spoken."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "source": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "title": "Negligence and malpractice: the four Ds",
+   "summary": "Malpractice is professional negligence. To win a malpractice claim, the patient must prove four elements, often called the four Ds.",
+   "bullets": [
+    "Duty: a provider and patient relationship created a duty of care.",
+    "Dereliction (breach): the provider failed to meet the standard of care.",
+    "Direct cause: the breach directly caused the injury.",
+    "Damages: the patient suffered real harm, such as injury, pain, or lost income."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "source": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "title": "Consent",
+   "summary": "Informed consent means the patient understands the nature of a procedure, its risks and benefits, and the alternatives, including doing nothing, and then agrees freely. The patient must have the capacity to decide.",
+   "bullets": [
+    "Express consent is stated out loud or in writing, as for surgery.",
+    "Implied consent is shown by actions, such as holding out an arm for a blood draw.",
+    "In an emergency, consent is presumed when the patient cannot respond and delay would cause harm.",
+    "Minors usually need a parent or guardian's consent, with exceptions set by state law."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "source": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "title": "Good Samaritan laws and mandatory reporting",
+   "summary": "Good Samaritan laws protect people who give reasonable emergency help in good faith, without expecting pay. Mandatory reporting laws require health care workers to report certain situations to authorities.",
+   "bullets": [
+    "Good Samaritan protection does not cover gross negligence or care given for payment.",
+    "Health workers must report suspected child abuse and, in most states, elder abuse.",
+    "Certain communicable diseases must be reported to public health agencies."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542176/",
+   "source": "NCBI Bookshelf (StatPearls): Good Samaritan Laws"
+  },
+  {
+   "title": "Ending the provider and patient relationship",
+   "summary": "A physician may end a relationship with a patient, but must not abandon them. The AMA Code of Medical Ethics says the physician should give enough notice for the patient to find another doctor and help transfer care.",
+   "bullets": [
+    "Give advance written notice so the patient can find another provider.",
+    "Help with transfer of records and continue care until the transfer is made.",
+    "Leaving a patient without notice while care is still needed is abandonment."
+   ],
+   "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/terminating-patient-physician-relationship",
+   "source": "AMA Code of Medical Ethics: Opinion 1.1.5, Terminating a Patient-Physician Relationship"
+  }
+ ],
+ "cards": [
+  {
+   "t": "What is a tort?",
+   "d": "A civil wrong that causes harm to another person",
+   "c": 0,
+   "w": [
+    "A crime that is punished by a long time in prison",
+    "A contract signed by a patient and a provider",
+    "A license issued by a state medical board"
+   ],
+   "qd": "A civil wrong that causes harm to another person",
+   "qw": [
+    "A crime that is punished by a long time in prison",
+    "A contract signed by a patient and a provider",
+    "A license issued by a state medical board"
+   ],
+   "e": "StatPearls defines a tort as a civil wrong that causes harm and gives the injured person a right to sue. Negligence and battery are common torts in health care.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "What is the difference between an intentional and an unintentional tort?",
+   "d": "Whether the person meant to perform the act",
+   "c": 0,
+   "w": [
+    "Whether the patient paid for the care given",
+    "Whether the act happened during work hours",
+    "Whether a police officer saw the act happen"
+   ],
+   "qd": "Whether the person meant to perform the act",
+   "qw": [
+    "Whether the patient paid for the care given",
+    "Whether the act happened during work hours",
+    "Whether a police officer saw the act happen"
+   ],
+   "e": "Intentional torts, such as battery, involve a deliberate act. Unintentional torts, such as negligence, come from carelessness rather than intent.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "Which tort describes touching a patient without consent?",
+   "d": "Battery",
+   "c": 0,
+   "w": [
+    "Assault",
+    "Libel",
+    "Slander"
+   ],
+   "qd": "Battery",
+   "qw": [
+    "Assault",
+    "Libel",
+    "Slander"
+   ],
+   "e": "Battery is harmful or offensive contact without consent, such as giving an injection a patient refused. Assault is the threat of such contact.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "Which tort describes a threat that makes a patient fear harmful contact?",
+   "d": "Assault",
+   "c": 0,
+   "w": [
+    "Battery",
+    "Defamation",
+    "Negligence"
+   ],
+   "qd": "Assault",
+   "qw": [
+    "Battery",
+    "Defamation",
+    "Negligence"
+   ],
+   "e": "Assault is an act or threat that makes a person reasonably fear harmful or offensive contact. Battery is the actual contact.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "What is defamation that is written down called?",
+   "d": "Libel",
+   "c": 0,
+   "w": [
+    "Slander",
+    "Assault",
+    "Fraud"
+   ],
+   "qd": "Libel",
+   "qw": [
+    "Slander",
+    "Assault",
+    "Fraud"
+   ],
+   "e": "Defamation is a false statement that harms someone's reputation. Written defamation is libel and spoken defamation is slander.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "Which tort describes keeping a patient from leaving without legal reason?",
+   "d": "False imprisonment",
+   "c": 0,
+   "w": [
+    "Invasion of privacy",
+    "Breach of contract",
+    "Abandonment"
+   ],
+   "qd": "False imprisonment",
+   "qw": [
+    "Invasion of privacy",
+    "Breach of contract",
+    "Abandonment"
+   ],
+   "e": "False imprisonment is restraining a person or stopping them from leaving without legal authority. Unneeded restraints can be an example.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "What is negligence?",
+   "d": "Failing to act as a reasonable person would",
+   "c": 0,
+   "w": [
+    "Harming someone on purpose with a weapon or tool",
+    "Refusing to sign a consent form",
+    "Telling a patient bad news in public"
+   ],
+   "qd": "Failing to act as a reasonable person would",
+   "qw": [
+    "Harming someone on purpose with a weapon or tool",
+    "Refusing to sign a consent form",
+    "Telling a patient bad news in public"
+   ],
+   "e": "Negligence is an unintentional tort in which a person fails to use the care a reasonable person would use. Malpractice is negligence by a professional.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "Which tort describes spoken false statements that harm a person's reputation?",
+   "d": "Slander",
+   "c": 0,
+   "w": [
+    "Libel",
+    "Battery",
+    "Assault"
+   ],
+   "qd": "Slander",
+   "qw": [
+    "Libel",
+    "Battery",
+    "Assault"
+   ],
+   "e": "Defamation can be written or spoken. StatPearls explains that spoken defamation is slander, while written defamation is libel.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK441953/",
+   "s": "NCBI Bookshelf (StatPearls): Tort"
+  },
+  {
+   "t": "What is medical malpractice?",
+   "d": "Professional negligence that injures a patient",
+   "c": 1,
+   "w": [
+    "A billing error that charges too little",
+    "A patient's refusal to follow the medical advice given",
+    "A late arrival to a scheduled appointment"
+   ],
+   "qd": "Professional negligence that injures a patient",
+   "qw": [
+    "A billing error that charges too little",
+    "A patient's refusal to follow the medical advice given",
+    "A late arrival to a scheduled appointment"
+   ],
+   "e": "StatPearls describes malpractice as a provider's failure to meet the standard of care, causing injury. It is a form of professional negligence.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "Which four elements must be proven in a malpractice claim?",
+   "d": "Duty, dereliction, direct cause, and damages",
+   "c": 1,
+   "w": [
+    "Diagnosis, dosage, delivery, and discharge plans",
+    "Danger, delay, defense, and documentation",
+    "Deposition, discovery, decision, and debt"
+   ],
+   "qd": "Duty, dereliction, direct cause, and damages",
+   "qw": [
+    "Diagnosis, dosage, delivery, and discharge plans",
+    "Danger, delay, defense, and documentation",
+    "Deposition, discovery, decision, and debt"
+   ],
+   "e": "StatPearls lists the elements of malpractice as duty, breach of duty, causation, and damages. They are often taught as the four Ds.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "In the four Ds of negligence, what does duty mean?",
+   "d": "A care relationship existed between provider and patient",
+   "c": 1,
+   "w": [
+    "The provider worked a full shift on the day the care was given",
+    "The patient paid a copay before being seen",
+    "The office posted its hours on the door"
+   ],
+   "qd": "A care relationship existed between provider and patient",
+   "qw": [
+    "The provider worked a full shift on the day the care was given",
+    "The patient paid a copay before being seen",
+    "The office posted its hours on the door"
+   ],
+   "e": "Duty arises when a provider and patient relationship exists, creating an obligation to provide care. Without duty, there is no malpractice claim.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "In the four Ds of negligence, what does dereliction mean?",
+   "d": "The provider failed to meet the standard of care",
+   "c": 1,
+   "w": [
+    "The patient missed a follow up appointment last month",
+    "The clinic closed earlier than usual that day",
+    "The patient chose a different provider later"
+   ],
+   "qd": "The provider failed to meet the standard of care",
+   "qw": [
+    "The patient missed a follow up appointment last month",
+    "The clinic closed earlier than usual that day",
+    "The patient chose a different provider later"
+   ],
+   "e": "Dereliction, or breach of duty, means the provider did not act as a reasonably careful provider would. Expert witnesses often describe the expected standard.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "In the four Ds of negligence, what does direct cause mean?",
+   "d": "The breach directly led to the patient's injury",
+   "c": 1,
+   "w": [
+    "The provider directly billed the insurance company",
+    "The patient directly asked for the procedure",
+    "The injury happened directly in the clinic"
+   ],
+   "qd": "The breach directly led to the patient's injury",
+   "qw": [
+    "The provider directly billed the insurance company",
+    "The patient directly asked for the procedure",
+    "The injury happened directly in the clinic"
+   ],
+   "e": "Direct cause, or causation, links the breach to the harm. If the injury would have happened anyway, the claim usually fails.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "In the four Ds of negligence, what does damages mean?",
+   "d": "The patient suffered real harm or loss",
+   "c": 1,
+   "w": [
+    "The clinic's equipment was broken",
+    "The provider's car was in a minor accident",
+    "The medical chart was torn or lost"
+   ],
+   "qd": "The patient suffered real harm or loss",
+   "qw": [
+    "The clinic's equipment was broken",
+    "The provider's car was in a minor accident",
+    "The medical chart was torn or lost"
+   ],
+   "e": "Damages are the actual injury, pain, or financial loss the patient suffered. A breach that causes no harm does not support a malpractice award.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK470573/",
+   "s": "NCBI Bookshelf (StatPearls): Medical Malpractice"
+  },
+  {
+   "t": "What does the doctrine of res ipsa loquitur mean?",
+   "d": "The thing speaks for itself",
+   "c": 1,
+   "w": [
+    "Let the buyer beware",
+    "Let the master answer",
+    "Do no harm to the patient first"
+   ],
+   "qd": "The thing speaks for itself",
+   "qw": [
+    "Let the buyer beware",
+    "Let the master answer",
+    "Do no harm to the patient first"
+   ],
+   "e": "Res ipsa loquitur is Latin for the thing speaks for itself. It applies when an injury would not normally happen without negligence, such as a sponge left inside a patient.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1276519/",
+   "s": "PubMed Central (Baylor University Medical Center Proceedings): Res Ipsa Loquitur"
+  },
+  {
+   "t": "What is the role of an expert witness in a malpractice case?",
+   "d": "To explain the standard of care to the court",
+   "c": 1,
+   "w": [
+    "To decide the verdict and set the damages owed",
+    "To represent the patient as their lawyer",
+    "To serve as the judge in the hearing"
+   ],
+   "qd": "To explain the standard of care to the court",
+   "qw": [
+    "To decide the verdict and set the damages owed",
+    "To represent the patient as their lawyer",
+    "To serve as the judge in the hearing"
+   ],
+   "e": "StatPearls describes expert witnesses as professionals who help the court understand the standard of care and whether it was met. They do not decide the case.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK436001/",
+   "s": "NCBI Bookshelf (StatPearls): Expert Witness"
+  },
+  {
+   "t": "What does informed consent require a patient to understand?",
+   "d": "The procedure, its risks, benefits, and alternatives",
+   "c": 2,
+   "w": [
+    "The provider's education and full employment history",
+    "The cost of every other patient's care that day",
+    "The names of the staff who clean the room"
+   ],
+   "qd": "The procedure, its risks, benefits, and alternatives",
+   "qw": [
+    "The provider's education and full employment history",
+    "The cost of every other patient's care that day",
+    "The names of the staff who clean the room"
+   ],
+   "e": "StatPearls lists the nature of the procedure, risks, benefits, and alternatives, including no treatment, as elements of informed consent. The patient must also have capacity.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "s": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "t": "A patient rolls up a sleeve and holds out an arm for a blood draw. What type of consent is this?",
+   "d": "Implied consent",
+   "c": 2,
+   "w": [
+    "Express written consent",
+    "Emergency consent",
+    "Proxy consent"
+   ],
+   "qd": "Implied consent",
+   "qw": [
+    "Express written consent",
+    "Emergency consent",
+    "Proxy consent"
+   ],
+   "e": "Implied consent is shown by a patient's actions rather than words. Holding out an arm for a blood draw is a classic example.",
+   "u": "https://www.ihs.gov/riskmanagement/manual/manualsection04/",
+   "s": "IHS Risk Management Manual: Informed Consent"
+  },
+  {
+   "t": "Which type of consent is given out loud or in writing?",
+   "d": "Express consent",
+   "c": 2,
+   "w": [
+    "Implied consent",
+    "Presumed consent",
+    "Assumed consent"
+   ],
+   "qd": "Express consent",
+   "qw": [
+    "Implied consent",
+    "Presumed consent",
+    "Assumed consent"
+   ],
+   "e": "Express consent is stated directly, either verbally or in writing. Written express consent is usually required for surgery and invasive procedures.",
+   "u": "https://www.ihs.gov/riskmanagement/manual/manualsection04/",
+   "s": "IHS Risk Management Manual: Informed Consent"
+  },
+  {
+   "t": "When may care be given without consent from an unconscious patient?",
+   "d": "In an emergency when delay would cause harm",
+   "c": 2,
+   "w": [
+    "Whenever the provider is running late for a visit",
+    "When the patient has unpaid bills",
+    "When a family friend gives permission"
+   ],
+   "qd": "In an emergency when delay would cause harm",
+   "qw": [
+    "Whenever the provider is running late for a visit",
+    "When the patient has unpaid bills",
+    "When a family friend gives permission"
+   ],
+   "e": "StatPearls notes that in an emergency, consent is presumed when the patient cannot respond and waiting would cause serious harm. This is the emergency exception.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "s": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "t": "What must a patient have in order to give valid informed consent?",
+   "d": "The capacity to understand and decide",
+   "c": 2,
+   "w": [
+    "A family member present in the exam room",
+    "A paid balance on their account",
+    "A referral from another provider"
+   ],
+   "qd": "The capacity to understand and decide",
+   "qw": [
+    "A family member present in the exam room",
+    "A paid balance on their account",
+    "A referral from another provider"
+   ],
+   "e": "Valid consent requires decision making capacity and a voluntary choice. A patient who lacks capacity needs a legally authorized surrogate.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "s": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "t": "Who usually gives consent for medical care of a minor?",
+   "d": "A parent or legal guardian",
+   "c": 2,
+   "w": [
+    "The minor's teacher or coach",
+    "Whichever adult brings the child in",
+    "The medical assistant on duty"
+   ],
+   "qd": "A parent or legal guardian",
+   "qw": [
+    "The minor's teacher or coach",
+    "Whichever adult brings the child in",
+    "The medical assistant on duty"
+   ],
+   "e": "Minors usually cannot give legal consent, so a parent or guardian consents for them. State laws allow some exceptions, such as emancipated minors.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "s": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "t": "What is the medical assistant's usual role in obtaining informed consent?",
+   "d": "Witnessing the signature after the provider explains",
+   "c": 2,
+   "w": [
+    "Explaining all of the risks of the procedure by themselves",
+    "Signing the form on behalf of the patient",
+    "Deciding whether the patient has capacity"
+   ],
+   "qd": "Witnessing the signature after the provider explains",
+   "qw": [
+    "Explaining all of the risks of the procedure by themselves",
+    "Signing the form on behalf of the patient",
+    "Deciding whether the patient has capacity"
+   ],
+   "e": "StatPearls places the duty to explain a procedure on the clinician who performs it. A medical assistant may witness the signature but does not explain the risks or judge capacity.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+   "s": "NCBI Bookshelf (StatPearls): Informed Consent"
+  },
+  {
+   "t": "Who is shielded from liability by Good Samaritan laws?",
+   "d": "People who give reasonable emergency help in good faith",
+   "c": 3,
+   "w": [
+    "Providers who charge a fee for giving roadside emergency care",
+    "Anyone who refuses to help at an accident scene",
+    "Clinics that treat patients without a license"
+   ],
+   "qd": "People who give reasonable emergency help in good faith",
+   "qw": [
+    "Providers who charge a fee for giving roadside emergency care",
+    "Anyone who refuses to help at an accident scene",
+    "Clinics that treat patients without a license"
+   ],
+   "e": "StatPearls explains that Good Samaritan laws protect people who give emergency aid in good faith and without pay. They do not cover gross negligence.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK542176/",
+   "s": "NCBI Bookshelf (StatPearls): Good Samaritan Laws"
+  },
+  {
+   "t": "When does Good Samaritan protection usually not apply?",
+   "d": "When the rescuer acts with gross negligence",
+   "c": 3,
+   "w": [
+    "When the rescuer stops to help a stranger nearby",
+    "When the rescuer calls 911 first",
+    "When the rescuer stays until help arrives"
+   ],
+   "qd": "When the rescuer acts with gross negligence",
+   "qw": [
+    "When the rescuer stops to help a stranger nearby",
+    "When the rescuer calls 911 first",
+    "When the rescuer stays until help arrives"
+   ],
+   "e": "Good Samaritan laws cover reasonable care given in good faith. Gross negligence, reckless conduct, or expecting payment can remove the protection.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK542176/",
+   "s": "NCBI Bookshelf (StatPearls): Good Samaritan Laws"
+  },
+  {
+   "t": "Which situation must a health care worker report to authorities?",
+   "d": "Suspected child abuse",
+   "c": 3,
+   "w": [
+    "A patient's favorite food",
+    "A late insurance payment",
+    "A canceled appointment"
+   ],
+   "qd": "Suspected child abuse",
+   "qw": [
+    "A patient's favorite food",
+    "A late insurance payment",
+    "A canceled appointment"
+   ],
+   "e": "Mandatory reporting laws require health care workers to report suspected child abuse. Most states also require reporting suspected elder abuse.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/32809525/",
+   "s": "PubMed (StatPearls): Mandatory Reporting Laws"
+  },
+  {
+   "t": "Besides abuse, what else must often be reported to public health agencies?",
+   "d": "Certain communicable diseases",
+   "c": 3,
+   "w": [
+    "Every prescription written that day",
+    "Patients who miss two appointments",
+    "Changes in a patient's home address"
+   ],
+   "qd": "Certain communicable diseases",
+   "qw": [
+    "Every prescription written that day",
+    "Patients who miss two appointments",
+    "Changes in a patient's home address"
+   ],
+   "e": "StatPearls notes that certain infectious diseases must be reported to public health authorities. Reporting helps track and control outbreaks.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/32809525/",
+   "s": "PubMed (StatPearls): Mandatory Reporting Laws"
+  },
+  {
+   "t": "What is patient abandonment?",
+   "d": "Ending care without notice while care is still needed",
+   "c": 3,
+   "w": [
+    "Referring a patient to an outside specialist for more testing",
+    "Closing the office on a scheduled holiday",
+    "Asking a patient to wait in the lobby"
+   ],
+   "qd": "Ending care without notice while care is still needed",
+   "qw": [
+    "Referring a patient to an outside specialist for more testing",
+    "Closing the office on a scheduled holiday",
+    "Asking a patient to wait in the lobby"
+   ],
+   "e": "The AMA says a physician may end a relationship but must give notice and help arrange other care. Leaving a patient who still needs care without notice is abandonment.",
+   "u": "https://code-medical-ethics.ama-assn.org/ethics-opinions/terminating-patient-physician-relationship",
+   "s": "AMA Code of Medical Ethics: Opinion 1.1.5, Terminating a Patient-Physician Relationship"
+  },
+  {
+   "t": "What should a physician do before ending care with a patient?",
+   "d": "Give notice so the patient can find a new doctor",
+   "c": 3,
+   "w": [
+    "Stop all care and appointments on the very same day",
+    "Tell the patient's employer about the decision",
+    "Delete the patient's medical records"
+   ],
+   "qd": "Give notice so the patient can find a new doctor",
+   "qw": [
+    "Stop all care and appointments on the very same day",
+    "Tell the patient's employer about the decision",
+    "Delete the patient's medical records"
+   ],
+   "e": "The AMA Code of Medical Ethics advises giving enough notice for the patient to secure another physician. The physician should also help transfer care and records.",
+   "u": "https://code-medical-ethics.ama-assn.org/ethics-opinions/terminating-patient-physician-relationship",
+   "s": "AMA Code of Medical Ethics: Opinion 1.1.5, Terminating a Patient-Physician Relationship"
+  },
+  {
+   "t": "How should a physician help a patient after ending the relationship?",
+   "d": "Help transfer records and care to the new provider",
+   "c": 3,
+   "w": [
+    "Refuse to send the records unless the bill is paid in full",
+    "Call the patient's family to explain the reason",
+    "Keep treating the patient with no end date"
+   ],
+   "qd": "Help transfer records and care to the new provider",
+   "qw": [
+    "Refuse to send the records unless the bill is paid in full",
+    "Call the patient's family to explain the reason",
+    "Keep treating the patient with no end date"
+   ],
+   "e": "AMA Opinion 1.1.5 says physicians should facilitate transfer of care, including records, when ending a relationship. This protects continuity of care.",
+   "u": "https://code-medical-ethics.ama-assn.org/ethics-opinions/terminating-patient-physician-relationship",
+   "s": "AMA Code of Medical Ethics: Opinion 1.1.5, Terminating a Patient-Physician Relationship"
+  }
+ ]
+}

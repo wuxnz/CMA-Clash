@@ -1,0 +1,645 @@
+{
+ "slug": "ccma-body-systems-care-study",
+ "cert": "ccma",
+ "title": "Vital Signs, Body Systems & Personal Care Study Guide",
+ "label": "CMA: Vital Signs, Body Systems & Personal Care",
+ "lede": "Vital sign ranges, pulse and blood pressure technique, common conditions, positioning, specimens, and nutrition.",
+ "categories": [
+  "Vital signs",
+  "Body systems and common conditions",
+  "Positioning and skin care",
+  "Specimens, catheters, and nutrition"
+ ],
+ "guide": [
+  {
+   "title": "Normal adult vital signs",
+   "summary": "Vital signs show how well the body's basic functions are working. Know the normal adult ranges so you can spot and report a value that falls outside them.",
+   "bullets": [
+    "Temperature: 97.7 to 99.1 degrees F (36.5 to 37.3 degrees C), average 98.6 degrees F.",
+    "Pulse: 60 to 100 beats per minute. Respirations: 12 to 18 breaths per minute.",
+    "Blood pressure: between 90/60 and 120/80 mm Hg."
+   ],
+   "url": "https://medlineplus.gov/ency/article/002341.htm",
+   "source": "MedlinePlus: Vital Signs"
+  },
+  {
+   "title": "Taking a pulse and blood pressure",
+   "summary": "Accurate readings depend on technique. A rested, seated patient with the arm at heart level gives the most reliable blood pressure, and counting the pulse for a full interval gives the most reliable rate.",
+   "bullets": [
+    "Radial pulse: index and middle fingers below the base of the thumb; do not use your thumb.",
+    "Count for a full minute, or 30 seconds times 2, or 15 seconds times 4.",
+    "Before BP: rest 5 minutes, no caffeine, tobacco, or eating within 30 minutes, legs uncrossed.",
+    "Cuff on the bare upper arm, lower edge about 1 inch above the elbow crease, arm at heart level."
+   ],
+   "url": "https://medlineplus.gov/ency/article/007490.htm",
+   "source": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "title": "Common conditions in older adults",
+   "summary": "Many chapter terms describe conditions you will see often in patient care. Know what each one affects.",
+   "bullets": [
+    "Osteoarthritis: cartilage breaks down; rheumatoid arthritis: the immune system attacks the joints.",
+    "Osteoporosis: bones become weak and break easily.",
+    "Aphasia: trouble with language, often after a stroke. Dysphagia: trouble swallowing.",
+    "Menopause: confirmed after 12 months in a row without a period; average age is about 52."
+   ],
+   "url": "https://www.niams.nih.gov/health-topics/osteoarthritis",
+   "source": "NIAMS: Osteoarthritis"
+  },
+  {
+   "title": "Positioning and preventing pressure injuries",
+   "summary": "Patients who cannot move on their own need regular position changes to protect their skin. Common positions also have specific uses for exams and breathing.",
+   "bullets": [
+    "Supine: lying flat on the back. Prone: lying face down.",
+    "Semi-Fowler: head raised 30 to 45 degrees. High Fowler: sitting up at about 90 degrees.",
+    "Change position at least every 2 hours in bed to prevent pressure sores over bony areas."
+   ],
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK513320/",
+   "source": "NCBI Bookshelf (StatPearls): Anatomy, Patient Positioning"
+  },
+  {
+   "title": "Specimens, catheters, and nutrition",
+   "summary": "Correct collection and care keep specimens accurate and patients safe from infection and fluid loss.",
+   "bullets": [
+    "Clean catch urine: clean the area, start voiding in the toilet, then collect midstream.",
+    "Indwelling catheter: keep the drainage bag below the bladder and wash hands before handling.",
+    "Total parenteral nutrition (TPN) gives nutrients through a vein, bypassing digestion.",
+    "Signs of dehydration: thirst, dry mouth, dark yellow urine, less urine, and dizziness."
+   ],
+   "url": "https://medlineplus.gov/ency/article/007487.htm",
+   "source": "MedlinePlus: Clean Catch Urine Sample"
+  }
+ ],
+ "cards": [
+  {
+   "t": "What is the normal resting pulse range for an adult?",
+   "d": "60 to 100 beats per minute",
+   "c": 0,
+   "w": [
+    "40 to 60 beats per minute",
+    "100 to 140 beats per minute",
+    "20 to 40 beats per minute"
+   ],
+   "qd": "60 to 100 beats per minute",
+   "qw": [
+    "40 to 60 beats per minute",
+    "100 to 140 beats per minute",
+    "20 to 40 beats per minute"
+   ],
+   "e": "MedlinePlus lists a normal resting heart rate of 60 to 100 beats per minute for adults. Well trained athletes may rest at 40 to 60.",
+   "u": "https://medlineplus.gov/ency/article/003399.htm",
+   "s": "MedlinePlus: Pulse"
+  },
+  {
+   "t": "What is the normal respiratory rate for an adult at rest?",
+   "d": "12 to 18 breaths per minute",
+   "c": 0,
+   "w": [
+    "4 to 8 breaths per minute",
+    "25 to 35 breaths per minute",
+    "40 to 50 breaths per minute"
+   ],
+   "qd": "12 to 18 breaths per minute",
+   "qw": [
+    "4 to 8 breaths per minute",
+    "25 to 35 breaths per minute",
+    "40 to 50 breaths per minute"
+   ],
+   "e": "MedlinePlus lists a normal adult respiratory rate of 12 to 18 breaths per minute at rest. Rates outside this range should be reported.",
+   "u": "https://medlineplus.gov/ency/article/002341.htm",
+   "s": "MedlinePlus: Vital Signs"
+  },
+  {
+   "t": "What is the average normal adult body temperature?",
+   "d": "98.6 degrees F (37 degrees C)",
+   "c": 0,
+   "w": [
+    "96.0 degrees F (35.6 degrees C)",
+    "100.4 degrees F (38 degrees C)",
+    "101.5 degrees F (38.6 degrees C)"
+   ],
+   "qd": "98.6 degrees F (37 degrees C)",
+   "qw": [
+    "96.0 degrees F (35.6 degrees C)",
+    "100.4 degrees F (38 degrees C)",
+    "101.5 degrees F (38.6 degrees C)"
+   ],
+   "e": "MedlinePlus gives an average normal temperature of 98.6 degrees F, with a normal range of 97.7 to 99.1 degrees F. Temperature varies through the day.",
+   "u": "https://medlineplus.gov/ency/article/002341.htm",
+   "s": "MedlinePlus: Vital Signs"
+  },
+  {
+   "t": "What blood pressure does MedlinePlus call normal for an adult?",
+   "d": "Systolic below 120 and diastolic below 80",
+   "c": 0,
+   "w": [
+    "Systolic below 160 and diastolic below 100",
+    "Systolic above 140 and diastolic above 90",
+    "Systolic below 80 and diastolic below 40"
+   ],
+   "qd": "Systolic below 120 and diastolic below 80",
+   "qw": [
+    "Systolic below 160 and diastolic below 100",
+    "Systolic above 140 and diastolic above 90",
+    "Systolic below 80 and diastolic below 40"
+   ],
+   "e": "MedlinePlus states the top number should be below 120 and the bottom number below 80. That is written as 120/80 mm Hg.",
+   "u": "https://medlineplus.gov/ency/article/007490.htm",
+   "s": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "t": "Which fingers should be used to take a radial pulse?",
+   "d": "The index and middle fingers",
+   "c": 0,
+   "w": [
+    "The thumb and index finger",
+    "The ring finger and little finger",
+    "The thumb by itself"
+   ],
+   "qd": "The index and middle fingers",
+   "qw": [
+    "The thumb and index finger",
+    "The ring finger and little finger",
+    "The thumb by itself"
+   ],
+   "e": "MedlinePlus describes placing the index and middle fingers below the base of the thumb on the opposite wrist. The thumb has its own pulse and can cause a false count.",
+   "u": "https://medlineplus.gov/ency/article/003399.htm",
+   "s": "MedlinePlus: Pulse"
+  },
+  {
+   "t": "Where is the radial pulse found?",
+   "d": "On the wrist, below the base of the thumb",
+   "c": 0,
+   "w": [
+    "On the side of the neck, beside the Adam's apple",
+    "Behind the knee in the back of the leg",
+    "On the top or inner side of the foot"
+   ],
+   "qd": "On the wrist, below the base of the thumb",
+   "qw": [
+    "On the side of the neck, beside the Adam's apple",
+    "Behind the knee in the back of the leg",
+    "On the top or inner side of the foot"
+   ],
+   "e": "The radial pulse is felt on the inner wrist below the base of the thumb. The carotid pulse is in the neck beside the Adam's apple.",
+   "u": "https://medlineplus.gov/ency/article/003399.htm",
+   "s": "MedlinePlus: Pulse"
+  },
+  {
+   "t": "If you count 18 pulse beats in 15 seconds, what is the heart rate?",
+   "d": "72 beats per minute",
+   "c": 0,
+   "w": [
+    "36 beats per minute",
+    "54 beats per minute",
+    "90 beats per minute"
+   ],
+   "qd": "72 beats per minute",
+   "qw": [
+    "36 beats per minute",
+    "54 beats per minute",
+    "90 beats per minute"
+   ],
+   "e": "MedlinePlus says a 15 second count can be multiplied by 4. Eighteen beats times 4 equals 72 beats per minute.",
+   "u": "https://medlineplus.gov/ency/article/003399.htm",
+   "s": "MedlinePlus: Pulse"
+  },
+  {
+   "t": "How long should a patient rest before a blood pressure reading?",
+   "d": "At least 5 minutes",
+   "c": 0,
+   "w": [
+    "At least 30 seconds",
+    "At least 1 hour",
+    "At least 4 hours"
+   ],
+   "qd": "At least 5 minutes",
+   "qw": [
+    "At least 30 seconds",
+    "At least 1 hour",
+    "At least 4 hours"
+   ],
+   "e": "MedlinePlus advises resting at least 5 minutes before measuring, and notes that 10 minutes is better. Recent activity can raise the reading.",
+   "u": "https://medlineplus.gov/ency/article/007490.htm",
+   "s": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "t": "Within what time before a blood pressure check should caffeine and tobacco be avoided?",
+   "d": "30 minutes",
+   "c": 0,
+   "w": [
+    "5 minutes",
+    "6 hours",
+    "24 full hours"
+   ],
+   "qd": "30 minutes",
+   "qw": [
+    "5 minutes",
+    "6 hours",
+    "24 full hours"
+   ],
+   "e": "MedlinePlus advises not measuring within 30 minutes of eating, having caffeine, or using tobacco. These can raise blood pressure temporarily.",
+   "u": "https://medlineplus.gov/ency/article/007490.htm",
+   "s": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "t": "Where should the blood pressure cuff be placed on the arm?",
+   "d": "On the bare upper arm, about 1 inch above the elbow crease",
+   "c": 0,
+   "w": [
+    "Over a rolled up shirt sleeve, just below the shoulder joint",
+    "On the forearm, about 2 inches below the elbow crease",
+    "Over the elbow joint, centered on the elbow crease"
+   ],
+   "qd": "On the bare upper arm, about 1 inch above the elbow crease",
+   "qw": [
+    "Over a rolled up shirt sleeve, just below the shoulder joint",
+    "On the forearm, about 2 inches below the elbow crease",
+    "Over the elbow joint, centered on the elbow crease"
+   ],
+   "e": "MedlinePlus says to wrap the cuff snugly on the bare upper arm with its lower edge about 1 inch above the elbow crease. The arm should be supported at heart level.",
+   "u": "https://medlineplus.gov/ency/article/007490.htm",
+   "s": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "t": "How should the patient's arm be positioned during a blood pressure reading?",
+   "d": "Supported at heart level",
+   "c": 0,
+   "w": [
+    "Raised above the head",
+    "Hanging down at the side",
+    "Resting on the patient's lap"
+   ],
+   "qd": "Supported at heart level",
+   "qw": [
+    "Raised above the head",
+    "Hanging down at the side",
+    "Resting on the patient's lap"
+   ],
+   "e": "MedlinePlus says the arm should be supported so it rests at heart level. A position above or below the heart changes the reading.",
+   "u": "https://medlineplus.gov/ency/article/007490.htm",
+   "s": "MedlinePlus: Blood Pressure Measurement"
+  },
+  {
+   "t": "Where is the carotid pulse checked?",
+   "d": "On the neck, beside the Adam's apple",
+   "c": 0,
+   "w": [
+    "On the wrist, below the base of the thumb",
+    "Behind the knee",
+    "On the top of the foot"
+   ],
+   "qd": "On the neck, beside the Adam's apple",
+   "qw": [
+    "On the wrist, below the base of the thumb",
+    "Behind the knee",
+    "On the top of the foot"
+   ],
+   "e": "MedlinePlus describes checking the neck pulse beside the Adam's apple. Check one side at a time, never both sides of the neck at once.",
+   "u": "https://medlineplus.gov/ency/article/003399.htm",
+   "s": "MedlinePlus: Pulse"
+  },
+  {
+   "t": "What happens in osteoarthritis?",
+   "d": "The cartilage in the joints breaks down",
+   "c": 1,
+   "w": [
+    "The immune system attacks the joint lining",
+    "Uric acid crystals form in the big toe",
+    "Bacteria infect the joint fluid"
+   ],
+   "qd": "The cartilage in the joints breaks down",
+   "qw": [
+    "The immune system attacks the joint lining",
+    "Uric acid crystals form in the big toe",
+    "Bacteria infect the joint fluid"
+   ],
+   "e": "NIAMS explains that in osteoarthritis the cartilage that cushions the ends of bones breaks down. This leads to pain, stiffness, and swelling.",
+   "u": "https://www.niams.nih.gov/health-topics/osteoarthritis",
+   "s": "NIAMS: Osteoarthritis"
+  },
+  {
+   "t": "What kind of disease is rheumatoid arthritis?",
+   "d": "An autoimmune disease that attacks the joints",
+   "c": 1,
+   "w": [
+    "A wear and tear disease of the joint cartilage",
+    "A bone infection caused by bacteria",
+    "A vitamin deficiency that softens bones"
+   ],
+   "qd": "An autoimmune disease that attacks the joints",
+   "qw": [
+    "A wear and tear disease of the joint cartilage",
+    "A bone infection caused by bacteria",
+    "A vitamin deficiency that softens bones"
+   ],
+   "e": "NIAMS describes rheumatoid arthritis as an autoimmune disease in which the immune system attacks the joint lining. It often affects the same joints on both sides of the body.",
+   "u": "https://www.niams.nih.gov/health-topics/rheumatoid-arthritis",
+   "s": "NIAMS: Rheumatoid Arthritis"
+  },
+  {
+   "t": "Which condition makes bones weak and more likely to break?",
+   "d": "Osteoporosis",
+   "c": 1,
+   "w": [
+    "Osteoarthritis",
+    "Gout",
+    "Bursitis"
+   ],
+   "qd": "Osteoporosis",
+   "qw": [
+    "Osteoarthritis",
+    "Gout",
+    "Bursitis"
+   ],
+   "e": "MedlinePlus describes osteoporosis as a disease that thins and weakens bones so they break easily. Hip, spine, and wrist fractures are common.",
+   "u": "https://medlineplus.gov/osteoporosis.html",
+   "s": "MedlinePlus: Osteoporosis"
+  },
+  {
+   "t": "What is aphasia?",
+   "d": "A disorder of language, often after a stroke",
+   "c": 1,
+   "w": [
+    "A disorder of swallowing food and drinking liquid",
+    "A loss of vision in one eye",
+    "A loss of balance when standing"
+   ],
+   "qd": "A disorder of language, often after a stroke",
+   "qw": [
+    "A disorder of swallowing food and drinking liquid",
+    "A loss of vision in one eye",
+    "A loss of balance when standing"
+   ],
+   "e": "NIDCD describes aphasia as a disorder that affects the ability to speak, understand, read, or write. It most often follows a stroke.",
+   "u": "https://www.nidcd.nih.gov/health/aphasia",
+   "s": "NIDCD: Aphasia"
+  },
+  {
+   "t": "What is dysphagia?",
+   "d": "Difficulty swallowing",
+   "c": 1,
+   "w": [
+    "Difficulty speaking",
+    "Difficulty hearing",
+    "Difficulty walking steadily"
+   ],
+   "qd": "Difficulty swallowing",
+   "qw": [
+    "Difficulty speaking",
+    "Difficulty hearing",
+    "Difficulty walking steadily"
+   ],
+   "e": "MedlinePlus describes dysphagia as a swallowing disorder. People with dysphagia may choke or have food or liquid enter the airway.",
+   "u": "https://medlineplus.gov/swallowingdisorders.html",
+   "s": "MedlinePlus: Swallowing Disorders"
+  },
+  {
+   "t": "When has a woman reached menopause?",
+   "d": "After 12 months in a row without a period",
+   "c": 1,
+   "w": [
+    "After her first missed period",
+    "After 3 months of irregular, heavy periods",
+    "After her first hot flash"
+   ],
+   "qd": "After 12 months in a row without a period",
+   "qw": [
+    "After her first missed period",
+    "After 3 months of irregular, heavy periods",
+    "After her first hot flash"
+   ],
+   "e": "NIA explains that menopause is confirmed after a woman has gone 12 months in a row without a period. The average age in the United States is about 52.",
+   "u": "https://www.nia.nih.gov/health/menopause/what-menopause",
+   "s": "NIA: What Is Menopause?"
+  },
+  {
+   "t": "What is the average age of menopause in the United States?",
+   "d": "About 52",
+   "c": 1,
+   "w": [
+    "About 35",
+    "About 42",
+    "About 65"
+   ],
+   "qd": "About 52",
+   "qw": [
+    "About 35",
+    "About 42",
+    "About 65"
+   ],
+   "e": "NIA lists the average age of menopause as about 52. The years leading up to it are called perimenopause.",
+   "u": "https://www.nia.nih.gov/health/menopause/what-menopause",
+   "s": "NIA: What Is Menopause?"
+  },
+  {
+   "t": "Why is dysphagia a safety concern during meals?",
+   "d": "Food or liquid may enter the airway",
+   "c": 1,
+   "w": [
+    "Food may taste too salty to the patient",
+    "The patient may eat too fast and gain weight",
+    "The patient may not like hospital food"
+   ],
+   "qd": "Food or liquid may enter the airway",
+   "qw": [
+    "Food may taste too salty to the patient",
+    "The patient may eat too fast and gain weight",
+    "The patient may not like hospital food"
+   ],
+   "e": "Swallowing problems can let food or liquid pass into the airway and lungs. MedlinePlus notes this can cause choking or pneumonia.",
+   "u": "https://medlineplus.gov/swallowingdisorders.html",
+   "s": "MedlinePlus: Swallowing Disorders"
+  },
+  {
+   "t": "What is the semi-Fowler position?",
+   "d": "Head of the bed raised 30 to 45 degrees",
+   "c": 2,
+   "w": [
+    "Lying flat on the back with no pillow at all",
+    "Lying face down with arms at the sides",
+    "Sitting straight up at 90 degrees"
+   ],
+   "qd": "Head of the bed raised 30 to 45 degrees",
+   "qw": [
+    "Lying flat on the back with no pillow at all",
+    "Lying face down with arms at the sides",
+    "Sitting straight up at 90 degrees"
+   ],
+   "e": "StatPearls describes semi-Fowler as the head raised 30 to 45 degrees. High Fowler raises the patient to about 90 degrees.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK513320/",
+   "s": "NCBI Bookshelf (StatPearls): Anatomy, Patient Positioning"
+  },
+  {
+   "t": "Which position has the patient lying face down?",
+   "d": "Prone position",
+   "c": 2,
+   "w": [
+    "Supine position",
+    "High Fowler position",
+    "Semi-Fowler position"
+   ],
+   "qd": "Prone position",
+   "qw": [
+    "Supine position",
+    "High Fowler position",
+    "Semi-Fowler position"
+   ],
+   "e": "In the prone position the patient lies on the abdomen, face down. Supine is the opposite, lying on the back.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK513320/",
+   "s": "NCBI Bookshelf (StatPearls): Anatomy, Patient Positioning"
+  },
+  {
+   "t": "Which position has the patient sitting upright at about 90 degrees?",
+   "d": "High Fowler",
+   "c": 2,
+   "w": [
+    "Semi-Fowler",
+    "Supine",
+    "Prone"
+   ],
+   "qd": "High Fowler",
+   "qw": [
+    "Semi-Fowler",
+    "Supine",
+    "Prone"
+   ],
+   "e": "StatPearls describes high Fowler as the patient sitting up at about 90 degrees. It can help patients who are short of breath.",
+   "u": "https://www.ncbi.nlm.nih.gov/books/NBK513320/",
+   "s": "NCBI Bookshelf (StatPearls): Anatomy, Patient Positioning"
+  },
+  {
+   "t": "How often should a bedbound patient be repositioned to prevent pressure sores?",
+   "d": "At least every 2 hours",
+   "c": 2,
+   "w": [
+    "Once every 12 hours",
+    "Once a day at bath time",
+    "Every 30 minutes around the clock"
+   ],
+   "qd": "At least every 2 hours",
+   "qw": [
+    "Once every 12 hours",
+    "Once a day at bath time",
+    "Every 30 minutes around the clock"
+   ],
+   "e": "MedlinePlus advises changing position at least every 2 hours in bed. Pressure over bony areas cuts off blood flow and damages skin.",
+   "u": "https://medlineplus.gov/pressuresores.html",
+   "s": "MedlinePlus: Pressure Sores"
+  },
+  {
+   "t": "Where do pressure sores most often form?",
+   "d": "Over bony areas like hips, heels, and tailbone",
+   "c": 2,
+   "w": [
+    "On the palms of the hands and on the fingertips",
+    "On the face and the front of the neck",
+    "On the inside of the upper arm"
+   ],
+   "qd": "Over bony areas like hips, heels, and tailbone",
+   "qw": [
+    "On the palms of the hands and on the fingertips",
+    "On the face and the front of the neck",
+    "On the inside of the upper arm"
+   ],
+   "e": "MedlinePlus notes pressure sores form where bones are close to the skin, such as the hips, heels, ankles, and tailbone. Pressure reduces blood flow there.",
+   "u": "https://medlineplus.gov/pressuresores.html",
+   "s": "MedlinePlus: Pressure Sores"
+  },
+  {
+   "t": "How is a clean catch urine sample collected?",
+   "d": "Clean the area, start voiding, then catch midstream",
+   "c": 3,
+   "w": [
+    "Collect the very first drops of urine into the cup right away",
+    "Collect urine from the toilet bowl afterward",
+    "Collect the last drops after voiding is done"
+   ],
+   "qd": "Clean the area, start voiding, then catch midstream",
+   "qw": [
+    "Collect the very first drops of urine into the cup right away",
+    "Collect urine from the toilet bowl afterward",
+    "Collect the last drops after voiding is done"
+   ],
+   "e": "MedlinePlus instructs cleaning the area, urinating a small amount into the toilet, then collecting the midstream sample. This reduces contamination from the skin.",
+   "u": "https://medlineplus.gov/ency/article/007487.htm",
+   "s": "MedlinePlus: Clean Catch Urine Sample"
+  },
+  {
+   "t": "Where should the drainage bag of an indwelling catheter be kept?",
+   "d": "Below the level of the bladder",
+   "c": 3,
+   "w": [
+    "Above the level of the bladder",
+    "On the bed next to the pillow",
+    "Clamped shut on the patient's lap"
+   ],
+   "qd": "Below the level of the bladder",
+   "qw": [
+    "Above the level of the bladder",
+    "On the bed next to the pillow",
+    "Clamped shut on the patient's lap"
+   ],
+   "e": "MedlinePlus advises keeping the drainage bag below the bladder so urine does not flow back. Backflow raises the risk of infection.",
+   "u": "https://medlineplus.gov/ency/patientinstructions/000140.htm",
+   "s": "MedlinePlus: Indwelling Catheter Care"
+  },
+  {
+   "t": "What should be done before touching a urinary catheter or drainage bag?",
+   "d": "Wash hands well",
+   "c": 3,
+   "w": [
+    "Shake the bag",
+    "Loosen the tube",
+    "Raise the bag"
+   ],
+   "qd": "Wash hands well",
+   "qw": [
+    "Shake the bag",
+    "Loosen the tube",
+    "Raise the bag"
+   ],
+   "e": "MedlinePlus advises washing hands before and after handling the catheter or bag. Clean hands lower the risk of a urinary tract infection.",
+   "u": "https://medlineplus.gov/ency/patientinstructions/000140.htm",
+   "s": "MedlinePlus: Indwelling Catheter Care"
+  },
+  {
+   "t": "What is total parenteral nutrition (TPN)?",
+   "d": "Nutrition given through a vein, bypassing digestion",
+   "c": 3,
+   "w": [
+    "Nutrition given through a feeding tube into the stomach",
+    "Food blended into liquid and taken by mouth",
+    "A diet plan of three meals a day"
+   ],
+   "qd": "Nutrition given through a vein, bypassing digestion",
+   "qw": [
+    "Nutrition given through a feeding tube into the stomach",
+    "Food blended into liquid and taken by mouth",
+    "A diet plan of three meals a day"
+   ],
+   "e": "MedlinePlus describes TPN as feeding through a vein that bypasses the digestive system. It is used when a person cannot get enough nutrition by eating.",
+   "u": "https://medlineplus.gov/ency/patientinstructions/000177.htm",
+   "s": "MedlinePlus: Total Parenteral Nutrition"
+  },
+  {
+   "t": "Which finding is a common sign of dehydration?",
+   "d": "Dark yellow urine and a dry mouth",
+   "c": 3,
+   "w": [
+    "Pale, clear urine and a moist mouth",
+    "Weight gain and swollen ankles",
+    "A slow heart rate and warm hands"
+   ],
+   "qd": "Dark yellow urine and a dry mouth",
+   "qw": [
+    "Pale, clear urine and a moist mouth",
+    "Weight gain and swollen ankles",
+    "A slow heart rate and warm hands"
+   ],
+   "e": "MedlinePlus lists thirst, dry mouth, dark yellow urine, and urinating less as signs of dehydration. Dizziness can also occur.",
+   "u": "https://medlineplus.gov/dehydration.html",
+   "s": "MedlinePlus: Dehydration"
+  }
+ ]
+}
