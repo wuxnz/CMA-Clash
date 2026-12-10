@@ -54,8 +54,9 @@ class RuntimeConfig:
     # Allow limited hints (never answers) while a live/battle question is open.
     live_hints_enabled: bool = True
     voice_enabled: bool = True
-    tts_voice: str = "Emily_v3.1"
-    voice_daily_user_limit: int = 150
+    tts_voice: str = "Ava_v3.1"
+    voice_daily_user_limit: int = 300
+    tts_daily_chars: int = 60_000
 
 
 # Fields an admin may change at runtime. Credentials and endpoints are deliberately absent.
@@ -89,6 +90,7 @@ def _from_settings() -> RuntimeConfig:
         voice_enabled=s.ai_voice_enabled,
         tts_voice=s.ai_tts_voice,
         voice_daily_user_limit=s.ai_voice_daily_user_limit,
+        tts_daily_chars=s.ai_tts_daily_chars,
     )
 
 

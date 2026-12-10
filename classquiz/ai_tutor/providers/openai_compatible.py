@@ -331,6 +331,63 @@ class OpenAICompatibleProvider(ChatProvider):
             return audio, str(data.get("mime_type") or "audio/L16;rate=24000"), data.get("usage") or {}
         return resp.content, ctype.split(";")[0] or "audio/mpeg", {}
 
+    async def speech_stream(
+        self, *, model: str, text: str, voice: str | None = None
+    ) -> AsyncIterator[tuple[bytes, str, dict[str, Any] | None]]:
+        """Streaming text to speech. Yields (audio bytes, mime type, usage-or-None) as audio arrives.
+
+        ZenMux streams Server-Sent Events (``speech.audio.delta`` with base64 PCM, then
+        ``speech.audio.done`` with usage). Servers that ignore ``stream`` and return a single JSON
+        body or raw audio are handled too, as one chunk.
+        """
+        import base64
+
+        if not self.is_configured():
+            raise ProviderError(f"AI provider '{self.name}' is not configured")
+        body: dict[str, Any] = {"model": model, "input": text, "stream": True}
+        if voice:
+            body["voice"] = voice
+        try:
+            async with self._client() as client:
+                async with client.stream(
+                    "POST", f"{self.base_url}/audio/speech", json=body, headers=self.headers()
+                ) as resp:
+                    if resp.status_code >= 400:
+                        raw = (await resp.aread()).decode("utf-8", "replace")
+                        self._raise_for_status(resp.status_code, raw)
+                    ctype = resp.headers.get("content-type", "")
+                    if "text/event-stream" not in ctype:
+                        data = await resp.aread()
+                        if "application/json" in ctype:
+                            parsed = json.loads(data)
+                            mime = str(parsed.get("mime_type") or "audio/L16;rate=24000")
+                            yield base64.b64decode(parsed.get("audio") or ""), mime, parsed.get("usage") or {}
+                        else:
+                            yield data, ctype.split(";")[0] or "audio/mpeg", {}
+                        return
+                    async for line in resp.aiter_lines():
+                        line = line.strip()
+                        if not line.startswith("data:"):
+                            continue
+                        payload = line[5:].strip()
+                        if payload == "[DONE]":
+                            break
+                        try:
+                            event = json.loads(payload)
+                        except ValueError:
+                            continue
+                        if event.get("error"):
+                            raise ProviderError(f"{self.name} speech stream error: {_error_message(payload)}")
+                        kind = event.get("type", "")
+                        if kind.endswith("audio.delta") and event.get("audio"):
+                            yield base64.b64decode(event["audio"]), str(
+                                event.get("mime_type") or "audio/L16;rate=24000"
+                            ), None
+                        elif kind.endswith("audio.done"):
+                            yield b"", "", event.get("usage") or {}
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            raise ProviderError(f"{self.name} speech failed: {exc.__class__.__name__}", retryable=True) from exc
+
     # -- catalog -----------------------------------------------------------------------
 
     async def list_models(self) -> list[dict[str, Any]]:

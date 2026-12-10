@@ -844,8 +844,8 @@ async def test_zenmux_audio_endpoints():
     assert result["text"] == "what is the order of draw"
     assert seen[-1][0] == "/api/v1/audio/transcriptions"
     assert seen[-1][1]["input_audio"] == {"data": "AAAA", "format": "webm"}
-    audio, mime, _ = await zen.speech(model="qwen/qwen-audio-3.1-tts-flash", text="Hi", voice="Emily_v3.1")
-    assert seen[-1][0] == "/api/v1/audio/speech" and seen[-1][1]["voice"] == "Emily_v3.1"
+    audio, mime, _ = await zen.speech(model="qwen/qwen-audio-3.1-tts-flash", text="Hi", voice="Ava_v3.1")
+    assert seen[-1][0] == "/api/v1/audio/speech" and seen[-1][1]["voice"] == "Ava_v3.1"
     assert len(audio) == 200 and mime.startswith("audio/L16")
 
 
@@ -884,7 +884,7 @@ def test_voice_api_transcribe_and_speak_owned_messages(client, llm, monkeypatch)
     assert audio.content[:4] == b"RIFF"
     spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
     assert "[S1]" not in spoken["input"] and spoken["model"] == "qwen/qwen-audio-3.1-tts-flash"
-    assert spoken["voice"] == "Emily_v3.1"
+    assert spoken["voice"] == "Ava_v3.1"
 
     _login(client, AI_EMAIL_2)
     assert client.post("/api/v1/clash/ai/voice/speech", json={"message_id": message_id}).status_code == 404
@@ -911,7 +911,7 @@ def test_tts_falls_back_to_default_voice_when_voice_is_rejected(client, llm, mon
     resp = client.post("/api/v1/clash/ai/voice/speech", json={"text": "Blood cultures are drawn first."})
     assert resp.status_code == 200 and resp.content[:4] == b"RIFF"
     voices = [r.get("voice") for r in llm.requests if r["_path"].endswith("/audio/speech")][-2:]
-    assert voices == ["Emily_v3.1", None]
+    assert voices == ["Ava_v3.1", None]
 
 
 # -- external references (real NCBI responses saved as fixtures) -----------------------------
@@ -993,3 +993,107 @@ async def test_medlineplus_parses_documented_xml(monkeypatch):
     assert sources[0].title == "Diabetes Medicines"
     assert sources[0].snippet == "Diabetes means your blood glucose is too high."
     assert sources[0].url == "https://medlineplus.gov/diabetesmedicines.html"
+
+
+# -- streaming speech and voice-aware replies -------------------------------------------------
+
+
+def _speech_sse(chunks: list[bytes], usage: dict | None = None) -> str:
+    import base64
+
+    events = [
+        {"type": "speech.audio.delta", "audio": base64.b64encode(c).decode(), "mime_type": "audio/L16;rate=24000"}
+        for c in chunks
+    ]
+    events.append({"type": "speech.audio.done", "usage": usage or {"input_tokens": 5, "output_tokens": 50}})
+    return "".join(f"data: {json.dumps(e)}\n\n" for e in events) + "data: [DONE]\n\n"
+
+
+def test_default_voice_is_american():
+    from classquiz.config import Settings
+
+    assert Settings.model_fields["ai_tts_voice"].default == "Ava_v3.1"
+
+
+def test_speak_streams_pcm_as_it_is_synthesized(client, llm, monkeypatch):
+    from classquiz.config import settings
+
+    _run(client, _clear_ai_redis)
+    monkeypatch.setattr(settings(), "ai_voice_provider", "zenmux")
+    _login(client, AI_EMAIL)
+
+    def handler(payload, n):
+        if payload["_path"].endswith("/audio/speech"):
+            assert payload["stream"] is True
+            # odd-sized chunks: the endpoint must keep 16-bit samples aligned
+            return httpx.Response(
+                200,
+                text=_speech_sse([b"\x01\x02\x03", b"\x04\x05\x06"]),
+                headers={"content-type": "text/event-stream"},
+            )
+        return llm.text("ok")
+
+    llm.handler = handler
+    resp = client.post("/api/v1/clash/ai/voice/speak", json={"text": "**Blood cultures** go first [S1]."})
+    assert resp.status_code == 200
+    assert resp.headers["x-audio-format"] == "pcm_s16le" and resp.headers["x-sample-rate"] == "24000"
+    assert resp.content == b"\x01\x02\x03\x04\x05\x06"
+    spoken = next(r for r in reversed(llm.requests) if r["_path"].endswith("/audio/speech"))
+    assert spoken["input"] == "Blood cultures go first." and spoken["voice"] == "Ava_v3.1"
+
+
+def test_speak_falls_back_to_default_voice_and_enforces_budget(client, llm, monkeypatch):
+    from classquiz.ai_tutor import config as ai_config
+    from classquiz.config import settings
+
+    _run(client, _clear_ai_redis)
+    monkeypatch.setattr(settings(), "ai_voice_provider", "zenmux")
+    _login(client, AI_EMAIL)
+
+    def handler(payload, n):
+        if payload["_path"].endswith("/audio/speech"):
+            if payload.get("voice"):
+                return httpx.Response(400, json={"error": {"message": "invalid voice"}})
+            return httpx.Response(200, text=_speech_sse([b"\x00\x00"]), headers={"content-type": "text/event-stream"})
+        return llm.text("ok")
+
+    llm.handler = handler
+    ok = client.post("/api/v1/clash/ai/voice/speak", json={"text": "Hello there."})
+    assert ok.status_code == 200 and ok.content == b"\x00\x00"
+    monkeypatch.setattr(settings(), "ai_tts_daily_chars", 20)
+    ai_config._cache = None
+    over = client.post("/api/v1/clash/ai/voice/speak", json={"text": "This sentence is longer than the budget."})
+    assert over.status_code == 429 and over.json()["detail"]["code"] == "ai_voice_limit"
+
+
+def test_voice_flag_shapes_the_prompt_and_capabilities_are_always_described(client, llm):
+    _run(client, _clear_ai_redis)
+    _login(client, AI_EMAIL)
+    conv = client.post("/api/v1/clash/ai/conversations", json={}).json()
+    llm.handler = lambda p, n: llm.text("Blood cultures come first.")
+    client.post(
+        f"/api/v1/clash/ai/conversations/{conv['id']}/messages",
+        json={"content": "what goes first", "stream": False, "voice": True},
+    )
+    voice_prompt = llm.all_prompt_text()
+    assert "your reply is spoken aloud" in voice_prompt
+    assert "Never say you cannot speak, read aloud" in voice_prompt
+    assert llm.requests[-1]["max_tokens"] <= 900
+    client.post(f"/api/v1/clash/ai/conversations/{conv['id']}/messages", json={"content": "and then?", "stream": False})
+    typed_prompt = llm.all_prompt_text()
+    assert "your reply is spoken aloud" not in typed_prompt
+    assert "Never say you cannot speak, read aloud" in typed_prompt
+
+
+def test_spoken_turns_may_repeat_but_typed_duplicates_are_rejected(client, llm):
+    _run(client, _clear_ai_redis)
+    _login(client, AI_EMAIL)
+    conv = client.post("/api/v1/clash/ai/conversations", json={}).json()
+    llm.handler = lambda p, n: llm.text("Blood cultures come first.")
+    url = f"/api/v1/clash/ai/conversations/{conv['id']}/messages"
+    for _ in range(2):
+        spoken = client.post(url, json={"content": "say that again", "stream": False, "voice": True})
+        assert spoken.status_code == 200
+    assert client.post(url, json={"content": "what goes first", "stream": False}).status_code == 200
+    typed_again = client.post(url, json={"content": "what goes first", "stream": False})
+    assert typed_again.status_code == 409

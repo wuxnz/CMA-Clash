@@ -150,11 +150,13 @@ class Settings(BaseSettings):
     ai_voice_provider: str = "zenmux"
     ai_stt_model: str = "qwen/qwen3-asr-flash"
     ai_tts_model: str = "qwen/qwen-audio-3.1-tts-flash"
-    # Qwen-Audio system voice (case-sensitive). If ZenMux rejects it, the model's default voice is used.
-    ai_tts_voice: str = "Emily_v3.1"
+    # Qwen-Audio system voice (case-sensitive). American English options include Ava_v3.1, Abby_v3.1,
+    # Brian_v3.1 and David_v3.1. If ZenMux rejects it, the model's default voice is used.
+    ai_tts_voice: str = "Ava_v3.1"
     ai_voice_max_seconds: int = 60
     ai_tts_max_chars: int = 2500
-    ai_voice_daily_user_limit: int = 150
+    ai_voice_daily_user_limit: int = 300  # speech-to-text requests per user per day
+    ai_tts_daily_chars: int = 60_000  # spoken characters per user per day (about an hour of speech)
     # XP for completed AI practice sessions (off by default so AI practice cannot move leaderboards).
     ai_practice_xp_enabled: bool = False
     ai_practice_xp_per_session: int = 20

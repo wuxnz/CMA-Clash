@@ -86,3 +86,7 @@ def action_instruction(action: str | None, protected: bool) -> str | None:
     if label is None:
         return None
     return render("quiz_explanation", action=label)
+
+
+def voice_prompt() -> str:
+    return load("voice")

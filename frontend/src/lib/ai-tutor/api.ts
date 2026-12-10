@@ -368,7 +368,7 @@ async function streamPost(
 
 export function sendMessage(
 	conversationId: string,
-	body: { content: string; action?: ExplanationAction; mode?: TutorMode },
+	body: { content: string; action?: ExplanationAction; mode?: TutorMode; voice?: boolean },
 	handlers: StreamHandlers,
 	signal?: AbortSignal
 ) {

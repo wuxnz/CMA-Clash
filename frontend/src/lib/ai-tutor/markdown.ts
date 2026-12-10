@@ -5,7 +5,8 @@
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 
-const MARKER = /\[(S\d{1,2}(?:\s*,\s*S\d{1,2})*)\]/g;
+// Leading whitespace is consumed so the marker sits right after the word (and leaves no gap when hidden).
+const MARKER = /\s*\[(S\d{1,2}(?:\s*,\s*S\d{1,2})*)\]/g;
 
 /**
  * Render tutor Markdown to sanitized HTML. Citation markers like [S1] become small

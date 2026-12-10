@@ -132,3 +132,28 @@ async def count_voice_request(user_id: uuid.UUID, cfg: RuntimeConfig) -> None:
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail={"code": "ai_voice_limit", "message": "You've reached today's voice limit. You can keep typing."},
         )
+
+
+async def reserve_tts_chars(user_id: uuid.UUID, cfg: RuntimeConfig, chars: int) -> None:
+    """Spoken-character budget per user per day (speech is synthesized in short chunks, so requests aren't counted)."""
+    from datetime import date
+
+    key = f"ai_tutor:usage:{user_id}:{date.today().isoformat()}:tts_chars"
+    total = await redis.incrby(key, chars)
+    if total == chars:
+        await redis.expire(key, 2 * 86400)
+    if cfg.tts_daily_chars and total > cfg.tts_daily_chars:
+        await redis.decrby(key, chars)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail={"code": "ai_voice_limit", "message": "You've reached today's voice limit. You can keep typing."},
+        )
+
+
+def pcm_rate(mime_type: str) -> int:
+    mime = (mime_type or "").lower()
+    for part in mime.split(";")[1:]:
+        key, _, value = part.strip().partition("=")
+        if key == "rate" and value.isdigit():
+            return int(value)
+    return 24000
