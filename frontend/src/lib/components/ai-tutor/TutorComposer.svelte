@@ -117,11 +117,11 @@ SPDX-License-Identifier: MPL-2.0
 		{#if canTalk}
 			<button
 				type="button"
-				class="{iconBtn} text-ink-muted hover:text-ink"
-				aria-label="Talk with the tutor"
-				title="Talk with the tutor"
+				class="inline-flex items-center gap-1.5 h-9 px-3 shrink-0 text-sm text-primary border border-primary/40 hover:bg-primary-soft transition disabled:opacity-40"
+				aria-label="Start a voice conversation"
+				title="Start a voice conversation"
 				disabled={busy || dictating}
-				onclick={onTalk}><AudioLines size={18} /></button
+				onclick={onTalk}><AudioLines size={16} /> Talk</button
 			>
 		{/if}
 		{#if busy}

@@ -45,10 +45,13 @@ class MessageIn(BaseModel):
     action: ExplanationAction | None = None
     mode: TutoringMode | None = None
     stream: bool = True
+    # True when the student is in voice conversation and the reply will be spoken aloud.
+    voice: bool = False
 
 
 class RegenerateIn(BaseModel):
     stream: bool = True
+    voice: bool = False
 
 
 class FeedbackIn(BaseModel):

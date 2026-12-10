@@ -8,7 +8,7 @@ SPDX-License-Identifier: MPL-2.0
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import type { Pathname } from '$app/types';
-	import { History, SquarePen } from '@lucide/svelte';
+	import { AudioLines, History, SquarePen } from '@lucide/svelte';
 	import {
 		tutorApi,
 		sendMessage,
@@ -25,10 +25,14 @@ SPDX-License-Identifier: MPL-2.0
 	} from '$lib/ai-tutor/api';
 	import {
 		detectVoiceSupport,
-		listen,
-		Speaker,
+		dictate,
+		MicSession,
+		PcmPlayer,
+		recognizeOnce,
+		speakableText,
+		StreamingSpeech,
+		transcribe,
 		VoiceError,
-		type ListenSession,
 		type VoicePhase,
 		type VoiceSupport
 	} from '$lib/ai-tutor/voice';
@@ -83,16 +87,25 @@ SPDX-License-Identifier: MPL-2.0
 
 	// Voice
 	let voice = $state<VoiceSupport>({ input: false, output: false, server: false });
-	let speaker: Speaker | null = null;
+	let player: PcmPlayer | null = null;
+	let readAloud: StreamingSpeech | null = null;
 	let speakingId = $state<string | null>(null);
 	let dictating = $state(false);
-	let dictation: ListenSession | null = null;
+	let dictation: { stop: () => void; cancel: () => void } | null = null;
+	// Voice conversation
 	let voiceOn = $state(false);
 	let voicePhase = $state<VoicePhase>('idle');
 	let voiceLevel = $state(0);
 	let voiceHeard = $state('');
+	let voiceReply = $state('');
+	let voiceMuted = $state(false);
 	let voiceError = $state<string | null>(null);
-	let voiceSession: ListenSession | null = null;
+	let mic: MicSession | null = null;
+	let replySpeech: StreamingSpeech | null = null;
+	let browserTurn: { stop: () => void; cancel: () => void } | null = null;
+	let stopBargeIn: (() => void) | null = null;
+	let interrupted = false;
+	const bargeInSupported = $derived(voice.server);
 
 	const busy = $derived(streamingId !== null);
 	const context = $derived<ContextSummary | null>(active?.context ?? null);
@@ -199,7 +212,8 @@ SPDX-License-Identifier: MPL-2.0
 	function streamInto(
 		placeholderId: string,
 		localUserId: string | null,
-		run: (_h: StreamHandlers, _s: AbortSignal) => Promise<void>
+		run: (_h: StreamHandlers, _s: AbortSignal) => Promise<void>,
+		onDelta?: (_text: string) => void
 	): Promise<Message | null> {
 		return new Promise((resolveMessage) => {
 			const find = () => messages.findIndex((m) => m.id === placeholderId);
@@ -221,6 +235,7 @@ SPDX-License-Identifier: MPL-2.0
 					statusLabel = null;
 					const idx = find();
 					if (idx >= 0) messages[idx].content += text;
+					onDelta?.(text);
 					void scrollToEnd();
 				},
 				onReplace: (text) => {
@@ -248,7 +263,11 @@ SPDX-License-Identifier: MPL-2.0
 		});
 	}
 
-	async function send(text: string, action?: ExplanationAction): Promise<Message | null> {
+	async function send(
+		text: string,
+		action?: ExplanationAction,
+		opts: { voice?: boolean; onDelta?: (_text: string) => void } = {}
+	): Promise<Message | null> {
 		if (busy) return null;
 		error = null;
 		const conv = await ensureConversation();
@@ -264,8 +283,12 @@ SPDX-License-Identifier: MPL-2.0
 		});
 		const ph = placeholder();
 		await scrollToEnd();
-		return streamInto(ph.id, localUserId, (h, s) =>
-			sendMessage(conv.id, { content: text, action, mode }, h, s)
+		return streamInto(
+			ph.id,
+			localUserId,
+			(h, s) =>
+				sendMessage(conv.id, { content: text, action, mode, voice: opts.voice }, h, s),
+			opts.onDelta
 		);
 	}
 
@@ -333,19 +356,27 @@ SPDX-License-Identifier: MPL-2.0
 
 	// -- read aloud -------------------------------------------------------------------------
 
+	function ensurePlayer(): PcmPlayer | null {
+		if (!voice.server || typeof AudioContext === 'undefined') return null;
+		player ??= new PcmPlayer();
+		player.resume(); // called from a click, which unlocks audio on mobile
+		return player;
+	}
+
 	async function speak(m: Message) {
-		if (!speaker) return;
 		if (speakingId === m.id) {
-			speaker.stop();
-			speakingId = null;
+			readAloud?.stop();
 			return;
 		}
-		speaker.unlock();
+		readAloud?.stop();
+		const speech = new StreamingSpeech(voice, ensurePlayer());
+		readAloud = speech;
 		speakingId = m.id;
-		try {
-			await speaker.speak(m.id, m.content);
-		} finally {
-			if (speakingId === m.id) speakingId = null;
+		speech.speakAll(m.content);
+		await speech.finished;
+		if (readAloud === speech) {
+			readAloud = null;
+			speakingId = null;
 		}
 	}
 
@@ -359,12 +390,13 @@ SPDX-License-Identifier: MPL-2.0
 		error = null;
 		const before = composerText.trim();
 		dictating = true;
-		dictation = listen(voice, {
-			maxSeconds: 60,
-			onInterim: (t) => (composerText = [before, t].filter(Boolean).join(' '))
-		});
+		const session = dictate(
+			voice,
+			(t) => (composerText = [before, t].filter(Boolean).join(' '))
+		);
+		dictation = session;
 		try {
-			const text = await dictation.result;
+			const text = await session.result;
 			composerText = [before, text].filter(Boolean).join(' ');
 		} catch (e) {
 			error = e instanceof VoiceError ? e.message : 'Voice input failed.';
@@ -374,68 +406,142 @@ SPDX-License-Identifier: MPL-2.0
 		}
 	}
 
-	// -- hands-free conversation -------------------------------------------------------------
+	// -- voice conversation ------------------------------------------------------------------
 
-	function startVoice() {
-		speaker?.unlock();
-		voiceOn = true;
+	async function startVoice() {
+		if (voiceOn) return;
+		readAloud?.stop();
+		ensurePlayer();
 		voiceError = null;
-		void voiceLoop();
+		voiceHeard = '';
+		voiceReply = '';
+		voiceMuted = false;
+		voiceOn = true;
+		voicePhase = 'idle';
+		if (voice.server) {
+			try {
+				mic = await MicSession.open();
+			} catch (e) {
+				voiceError = e instanceof VoiceError ? e.message : 'Could not open the microphone.';
+				return;
+			}
+		}
+		if (voiceOn) void voiceTurn();
 	}
 
-	async function voiceLoop() {
-		while (voiceOn) {
-			voiceHeard = '';
+	/** Listen for one student turn. Resolves with the transcript ('' if nothing was said). */
+	async function listenTurn(): Promise<string> {
+		voiceHeard = '';
+		voiceReply = '';
+		if (mic) {
+			voicePhase = 'listening';
+			const captured = await mic.capture({ onLevel: (l) => (voiceLevel = l) });
+			if (!captured || !voiceOn) return '';
+			voicePhase = 'transcribing';
+			return transcribe(captured.blob, captured.format);
+		}
+		voicePhase = 'listening';
+		const turn = recognizeOnce({ onInterim: (t) => (voiceHeard = t) });
+		browserTurn = turn;
+		try {
+			return await turn.result;
+		} finally {
+			browserTurn = null;
+		}
+	}
+
+	async function voiceTurn() {
+		while (voiceOn && !voiceMuted) {
 			voiceError = null;
-			voiceSession = listen(voice, {
-				autoStop: true,
-				maxSeconds: 60,
-				onLevel: (l) => (voiceLevel = l),
-				onInterim: (t) => (voiceHeard = t),
-				onPhase: (p) => (voicePhase = p)
-			});
-			let text = '';
+			let heard = '';
 			try {
-				text = (await voiceSession.result).trim();
+				heard = await listenTurn();
 			} catch (e) {
 				voiceError = e instanceof VoiceError ? e.message : 'Voice input failed.';
 				voicePhase = 'idle';
 				return;
-			} finally {
-				voiceSession = null;
 			}
-			if (!voiceOn) return;
-			if (!text) {
-				voicePhase = 'idle'; // wait for a tap to listen again
+			if (!voiceOn || voiceMuted) return;
+			if (!heard.trim()) {
+				voicePhase = 'idle'; // nothing said: wait for a tap rather than listening forever
 				return;
 			}
-			voiceHeard = text;
+			voiceHeard = heard;
+			voiceReply = '';
 			voicePhase = 'thinking';
-			const reply = await send(text);
-			if (!voiceOn || !reply) {
-				voicePhase = 'idle';
-				return;
-			}
-			voicePhase = 'speaking';
-			speakingId = reply.id;
-			await speaker?.speak(reply.id, reply.content);
-			speakingId = null;
+			interrupted = false;
+			const speech = new StreamingSpeech(voice, player, {
+				onStart: () => {
+					if (voiceOn && !interrupted) voicePhase = 'speaking';
+				}
+			});
+			replySpeech = speech;
+			// Talking over the tutor interrupts it (needs the open mic of server voice).
+			stopBargeIn = mic ? mic.watchForBargeIn(() => interrupt()) : null;
+			await send(heard, undefined, {
+				voice: true,
+				onDelta: (d) => {
+					voiceReply += d;
+					speech.push(d);
+				}
+			});
+			speech.end();
+			await speech.finished;
+			stopBargeIn?.();
+			stopBargeIn = null;
+			replySpeech = null;
+		}
+		if (voiceMuted) voicePhase = 'idle';
+	}
+
+	/** Stop the tutor mid-reply (barge-in or tap) and go straight back to listening. */
+	function interrupt() {
+		interrupted = true;
+		replySpeech?.stop();
+		stopBargeIn?.();
+		stopBargeIn = null;
+		if (busy && active) {
+			void tutorApi.cancel(active.id).catch(() => {});
+			controller?.abort();
+			const m = messages.find((x) => x.id === streamingId);
+			if (m) m.status = 'cancelled';
+			finish();
 		}
 	}
 
 	function tapVoice() {
-		if (voicePhase === 'listening') voiceSession?.stop();
-		else if (voicePhase === 'speaking') speaker?.stop();
-		else if (voicePhase === 'idle') void voiceLoop();
+		if (voicePhase === 'listening') {
+			mic ? mic.finish() : browserTurn?.stop();
+		} else if (voicePhase === 'speaking' || voicePhase === 'thinking') {
+			interrupt();
+		} else if (voicePhase === 'idle') {
+			voiceMuted = false;
+			void voiceTurn();
+		}
+	}
+
+	function toggleMute() {
+		voiceMuted = !voiceMuted;
+		if (voiceMuted) {
+			mic?.cancel();
+			browserTurn?.cancel();
+		} else if (voicePhase === 'idle') {
+			void voiceTurn();
+		}
 	}
 
 	function endVoice() {
 		voiceOn = false;
-		voiceSession?.cancel();
-		speaker?.stop();
-		speakingId = null;
+		interrupt();
+		mic?.close();
+		mic = null;
+		browserTurn?.cancel();
 		voicePhase = 'idle';
 		voiceLevel = 0;
+	}
+
+	function onKeydown(e: KeyboardEvent) {
+		if (voiceOn && e.key === 'Escape') endVoice();
 	}
 
 	onMount(async () => {
@@ -445,9 +551,9 @@ SPDX-License-Identifier: MPL-2.0
 			loadError = 'The AI tutor could not be reached.';
 			return;
 		}
-		voice = detectVoiceSupport(Boolean(status.voice?.enabled && status.voice?.server));
-		if (!status.voice?.enabled) voice = { input: false, output: false, server: false };
-		speaker = new Speaker(voice);
+		voice = status.voice?.enabled
+			? detectVoiceSupport(Boolean(status.voice?.server))
+			: { input: false, output: false, server: false };
 		if (!status.enabled || !status.signed_in) return;
 		void refreshList();
 		if (initialConversationId) {
@@ -467,9 +573,13 @@ SPDX-License-Identifier: MPL-2.0
 	onDestroy(() => {
 		controller?.abort();
 		endVoice();
+		readAloud?.stop();
 		dictation?.cancel();
+		void player?.ctx.close();
 	});
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 {#if loadError}
 	<p class="text-ink-muted p-6">{loadError}</p>
@@ -528,9 +638,17 @@ SPDX-License-Identifier: MPL-2.0
 								{contextLabel
 									? `Ask anything about ${contextLabel}.`
 									: 'Ask a question, explain a mistake, or quiz yourself.'}
-								{#if voice.input}Type or tap the mic to talk.{/if}
 							</p>
 						</div>
+						{#if voice.input && voice.output}
+							<button
+								type="button"
+								class="btn btn-secondary btn-sm w-auto gap-2"
+								onclick={startVoice}
+							>
+								<AudioLines size={16} /> Start a voice conversation
+							</button>
+						{/if}
 						<SuggestedQuestions {suggestions} disabled={busy} onPick={(s) => send(s)} />
 						<a
 							href={resolve('/tutor/practice')}
@@ -568,8 +686,12 @@ SPDX-License-Identifier: MPL-2.0
 					phase={voicePhase}
 					level={voiceLevel}
 					heard={voiceHeard}
+					reply={speakableText(voiceReply, false)}
+					muted={voiceMuted}
+					canBargeIn={bargeInSupported}
 					error={voiceError}
 					onTap={tapVoice}
+					onToggleMute={toggleMute}
 					onEnd={endVoice}
 				/>
 			{:else}

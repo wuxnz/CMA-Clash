@@ -13,7 +13,7 @@ SPDX-License-Identifier: MPL-2.0
 	}
 
 	let { citations, idPrefix }: Props = $props();
-	let open = $state(false);
+	let expanded = $state(false);
 
 	const TYPE_LABELS: Record<string, string> = {
 		question_explanation: 'CMA Clash explanation',
@@ -23,24 +23,20 @@ SPDX-License-Identifier: MPL-2.0
 		knowledge: 'Study document',
 		external: 'External reference'
 	};
+	const VISIBLE = 3;
+	const shown = $derived(expanded ? citations : citations.slice(0, VISIBLE));
 </script>
 
 {#if citations.length}
-	<div class="mt-2">
-		<button
-			type="button"
-			class="text-xs text-ink-subtle hover:text-ink underline-offset-4 hover:underline"
-			aria-expanded={open}
-			onclick={() => (open = !open)}
-		>
-			{citations.length}
-			{citations.length === 1 ? 'source' : 'sources'}
-		</button>
-		{#if open}
-			<ol class="mt-2 space-y-1.5 text-sm border-l border-line pl-3">
-				{#each citations as c (c.marker)}
-					<li id="{idPrefix}-{c.marker}" class="scroll-mt-24">
-						<span class="font-mono text-xs text-primary mr-1">{c.marker.slice(1)}</span>
+	<div class="mt-3 border-t border-line pt-2">
+		<p class="text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-1">Sources</p>
+		<ol class="space-y-1 text-sm">
+			{#each shown as c (c.marker)}
+				<li id="{idPrefix}-{c.marker}" class="scroll-mt-24 flex gap-2 min-w-0">
+					<span class="font-mono text-xs text-primary mt-0.5 shrink-0"
+						>{c.marker.slice(1)}</span
+					>
+					<span class="min-w-0">
 						{#if c.url}
 							<!-- External source URL from a retrieved record, not an app route. -->
 							<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -48,7 +44,7 @@ SPDX-License-Identifier: MPL-2.0
 								href={c.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-ink underline underline-offset-4 hover:text-primary break-words"
+								class="text-ink underline underline-offset-4 decoration-line hover:text-primary hover:decoration-primary break-words"
 								>{c.title}</a
 							>
 							<!-- eslint-enable svelte/no-navigation-without-resolve -->
@@ -58,9 +54,19 @@ SPDX-License-Identifier: MPL-2.0
 						<span class="text-xs text-ink-subtle">
 							· {TYPE_LABELS[c.source_type] ?? c.source_type}</span
 						>
-					</li>
-				{/each}
-			</ol>
+					</span>
+				</li>
+			{/each}
+		</ol>
+		{#if citations.length > VISIBLE}
+			<button
+				type="button"
+				class="mt-1 text-xs text-ink-subtle hover:text-ink"
+				aria-expanded={expanded}
+				onclick={() => (expanded = !expanded)}
+			>
+				{expanded ? 'Show fewer' : `Show ${citations.length - VISIBLE} more`}
+			</button>
 		{/if}
 	</div>
 {/if}

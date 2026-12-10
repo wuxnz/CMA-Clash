@@ -13,7 +13,7 @@ import uuid
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from classquiz.ai_tutor.api.deps import require_enabled
@@ -23,6 +23,8 @@ from classquiz.ai_tutor.services.usage_tracker import check_limits, record_usage
 from classquiz.ai_tutor.services.voice import (
     count_voice_request,
     max_audio_bytes,
+    pcm_rate,
+    reserve_tts_chars,
     server_voice_available,
     speakable_text,
     to_wav,
@@ -40,6 +42,12 @@ class TranscribeIn(BaseModel):
     audio: str = Field(min_length=16, description="Base64 audio without a data: prefix")
     format: Literal["webm", "ogg", "m4a", "mp3", "wav", "aac", "flac"] = "webm"
     language: str | None = Field(default="en", max_length=8)
+
+
+class SpeakIn(BaseModel):
+    """One short chunk of a reply, spoken while the rest is still being written."""
+
+    text: str = Field(min_length=1, max_length=1200)
 
 
 class SpeechIn(BaseModel):
@@ -177,3 +185,99 @@ async def speech(body: SpeechIn, user: User = Depends(get_current_user), cfg: Ru
     )
     data, media_type = to_wav(audio, mime)
     return Response(content=data, media_type=media_type, headers={"Cache-Control": "private, max-age=3600"})
+
+
+@router.post("/voice/speak")
+async def speak_stream(
+    body: SpeakIn, user: User = Depends(get_current_user), cfg: RuntimeConfig = Depends(require_enabled)
+):
+    """Stream raw speech audio for a text chunk as it is synthesized.
+
+    Responds with 16-bit little-endian mono PCM (`X-Audio-Format: pcm_s16le`, `X-Sample-Rate`). The first
+    audio is fetched before responding, so provider errors still return a proper status code.
+    """
+    provider = voice_provider() if cfg.voice_enabled else None
+    if provider is None:
+        raise _unavailable()
+    s = get_settings()
+    text = speakable_text(body.text, s.ai_tts_max_chars)
+    if not text:
+        return Response(status_code=204)
+    await check_limits(user.id, cfg, counts_as_message=False)
+    await reserve_tts_chars(user.id, cfg, len(text))
+    started = time.monotonic()
+
+    async def open_stream(voice: str | None):
+        stream = provider.speech_stream(model=s.ai_tts_model, text=text, voice=voice)
+        first = await stream.__anext__()
+        return stream, first
+
+    try:
+        try:
+            stream, first = await open_stream(cfg.tts_voice or None)
+        except ProviderError as exc:
+            if exc.status != 400 or not cfg.tts_voice:
+                raise
+            stream, first = await open_stream(None)  # unknown voice id: use the model's default voice
+    except (ProviderError, StopAsyncIteration) as exc:
+        await record_usage(
+            user_id=user.id,
+            provider=provider.name,
+            model=s.ai_tts_model,
+            usage=Usage(),
+            purpose="tts",
+            latency_ms=int((time.monotonic() - started) * 1000),
+            status_text="error",
+            error=str(exc),
+        )
+        raise HTTPException(
+            status_code=503, detail={"code": "voice_failed", "message": "Couldn't generate speech right now."}
+        )
+    first_ms = int((time.monotonic() - started) * 1000)
+    rate = pcm_rate(first[1])
+
+    async def body_iter():
+        usage_raw: dict = {}
+        status_text, error = "ok", None
+        carry = b""  # keep samples aligned to 2 bytes across chunks
+        try:
+            chunk = first
+            while True:
+                audio, _mime, usage = chunk
+                if usage:
+                    usage_raw = usage
+                if audio:
+                    data = carry + audio
+                    cut = len(data) - (len(data) % 2)
+                    carry = data[cut:]
+                    if cut:
+                        yield data[:cut]
+                try:
+                    chunk = await stream.__anext__()
+                except StopAsyncIteration:
+                    break
+        except ProviderError as exc:
+            status_text, error = "error", str(exc)
+        finally:
+            await record_usage(
+                user_id=user.id,
+                provider=provider.name,
+                model=s.ai_tts_model,
+                usage=_usage(usage_raw),
+                purpose="tts",
+                latency_ms=int((time.monotonic() - started) * 1000),
+                first_token_ms=first_ms,
+                status_text=status_text,
+                error=error,
+            )
+
+    return StreamingResponse(
+        body_iter(),
+        media_type="application/octet-stream",
+        headers={
+            "X-Audio-Format": "pcm_s16le",
+            "X-Sample-Rate": str(rate),
+            "Cache-Control": "no-store",
+            "X-Accel-Buffering": "no",
+        },
+    )

@@ -136,8 +136,11 @@ def _build_messages(
     history: list[ChatMessage],
     source_set: SourceSet,
     user_text: str,
+    voice: bool = False,
 ) -> list[ChatMessage]:
     system = [prompt_manager.system_prompt(complexity), prompt_manager.mode_prompt(mode)]
+    if voice:
+        system.append(prompt_manager.voice_prompt())
     instruction = prompt_manager.action_instruction(action, ctx.protected)
     if instruction:
         system.append(instruction)
@@ -182,6 +185,7 @@ async def run_turn(
     action: str | None = None,
     mode: str | None = None,
     regenerate: bool = False,
+    voice: bool = False,
     is_disconnected: DisconnectCheck | None = None,
 ) -> AsyncIterator[dict[str, Any]]:
     started = time.monotonic()
@@ -241,6 +245,7 @@ async def run_turn(
         history=history_for_prompt(conversation, history_rows),
         source_set=source_set,
         user_text=user_text,
+        voice=voice,
     )
 
     tool_ctx = ToolContext(
@@ -265,7 +270,9 @@ async def run_turn(
                 messages=messages,
                 model=routes[0].model,
                 temperature=cfg.temperature,
-                max_output_tokens=600 if ctx.protected else cfg.max_output_tokens,
+                max_output_tokens=(
+                    600 if ctx.protected else (min(900, cfg.max_output_tokens) if voice else cfg.max_output_tokens)
+                ),
                 tools=[spec.openai_schema() for spec in tools.values()] if use_tools else None,
                 session_id=str(conversation.id),
                 user_ref=uuid.uuid5(uuid.NAMESPACE_URL, f"cmaclash:{user.id}").hex[:16],
@@ -343,6 +350,7 @@ async def run_turn(
         meta={
             "action": action,
             "mode": mode,
+            "voice": voice,
             "protected": ctx.protected,
             "tools": tool_ctx.audit,
             "retrieval": {

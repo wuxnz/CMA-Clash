@@ -31,7 +31,7 @@ ZenMux is the default provider for chat, voice input and voice output, so one ke
    | Chat (primary) | `deepseek/deepseek-v4.1-flash` |
    | Chat (fallback) | `z-ai/glm-5.3-flash` |
    | Speech-to-text | `qwen/qwen3-asr-flash` |
-   | Text-to-speech | `qwen/qwen-audio-3.1-tts-flash` (voice `Emily_v3.1`; set `AI_TTS_VOICE` to change it) |
+   | Text-to-speech | `qwen/qwen-audio-3.1-tts-flash` (American voice `Ava_v3.1`; set `AI_TTS_VOICE` to change it) |
 
 3. Run `alembic upgrade head` (revision `d4e5f6a7b8c9`) and restart. The backend logs any configuration problem at
    startup; `GET /api/v1/clash/ai/status` should report `"available": true`.
@@ -84,8 +84,9 @@ result is always validated with Pydantic.
 | `AI_DAILY_USER_SPEND_LIMIT_USD` | `0` (off) | Uses `AI_MODEL_PRICES` estimates. |
 | `AI_MODEL_PRICES` | built-in list prices for the default ZenMux models | JSON `{"model-id": [input_usd_per_1M, output_usd_per_1M]}` overrides. |
 | `AI_VOICE_ENABLED` / `AI_VOICE_PROVIDER` | `true` / `zenmux` | Server voice. Without a configured provider the browser's built-in speech is used where available. |
-| `AI_STT_MODEL` / `AI_TTS_MODEL` / `AI_TTS_VOICE` | see above | |
-| `AI_VOICE_MAX_SECONDS` / `AI_TTS_MAX_CHARS` / `AI_VOICE_DAILY_USER_LIMIT` | `60` / `2500` / `150` | Recording length, spoken answer length, voice requests per user per day. |
+| `AI_STT_MODEL` / `AI_TTS_MODEL` / `AI_TTS_VOICE` | see above | Other American voices: `Abby_v3.1`, `Annie_v3.1`, `Beth_v3.1`, `Cindy_v3.1` (female), `Andy_v3.1`, `Brian_v3.1`, `David_v3.1` (male). `Emily`, `Luna`, `Eric` and `Luca` are British. |
+| `AI_VOICE_MAX_SECONDS` / `AI_TTS_MAX_CHARS` / `AI_VOICE_DAILY_USER_LIMIT` | `60` / `2500` / `300` | Recording length, length of one read-aloud answer, transcriptions per user per day. |
+| `AI_TTS_DAILY_CHARS` | `60000` | Characters spoken per user per day (about an hour of speech). |
 | `AI_RETRIEVAL_ENABLED` | `true` | Internal retrieval (question bank, study guides, approved documents). |
 | `AI_EXTERNAL_SEARCH_ENABLED` | `true` | MedlinePlus / NCBI Bookshelf, used only when internal content is insufficient. |
 | `AI_EXTERNAL_CONTACT_EMAIL` | unset | Sent with MedlinePlus/NCBI requests (with `tool=cma-clash`) so NLM can contact you about problems. Recommended. |
@@ -118,20 +119,41 @@ Streaming uses Server-Sent Events over `POST` (not Socket.IO), with events `user
 
 ## Voice
 
-Students can talk to the tutor three ways, all from the message box:
+Students can talk to the tutor three ways:
 
+* **Talk** (the "Talk" button in the message box, or "Start a voice conversation" on an empty chat): a hands-free
+  conversation. The tutor listens, notices the pause at the end of the question, and starts speaking after the first
+  sentence of its answer is written, while the rest is still being generated. When it finishes it listens again.
+  Students can **talk over it to interrupt**: it stops speaking and generating straight away and takes the new
+  question. Live captions show what was heard and what the tutor is saying. Mute pauses listening; End or Esc
+  leaves. Headphones work best, since speakers can make the tutor hear itself.
 * **Dictate** (mic button): speech is transcribed into the message box to edit before sending.
-* **Read aloud** (speaker icon under an answer): plays the answer.
-* **Talk** (waveform button): hands-free conversation. The tutor listens, detects the pause at the end of a
-  question, answers, reads the answer aloud, then listens again. Tap the circle to finish speaking early or to
-  interrupt the answer.
+* **Read aloud** (speaker icon under an answer): plays the answer, starting as soon as the first sentence is ready.
 
-Server voice goes through `POST /voice/transcribe` (base64 audio, at most `AI_VOICE_MAX_SECONDS`) and
-`POST /voice/speech` (an assistant message id; the server converts the Markdown to plain sentences without citation
-markers and returns WAV). Only the owner of a message can have it read aloud. ZenMux returns raw PCM, which the
-backend wraps as WAV. If the provider rejects `AI_TTS_VOICE`, the request is retried once with the model's default voice. Voice requests use the same per-minute limit as chat plus their own daily cap, and are recorded
-in `ai_usage` as `stt` / `tts`. If server voice is unavailable, the browser's Web Speech APIs are used (Chrome, Edge
-and Safari support dictation; most browsers support speech output).
+Spoken turns are sent with `voice: true`, which adds `prompts/voice.md` to the system prompt: short, conversational
+answers with no Markdown, still cited, ending with a follow-up question. Every prompt (`prompts/system.md`) tells the
+model what the app can do (speak its replies, hear the student, which sources and tools it has), so it never claims it
+cannot read aloud. Answers cite their sources inline, and a Sources list is shown under every answer.
+
+How the audio flows:
+
+* The browser splits the streaming answer into sentences (`SentenceChunker` in `frontend/src/lib/ai-tutor/voice.ts`).
+  The first chunk goes as soon as one sentence is complete; later chunks are longer, unless playback is about to run
+  dry, in which case the next complete sentence goes at once.
+* Each chunk is sent to `POST /voice/speak` (plain text, at most 1200 characters). The backend strips Markdown and
+  citation markers and streams ZenMux's speech output back as raw PCM (`application/octet-stream`, 16-bit mono;
+  headers `X-Audio-Format: pcm_s16le` and `X-Sample-Rate`). The browser schedules the samples gap-free with Web Audio,
+  so audio starts playing before a chunk has finished synthesizing.
+* `POST /voice/transcribe` turns a recorded turn (base64 audio, at most `AI_VOICE_MAX_SECONDS`) into text.
+  `POST /voice/speech` (an assistant message id, WAV response) is kept for older clients.
+* End-of-speech detection and talk-to-interrupt use the open microphone's level against an adaptive noise floor,
+  checked on a timer so they keep working in a background tab.
+
+If the provider rejects `AI_TTS_VOICE`, the request is retried once with the model's default voice. Voice requests
+use the same per-minute limit as chat plus their own daily caps (`AI_VOICE_DAILY_USER_LIMIT` transcriptions,
+`AI_TTS_DAILY_CHARS` spoken characters), and are recorded in `ai_usage` as `stt` / `tts`. Spoken turns skip the
+duplicate-message check, so "say that again" works twice in a row. If server voice is unavailable, the browser's Web
+Speech APIs are used (an American English voice is picked when there is one); talk-to-interrupt then needs a tap.
 
 ## Competitive integrity
 
@@ -194,6 +216,7 @@ continues without it.
 | GET | `/practice`, `/practice/{id}` | |
 | GET | `/learning-profile`, `/recommendations`, `/usage` | |
 | GET/PUT | `/preferences` | Mode, explanation level, personalization |
+| POST | `/voice/transcribe`, `/voice/speak`, `/voice/speech` | Speech to text; streaming speech for text; WAV for a stored answer |
 | — | `/admin/*` | Site admins: `config`, `models`, `provider-usage`, `analytics`, `errors`, `feedback`, `discrepancies`, `knowledge`, `reindex` |
 
 All endpoints use the existing session/JWT authentication; every user-owned record is filtered by the authenticated

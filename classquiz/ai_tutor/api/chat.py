@@ -101,7 +101,10 @@ async def send_message(
         await conv.update(tutoring_mode=body.mode)
     ctx = await _context_for(conv, user, cfg)
     await check_limits(user.id, cfg)
-    await reject_duplicate(user.id, f"msg:{conv.id}", f"{body.action}:{content}")
+    if not body.voice:
+        # Spoken turns can legitimately repeat ("say that again"); the generation slot below
+        # already stops them from overlapping.
+        await reject_duplicate(user.id, f"msg:{conv.id}", f"{body.action}:{content}")
     await acquire_slot(user.id, cfg)
     await count_message(user.id)
     events = run_turn(
@@ -113,6 +116,7 @@ async def send_message(
         display_text=display,
         action=body.action,
         mode=body.mode,
+        voice=body.voice,
         is_disconnected=request.is_disconnected,
     )
     return await _respond(events, user.id, body.stream and cfg.streaming_enabled)
@@ -140,6 +144,7 @@ async def regenerate(
         user_text="",
         display_text="",
         regenerate=True,
+        voice=body.voice,
         is_disconnected=request.is_disconnected,
     )
     return await _respond(events, user.id, body.stream and cfg.streaming_enabled)
